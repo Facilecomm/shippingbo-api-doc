@@ -5860,8 +5860,8 @@
               "application/pdf": {
                 "examples": {},
                 "schema": {
-                  "properties": {},
-                  "type": "object"
+                  "type": "string",
+                  "format": "binary"
                 }
               }
             },
@@ -6427,8 +6427,8 @@
             "content": {
               "application/pdf": {
                 "schema": {
-                  "properties": {},
-                  "type": "object"
+                  "type": "string",
+                  "format": "binary"
                 }
               }
             },
@@ -7463,8 +7463,8 @@
             "content": {
               "application/pdf": {
                 "schema": {
-                  "properties": {},
-                  "type": "object"
+                  "type": "string",
+                  "format": "binary"
                 }
               }
             },
