@@ -61,6 +61,31 @@ try {
   page.on('response', r => {if(r.status()>=400) errors.push(r.status()+' '+r.url())})
   await page.goto(base+'#api')
   const previewURL = page.url()
+  {
+    await page.goto(new URL('#get/orders/{orderId}/shipments', previewURL).href)
+    const shipments = page.locator('.responses tr[data-path="shipments"]')
+    const response = page.locator('.responses')
+    const children = response.locator('tr[data-path^="shipments[]."]')
+    const count = Object.keys(contract.components.schemas.Shipment.properties).length
+    await shipments.locator('td').last().click()
+    assert.equal(await children.count(), count)
+    assert.equal(await shipments.locator('[data-action="branch"]').getAttribute('aria-expanded'), 'true')
+    assert.equal(await response.locator('.field-info dd code').first().textContent(), 'Shipment')
+    assert.doesNotMatch(await response.innerText(), /#\/components\//)
+    assert.match(await response.locator('.json-view').innerText(), /"carrier_id"/)
+    await shipments.locator('[data-action="branch"]').click()
+    assert.equal(await children.count(), 0)
+    await response.locator('[data-mode="minimal"]').click()
+    assert.doesNotMatch(await response.locator('.json-view').innerText(), /"carrier_id"/)
+    await page.goto(new URL('#post/orders', previewURL).href)
+    const items = page.locator('[data-section^="body:"] tr[data-path="order_items_attributes"]')
+    await items.locator('[data-action="detail"]').press('Enter')
+    assert.ok(await page.locator('tr[data-path="order_items_attributes[].quantity"]').isVisible())
+    await items.locator('[data-action="detail"]').press('Enter')
+    await items.locator('[data-action="branch"]').click()
+    await page.goto(new URL('#doc/create-application', previewURL).href)
+    await page.locator('main h1').filter({ hasText: /Créer une application|Create an application/i }).waitFor({ timeout: 5000 })
+  }
   for (const [hash, expected] of [
     ['get/orders', ['order', 'preparation']],
     ['post/orders', ['order']],
