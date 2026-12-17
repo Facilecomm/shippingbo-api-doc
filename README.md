@@ -50,8 +50,18 @@ Renseignez le résumé et les descriptions de référence dans le fichier OpenAP
 
 Ajoutez la même clé dans `docs/fr.json` et `docs/guides.json` (anglais), avec le titre, le HTML, la catégorie, les exemples et le sommaire. Pour l’afficher dans un parcours, ajoutez sa clé à `tracks` dans `docs/app.js`. Utilisez `#doc/identifiant` pour lier un tutoriel et `#get/orders` pour lier une opération. Les images se placent dans `docs/assets/images/` et s’utilisent avec des chemins relatifs. Les tableaux de quotas proviennent du tutoriel `throttling`. Utilisez des données fictives et des identifiants de substitution dans les exemples et les captures.
 
-## Déployer
+## Déployer sur Cloudflare Pages
 
-Dans **Settings → Pages**, définissez **Source** sur **GitHub Actions**. Le workflow **Documentation Shippingbo** exécute les tests pour les pull requests, les pushes sur `main` et les déclenchements manuels. Un push sur `main` publie automatiquement le contenu de `docs/` si tous les tests passent. Pour publier manuellement, sélectionnez **Actions → Documentation Shippingbo → Run workflow**, choisissez `main` et cochez **Publier sur GitHub Pages après les tests**. L’environnement `github-pages` reçoit uniquement les déploiements de `main`.
+Dans **Workers & Pages**, créez ou configurez un projet Pages relié au dépôt GitHub `Facilecomm/shippingbo-api-doc`. Renseignez ces paramètres de build. [Guide Cloudflare pour un site HTML statique](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)
 
-Pour un futur domaine personnalisé, renseignez le domaine dans **Settings → Pages → Custom domain** et configurez son DNS conformément à la documentation GitHub. Les chemins relatifs permettent de conserver le même contenu publié. [Configurer un domaine personnalisé sur GitHub Pages](https://docs.github.com/fr/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+| Paramètre | Valeur |
+| --- | --- |
+| Branche de production | `main` |
+| Répertoire racine | Racine du dépôt |
+| Préréglage | Aucun |
+| Commande de build | `exit 0` |
+| Répertoire de sortie | `docs` |
+
+Cloudflare déploie la production depuis `main`. Les aperçus des autres branches se règlent dans **Branch control**. Pour un domaine personnalisé, utilisez **Custom domains** dans le projet Pages. [Gestion des branches](https://developers.cloudflare.com/pages/configuration/branch-build-controls/) · [Domaines personnalisés](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+
+Le workflow GitHub Actions **Documentation Shippingbo** exécute les tests à chaque pull request, push sur `main` et déclenchement manuel. Cloudflare déclenche son déploiement indépendamment de ce workflow. Pour garantir une validation avant publication, protégez `main` contre les pushes directs et rendez obligatoire le check **OpenAPI, guides et navigateur** avant la fusion.

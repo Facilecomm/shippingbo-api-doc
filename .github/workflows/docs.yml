@@ -4,11 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      publish:
-        description: Publier sur GitHub Pages après les tests
-        type: boolean
-        default: false
 permissions: {}
 
 jobs:
@@ -35,27 +30,3 @@ jobs:
           ./node_modules/.bin/playwright install --with-deps chromium
       - name: Tester la navigation en français et en anglais
         run: npm run test:browser
-      - name: Préparer le site validé
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: docs
-          include-hidden-files: true
-
-  pages:
-    name: Publier la version testée
-    needs: checks
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency: github-pages
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - name: Déployer
-        id: deploy
-        uses: actions/deploy-pages@v5
