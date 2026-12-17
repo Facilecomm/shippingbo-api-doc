@@ -1,3 +1,9 @@
+import { readFileSync as readContract } from 'node:fs'
+const contract = JSON.parse(readContract(new URL('../docs/api.json', import.meta.url)))
+const orderRequest = contract.paths['/orders'].post.requestBody.content['application/json'].schema
+const orderRequestSchema = orderRequest.$ref
+  ? orderRequest.$ref.split('/').slice(1).reduce((node, key) => node[key], contract)
+  : orderRequest
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -54,6 +60,23 @@ try {
   page.on('pageerror', e => errors.push(e.message))
   page.on('response', r => {if(r.status()>=400) errors.push(r.status()+' '+r.url())})
   await page.goto(base+'#api')
+  const previewURL = page.url()
+  for (const [hash, expected] of [
+    ['get/orders', ['order', 'preparation']],
+    ['post/orders', ['order']],
+    ['post/update_hooks', ['web_hook']],
+  ]) {
+    await page.goto(new URL('#' + hash, previewURL).href)
+    await page.locator('.scope-info').waitFor()
+    assert.deepEqual(await page.locator('.scope-info code').allTextContents(), expected)
+  }
+  await page.locator('.scope-rules summary').click()
+  assert.match(await page.locator('.scope-rules dl').innerText(), /ProductStockVariation/)
+  await page.locator('header button').filter({hasText:/^EN$/}).click()
+  await page.locator('.scope-info').getByText('OAuth access').waitFor()
+  await page.locator('header button').filter({hasText:/^FR$/}).click()
+  await page.locator('.scope-info').getByText('Accès OAuth').waitFor()
+  await page.goto(previewURL)
   const contracts = [json('api'),json('OAuth')]
   const bodies=contracts.flatMap(doc=>Object.entries(doc.paths).flatMap(([path,item])=>
     Object.entries(item).filter(([method,op])=>ids.includes(method+path)&&op.requestBody).map(([method])=>method+path)))
@@ -66,7 +89,7 @@ try {
   }
   await page.goto(base+'#post/orders')
   await body.locator('[data-path="order_items_attributes"]').waitFor()
-  const model=json('api').components.schemas.Order
+  const model=orderRequestSchema
   const rows=body.locator('.schema-results > table > tbody > .property')
   assert.equal(await rows.count(),Object.keys(model.properties).length)
   const required=body.getByRole('checkbox')

@@ -1,20 +1,15 @@
 {
   "api.json": [
-    ["/paths/~1pack_components~1{packComponentId}/parameters", "duplicate", [2, 1]],
-    ["/paths/~1packages~1{packageId}/parameters", "duplicate"],
-    ["/paths/~1product_splitting_configs~1{product_splitting_config_id}/parameters", "duplicate"],
-    ["/paths/~1reseller_products~1{reseller_product_id}/parameters", "duplicate"],
-    ["/paths/~1return_orders~1{return_order_id}~1add_received_product/parameters", "duplicate"],
-    ["/paths/~1supply_capsules~1{supply_capsule_id}/parameters", "duplicate"],
-    ["/paths/~1update_hooks~1{updateHookId}/parameters", "duplicate"],
-    ["/paths/~1product_logistic_units/get/parameters/0", "unnamed"],
-    ["/paths/~1product_logistic_units/post/parameters/0", "unnamed"],
-    ["/paths/~1product_logistic_units/post/parameters/1", "unnamed"],
-    ["/paths/~1product_logistic_units/post/parameters/2", "unnamed"],
-    ["/paths/~1product_stock_variations/get/parameters/4", "unnamed"],
-    ["/paths/~1warehouse_slots/get/responses", "response"]
+    [
+      "/paths/~1warehouse_slots/get/responses",
+      "response"
+    ]
   ],
   "OAuth.json": [
-    ["/components/securitySchemes", "component", "Shippingbo Access Token"]
+    [
+      "/components/securitySchemes",
+      "component",
+      "Shippingbo Access Token"
+    ]
   ]
 }
