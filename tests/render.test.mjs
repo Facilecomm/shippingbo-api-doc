@@ -1,3 +1,5 @@
+import {endpointView} from '../docs/components/endpoint.js'
+import {markdown} from '../docs/components/ui.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -25,7 +27,7 @@ async function session(spec=api){
   const ready=new Promise(resolve=>{done=resolve})
   window.scrollTo=done
   const fetch=async path=>({ok:true,json:async()=>path==='api.json'?spec:json(path)})
-  vm.runInNewContext(read('app.js'),{document,window,location,localStorage:{},fetch},{timeout:5000})
+  vm.runInNewContext(read('app.js').replace(/^import .*$/gm,''),{endpointView,markdown,document,window,location,localStorage:{},fetch},{timeout:5000})
   await ready
   return {
     select, buttons,
@@ -82,8 +84,8 @@ test('Ajout, modification et suppression de routes sans changer le site',async()
   const html=show('put/integration_test')
   assert.match(html,/Test &lt;widget&gt;/)
   assert.match(html,/Autres ressources/)
-  assert.match(html,/query · obligatoire/)
-  assert.match(html,/query · facultatif/)
+  assert.match(html,/class="chip required">Obligatoire/)
+  assert.match(html,/class="chip ">Optionnel/)
   assert.match(html,/integration_test\?limit=3/)
   assert.match(html,/text\/plain/)
   assert.match(html,/201 · Created widget/)

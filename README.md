@@ -50,6 +50,44 @@ Renseignez le résumé et les descriptions de référence dans le fichier OpenAP
 
 Ajoutez la même clé dans `docs/fr.json` et `docs/guides.json` (anglais), avec le titre, le HTML, la catégorie, les exemples et le sommaire. Pour l’afficher dans un parcours, ajoutez sa clé à `tracks` dans `docs/app.js`. Utilisez `#doc/identifiant` pour lier un tutoriel et `#get/orders` pour lier une opération. Les images se placent dans `docs/assets/images/` et s’utilisent avec des chemins relatifs. Les tableaux de quotas proviennent du tutoriel `throttling`. Utilisez des données fictives et des identifiants de substitution dans les exemples et les captures.
 
+## Explorer les schémas OpenAPI
+
+Lancez `python3 -m http.server 8787 --directory docs` et ouvrez
+[POST /orders](http://localhost:8787/#post/orders). Le navigateur charge les modules ES
+et la spécification depuis la même origine. Le site fonctionne aussi sous un préfixe
+d’URL et ne nécessite aucune compilation.
+
+- Recherchez un nom ou une description pour ouvrir les branches correspondantes.
+  Les compteurs décrivent chaque niveau du schéma. Le caractère obligatoire du corps
+  est indépendant des propriétés exigées lorsque ce corps est fourni.
+- Activez une ligne pour consulter ses contraintes et retrouver sa valeur JSON.
+  Le chevron ouvre les enfants. Un clic sur une clé JSON retrouve le champ par son
+  chemin, par exemple `order_items_attributes[].quantity`.
+- **Minimal** conserve les propriétés obligatoires, **Complet** inclut les optionnelles
+  et **Exemples** présente les données documentées lorsqu’elles existent. Les exemples
+  générés sont indicatifs. Vérifiez les avertissements et les contraintes métier
+  avant toute utilisation. Copier et télécharger ne lancent aucune requête API.
+- Sélectionnez un statut HTTP pour consulter les formats et en-têtes associés.
+  Une réponse sans corps ne donne pas lieu à un exemple JSON fictif.
+
+### Maintenance du lecteur
+
+`docs/components/endpoint.js` organise paramètres, corps, réponses et exemples de code.
+`schema-table.js` et `json-viewer.js` partagent les chemins et l’état de sélection.
+`ui.js` gère le rendu du texte et du sous-ensemble Markdown. Échappez toute valeur
+issue du contrat et fournissez les libellés dans les deux langues.
+`docs/utils/schema.js` résout les références locales et les compositions.
+`docs/utils/examples.js` génère les valeurs selon le sens requête ou réponse.
+`docs/styles/schema.css` utilise les couleurs du thème et adapte les lignes en fiches.
+Aucun champ métier ne doit être ajouté aux composants pour décrire une nouvelle route.
+N’intégrez jamais de secrets dans les exemples, le contrat reste téléchargeable tel quel.
+
+Après `npm ci` et `npx playwright install chromium`, lancez `npm test` puis
+`npm run test:browser`. Ajoutez les cas de résolution et de génération dans
+`tests/schema.test.mjs` et les interactions dans `tests/browser.mjs`.
+Les tests utilisent les fichiers locaux. Les contrôles GitHub Actions restent
+indépendants de la publication Cloudflare.
+
 ## Déployer sur Cloudflare Pages
 
 Dans **Workers & Pages**, créez ou configurez un projet Pages relié au dépôt GitHub `Facilecomm/shippingbo-api-doc`. Renseignez ces paramètres de build. [Guide Cloudflare pour un site HTML statique](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)

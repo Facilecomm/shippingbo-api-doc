@@ -1,3 +1,6 @@
+import {endpointView} from './components/endpoint.js'
+import {markdown} from './components/ui.js'
+let endpointState={}
 const buttons=[...document.querySelectorAll('[data-lang]')]
 const language=localStorage.shippingboLanguage==='en'?'en':'fr'
 const files=new Map()
@@ -31,8 +34,8 @@ async function switchTo(lang,keep=false){
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)))
  document.querySelector('#languages').setAttribute('aria-label',label('Langue','Language'))
  document.querySelector('nav a[href="#api"]').textContent=label('Référence API','API reference')
- document.querySelector('input').placeholder=label('Rechercher une route, un guide…','Search endpoints and guides…')
- for(let [selector,txt] of [['#search',label('Rechercher','Search')],['input',label('Rechercher','Search')],['#theme',label('Changer de thème','Toggle theme')],['#close',label('Fermer','Close')]])document.querySelector(selector).setAttribute('aria-label',txt)
+ document.querySelector('dialog input').placeholder=label('Rechercher une route, un guide…','Search endpoints and guides…')
+ for(let [selector,txt] of [['#search',label('Rechercher','Search')],['dialog input',label('Rechercher','Search')],['#theme',label('Changer de thème','Toggle theme')],['#close',label('Fermer','Close')]])document.querySelector(selector).setAttribute('aria-label',txt)
  mount(en,data)
  if(keep&&path===location.hash){
   document.querySelectorAll('aside details').forEach((el,i)=>el.open=open[i]||el.open)
@@ -265,76 +268,16 @@ function relatedTables(m,p){
  if(p==='/return_orders'||p==='/return_orders/{returnOrderId}')return heading('Statuts des retours','Return statuses')+tables('Return-Orders')[0]
  return ''
 }
-function field(s,name,a,required=false,depth=0){
- let b=ref(s,a)||{},v=ref(s,b.schema)||b,child=ref(s,v.items)||v
- let desc=b.description||v.description||'',ty=v.type||v.format||'', props=entries(child.properties||{}),alt=child.oneOf||child.anyOf||child.allOf||[]
- let info=[ty,v.format,b.in,required?(en?'required':'obligatoire'):(b.in||typeof b.required==='boolean')?(en?'optional':'facultatif'):'',v.default!=null?(en?'default ':'défaut ')+v.default:'',v.enum?.join(' | ')].filter(Boolean).join(' · ')
- return '<div class="field"><b><code>'+esc(name)+'</code></b><small>'+esc(info)+'</small>'+(desc?'<p>'+esc(localize(desc))+'</p>':'')+((props.length||alt.length)&&depth<6?(en?'<details><summary>View fields':'<details><summary>Voir les champs')+icon('chev')+'</summary>'+props.map(([n,x])=>field(s,n,x,child.required?.includes?.(n),depth+1)).join('')+alt.map((x,i)=>field(s,x.$ref?.split('/').pop()||(en?'Schema ':'Schéma ')+(i+1),x,false,depth+1)).join('')+'</details>':'')+'</div>'
-}
-function examples(s,c,mime){
- let sc=ref(s,c?.schema)
- let ex=entries(c?.examples||{}).flatMap(([k,item])=>{
-  const example=ref(s,item)
-  return example&&Object.hasOwn(example,'value')?[[k,example.value]]:[]
- })
- if(!ex.length)ex=entries(sc?.['x-examples']||{})
- if(!ex.length){
-  if(c&&Object.hasOwn(c,'example'))ex=[['Example',c.example]]
-  else if(sc&&Object.hasOwn(sc,'example'))ex=[['Example',sc.example]]
- }
- return Object.fromEntries(ex.map(([k,v])=>[k,typeof v==='string'&&!mime.includes('json')?v:JSON.stringify(v,null,2)]))
-}
-function fake(s,x,d=0){
- let b=ref(s,x)||{}
- if(d>4)return null
- return b.example??b.default??b.enum?.[0]??(b.items?[fake(s,b.items,d+1)]:b.properties?Object.fromEntries(entries(b.properties).filter(([k,v])=>!v.readOnly&&(!b.required?.length||b.required.includes(k))).map(([k,v])=>[k,fake(s,v,d+1)])):({integer:1,number:1,boolean:true}[b.type]??'string'))
-}
-function endpoint({s,m,p,item,op,group,title}){
- const parameters=new Map()
- for(const parameter of [...(item.parameters||[]),...(op.parameters||[])]){
-  const value=ref(s,parameter)
-  if(value?.name)parameters.set(value.in+':'+value.name,value)
- }
- const pars=[...parameters.values()]
- const body=ref(s,op.requestBody)
- const media=entries(body?.content||{})
- let out=(en?'<a class="crumb" href="#api">API reference / ':'<a class="crumb" href="#api">Référence API / ')+group+'</a><h1>'+esc(title)+'</h1><div class="line">'+verb(m)+'<code>'+esc(p)+'</code></div><p>'+esc(localize(op.description)||'')+'</p>'
+let view
+function endpoint(operation){
+ const {m,p,op,group,title}=operation
+ const t=(fr,english)=>en?english:fr
+ const prefix=t('Référence API','API reference')
  const quota=quotas.get(m+p)
- if(quota)out+='<p class="quota">'+icon('speed')+quota+(en?' requests per minute':' requêtes par minute')+'</p>'
- if(pars.length)out+=(en?'<h2>Parameters</h2>':'<h2>Paramètres</h2>')+pars.map(x=>field(s,x.name,x,x.required)).join('')
- if(body){
-  out+=heading('Corps de la requête','Request body')
-  if(body.description)out+='<p>'+esc(localize(body.description))+'</p>'
-  for(const [mime,content] of media){
-   const samples=examples(s,content,mime)
-   out+=field(s,mime,{...content,required:!!body.required},body.required)
-   if(Object.keys(samples).length)out+=code(samples)
-  }
- }
- const [mime,content]=media.find(([type])=>type==='application/json')||media[0]||[]
- const example=content&&Object.values(examples(s,content,mime))[0]
- const payload=example??(mime?.includes('json')&&content.schema?JSON.stringify(fake(s,content.schema),null,2):undefined)
- const server=(op.servers||item.servers||s.servers)?.[0]
- const origin=(server?.url||'https://app.shippingbo.com').replace(/\{([^}]+)\}/g,(token,key)=>server?.variables?.[key]?.default??token).replace(/\/$/,'')
- const path=p.replace(/\{([^}]+)\}/g,(token,name)=>{
-  const parameter=parameters.get('path:'+name)
-  return parameter?encodeURIComponent(parameter.example??fake(s,parameter.schema)):token
- })
- const query=pars.filter(parameter=>parameter.in==='query'&&parameter.required)
-  .map(parameter=>encodeURIComponent(parameter.name)+'='+encodeURIComponent(parameter.example??fake(s,parameter.schema))).join('&')
- out+=heading('Exemple de requête','Request example')
- if(m!=='get'&&/^https:\/\/(app|oauth)\.shippingbo\.com$/.test(origin))out+=en?'<p>This request targets production. Check the data before running it.</p>':'<p>Cette requête cible la production. Vérifiez les données avant de l’exécuter.</p>'
- out+=request(origin+path+(query?'?'+query:''),m,payload,p.startsWith('/oauth'),mime,true)
- out+=(en?'<h2>Responses</h2>':'<h2>Réponses</h2>')
- for(let [status,x] of entries(op.responses||{})){
-  let r=ref(s,x)
-  out+='<h3>'+esc(status)+' · '+esc(localize(r.description))+'</h3>'
-  for(let [mime,c] of entries(r.content||{})){
-   let samples=examples(s,c,mime)
-   out+=field(s,mime,c)+(Object.keys(samples).length?code(samples):'')
-  }
- }
- return out+relatedTables(m,p)
+ const header='<a class="crumb" href="#api">'+prefix+' / '+esc(group)+'</a><h1>'+esc(title)+'</h1><div class="line">'+verb(m)+'<code>'+esc(p)+'</code></div>'
+ const rate=quota?'<p class="quota">'+icon('speed')+quota+t(' requêtes par minute',' requests per minute')+'</p>':''
+ view=endpointView({t,translate:localize,icon,request},operation,endpointState)
+ return header+markdown(localize(op.description))+rate+view.html+relatedTables(m,p)
 }
 function row(x){return '<a class="result" href="#'+esc(x.id)+'">'+(x.m?verb(x.m)+'<code>'+esc(x.p)+'</code>':icon(x.i||'book'))+' '+esc(x.title)+'</a>'}
 const names={
@@ -360,11 +303,22 @@ function list(api){
 }
 function render(){
  let id=decodeURI(location.hash.slice(1))||'intro',d=docs[id.slice(4)],op=ops[id],api=!!op||id==='api',guide=id==='guides'||id.startsWith('doc/')
+ if(endpointState.id!==id)endpointState={id}
+ view=undefined
  codes.length=0
  const removed=/^(get|post|patch|put|delete|head|trace|options)\//.test(id)&&!op
  if(removed)api=true
  let html=removed?'<h1>'+(en?'Operation unavailable':'Opération indisponible')+'</h1>'+link('api',en?'API reference':'Référence API'):id==='api'||id==='guides'?list(api):op?endpoint(op):guide&&d?tutorial(id.slice(4)):first.slice(1).some(x=>x[0]===id)?starter(id):home()
  $('main').innerHTML='<article>'+html+'</article>'
+ const article=$('main article')
+ if(view && article?.querySelectorAll){
+  article.classList.add('endpoint')
+  view.bind(article,()=>{
+   const top=window.scrollY
+   render()
+   window.scrollTo(0,top)
+  })
+ }
  document.title=$('h1').textContent+' | Shippingbo'
  document.body.classList.remove('open')
  document.querySelectorAll('nav a').forEach((a,i)=>a.classList.toggle('current',i===(api?1:guide?2:0)))
@@ -376,7 +330,7 @@ function render(){
  }
  window.scrollTo(0,0)
 }
-const dialog=$('dialog'),input=$('input'),norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+const dialog=$('dialog'),input=$('dialog input'),norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 function filter(){
  let q=norm(input.value).trim().split(/\s+/)
  let rows=pages.filter(x=>q.every(w=>x.search.includes(w)))
