@@ -670,3 +670,10 @@ dialog.json-modal {
 @media (min-width: 700px) {
   .endpoint .scope-rules dl { grid-template-columns: 1fr 1fr; }
 }
+
+.properties td:has(> .chip[data-kind="array"]) {
+  padding-inline: 4px;
+}
+.properties .chip[data-kind="array"] {
+  padding-inline: 4px;
+}

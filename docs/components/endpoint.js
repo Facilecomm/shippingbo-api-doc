@@ -145,7 +145,7 @@ export function endpointView(context, operation, session) {
     const binary =
       node.format === 'binary' || mime === 'application/octet-stream'
     const json = media && !binary && /[/+]json(?:;|$)/i.test(mime)
-    const table = new SchemaTable(current, raw, state)
+    const table = new SchemaTable(current, raw, state, response)
     const viewer = json ? new JsonViewer(current, media, state, response) : null
     const preview = media && !json ? samples(spec, media)[0]?.[1] : undefined
     const summary =

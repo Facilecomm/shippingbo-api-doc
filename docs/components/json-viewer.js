@@ -5,7 +5,7 @@ export class JsonViewer {
   constructor(context, media, state, response) {
     Object.assign(this, context, { media, state, response })
     this.official = samples(context.spec, media)
-    state.mode ??= 'minimal'
+    state.mode ??= (response ? 'full' : 'minimal')
     state.folded ??= new Set()
     state.sample ??= 0
     state.wrap ??= true
