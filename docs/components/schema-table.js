@@ -36,12 +36,12 @@ const display = (value) =>
   typeof value === 'string' ? value : JSON.stringify(value)
 
 export class SchemaTable {
-  constructor(context, raw, state) {
+  constructor(context, raw, state, response = false) {
     Object.assign(this, context, { raw, state })
     state.open ??= new Set()
     state.details ??= new Set()
     state.query ??= ''
-    this.roots = fields(this.spec, raw, state.choices)
+    this.roots = visibleFields(fields(this.spec, raw, state.choices), response)
     this.visible = new Map()
   }
 
@@ -275,4 +275,15 @@ export class SchemaTable {
 
 function modelName(pointer) {
   return pointer && String(pointer).replace(/^#\/components\/schemas\//, '').replaceAll('~1', '/').replaceAll('~0', '~')
+}
+
+// Present a single required object directly. Keep each child's original key
+// so copying paths and highlighting the JSON still include the envelope.
+function visibleFields(rows, response) {
+  if (!response || rows.length !== 1) return rows
+  const [root] = rows
+  if (!root.raw?.$ref || !root.required || root.node.type !== 'object' || root.node.nullable ||
+      root.node.description || root.node.oneOf || root.node.anyOf) return rows
+  const children = root.children
+  return children.length ? children : rows
 }

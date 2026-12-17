@@ -61,6 +61,19 @@ try {
   page.on('response', r => {if(r.status()>=400) errors.push(r.status()+' '+r.url())})
   await page.goto(base+'#api')
   const previewURL = page.url()
+  for (const route of ['get/shipments/{id}', 'get/orders/{orderId}/shipments/{id}']) {
+    await page.goto(new URL('#' + route, previewURL).href)
+    await page.locator('main .line').getByText(route.slice(3), { exact: true }).waitFor()
+    const result = page.locator('.responses')
+    const carrier = result.locator('tr[data-path="shipment.carrier_id"]')
+    await carrier.waitFor({ timeout: 5000 })
+    assert.equal(await result.locator('tr[data-path="shipment"]').count(), 0)
+    assert.equal(await result.locator('tr.property').count(), Object.keys(contract.components.schemas.Shipment.properties).length)
+    await carrier.locator('[data-action="detail"]').click()
+    assert.match(await result.locator('.json-line.selected').innerText(), /"carrier_id"/)
+    await result.locator('.json-view').getByText('"carrier_name"', { exact: true }).click()
+    assert.equal(await result.locator('tr.selected').getAttribute('data-path'), 'shipment.carrier_name')
+  }
   {
     await page.goto(new URL('#get/orders/{orderId}/shipments', previewURL).href)
     const shipments = page.locator('.responses tr[data-path="shipments"]')
