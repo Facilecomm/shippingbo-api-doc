@@ -48,7 +48,7 @@ export class SchemaTable {
   stats(rows) {
     const { t } = this
     const mandatory = rows.filter((f) => f.required).length
-    return `<span class="counts">${rows.length} ${t('champs', 'fields')} · ${mandatory} ${t('obligatoires', 'required')} · ${rows.length - mandatory} ${t('optionnels', 'optional')}</span>`
+    return `<span class="counts">${rows.length} ${rows.length === 1 ? t('champ', 'field') : t('champs', 'fields')} · ${mandatory} ${mandatory === 1 ? t('obligatoire', 'required') : t('obligatoires', 'required')} · ${rows.length - mandatory} ${rows.length - mandatory === 1 ? t('optionnel', 'optional') : t('optionnels', 'optional')}</span>`
   }
 
   html() {
@@ -66,7 +66,7 @@ export class SchemaTable {
     const { t, icon, translate, spec } = this
     const node = field.node
     const rows = [['Type', e(typeLabel(spec, node))]]
-    const reference = field.raw.$ref || node.items?.$ref
+    const reference = modelName(field.raw.$ref || node.items?.$ref)
     if (reference)
       rows.push([t('Modèle', 'Model'), '<code>' + e(reference) + '</code>'])
     for (const [key, pair] of Object.entries(labels)) {
@@ -225,6 +225,13 @@ export class SchemaTable {
         state.query = search.value = ''
         state.only = only.checked = false
       } else if (key) {
+        if (!action || action === 'detail') {
+          const row = event.target.closest('tr.property')
+          if (row?.querySelector('[data-action="detail"][aria-expanded="false"]') &&
+              row.querySelector('[data-action="branch"]')) {
+            state.open.add(row.dataset.path)
+          }
+        }
         const set = action === 'branch' ? state.open : state.details
         if (set.has(key)) set.delete(key)
         else set.add(key)
@@ -264,4 +271,8 @@ export class SchemaTable {
     this.refresh()
     this.find(key)?.scrollIntoView({ block: 'center' })
   }
+}
+
+function modelName(pointer) {
+  return pointer && String(pointer).replace(/^#\/components\/schemas\//, '').replaceAll('~1', '/').replaceAll('~0', '~')
 }
