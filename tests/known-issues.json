@@ -1,0 +1,18 @@
+[
+  "Réponses manquantes post/mapping_rules",
+  "Réponses manquantes patch/product_instructions_files/{product_instructions_file_id}",
+  "Réponses manquantes post/product_logistic_units",
+  "Réponses manquantes delete/slot_contents/{slot_content_id}",
+  "Méthode inconnue get - copy/suppliers/{supplier_id}",
+  "Méthode inconnue get - copy/supply_capsules",
+  "Méthode inconnue post - copy 7/supply_capsules",
+  "Méthode inconnue post - copy 6/supply_capsules",
+  "Méthode inconnue post - copy 5/supply_capsules",
+  "Méthode inconnue post - copy 4/supply_capsules",
+  "Méthode inconnue post - copy 3/supply_capsules",
+  "Méthode inconnue post - copy 2/supply_capsules",
+  "Méthode inconnue post - copy/supply_capsules",
+  "Accolade déséquilibrée /supply_capsule_comments/{supply_capsule_comment_id}}",
+  "Accolade déséquilibrée /supply_capsule_documents/{supply_capsule_document_id}}",
+  "Réponses manquantes post/orders/{orderId}/order_items"
+]

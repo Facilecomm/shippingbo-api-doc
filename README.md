@@ -1,0 +1,57 @@
+# Documentation API Shippingbo
+
+Le site statique bilingue se trouve entièrement dans `docs/`. Le navigateur charge `docs/api.json` depuis la version déployée et en déduit les opérations, paramètres, corps, réponses, schémas, exemples, catégories, compteurs et résultats de recherche. `docs/OAuth.json` décrit les deux opérations du service d’authentification distinct. `Shippingbo-old.yaml` et `toc.json` sont conservés à la racine pour l’historique.
+
+## Développer en local
+
+Depuis la racine du dépôt, lancez un serveur statique, puis ouvrez [la documentation locale](http://127.0.0.1:8080/).
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
+```
+
+Le site utilise des chemins relatifs. Le même dossier se sert à la racine d’un domaine ou sous `/shippingbo-api-doc/`, sans étape de compilation.
+
+## Tester
+
+Utilisez Node.js 24 et npm. La suite navigateur démarre son propre serveur sur un port local disponible et sert le site sous `/shippingbo-api-doc/`. Elle bloque les requêtes vers l’extérieur.
+
+```sh
+npm ci --ignore-scripts
+npm test
+npx playwright install chromium
+npm run test:browser
+```
+
+`npm test` vérifie la structure et les références OpenAPI, les liens, les ressources et le rendu de toutes les pages en français et en anglais. Le test de rendu modifie un catalogue en mémoire pour vérifier l’ajout, la modification et la suppression d’opérations. Playwright couvre Chromium sur ordinateur et mobile, dont les catégories, badges, tutoriels, images, tableaux de quotas, exemples, copie, recherche clavier, préférences et téléchargement. Le badge PUT est testé à partir d’une opération fictive ajoutée en mémoire.
+
+### Anomalies OpenAPI déjà présentes
+
+- [tests/known-issues.json](tests/known-issues.json) répertorie les **16 anomalies de l’archive**. Neuf entrées de brouillon ont une méthode inconnue, cinq opérations ont un objet de réponses vide et deux chemins contiennent une accolade fermante supplémentaire.
+- [tests/known-schema-issues.json](tests/known-schema-issues.json) répertorie **14 emplacements supplémentaires** détectés par la validation stricte. La spécification principale comporte sept listes de paramètres dupliqués, cinq paramètres sans nom et un code de réponse vide. OAuth comporte un nom de composant de sécurité avec espaces.
+
+Ces entrées donnent lieu à un avertissement. Une nouvelle anomalie entraîne un échec. Lors d’une correction approuvée du contrat, retirez les entrées résolues dans la même pull request.
+
+## Maintenir la documentation
+
+### Ajouter, modifier ou supprimer une opération
+
+Éditez `paths` dans `docs/api.json` pour l’API Shippingbo ou `docs/OAuth.json` pour le service OAuth. Indiquez la méthode, un résumé explicite, les paramètres, les réponses et, selon le cas, le corps et ses exemples. Réutilisez les composants via des références locales `#/components/…`. Le site prend en compte les changements au déploiement. Si un tutoriel contient un lien vers une opération supprimée, mettez aussi ce tutoriel à jour dans les deux langues.
+
+### Classer une ressource
+
+Dans `docs/app.js`, ajoutez une règle dans `groups` avant la règle finale, avec les noms français et anglais et une icône existante. Chaque premier segment de chemin forme une sous-catégorie. Ajoutez ses libellés métier à `resourceLabels` et, si nécessaire, sa position dans `priority`. Les ressources sans règle apparaissent dans **Autres ressources**. Leur libellé est dérivé du chemin en l’absence de traduction métier.
+
+### Traduire une opération ou l’interface
+
+Renseignez le résumé et les descriptions de référence dans le fichier OpenAPI. Dans `docs/api-fr.json`, ajoutez le texte anglais exact comme clé et le texte français comme valeur. Le site affiche le texte OpenAPI d’origine lorsqu’une traduction manque. Les libellés d’interface sont définis dans `docs/app.js`.
+
+### Ajouter un tutoriel
+
+Ajoutez la même clé dans `docs/fr.json` et `docs/guides.json` (anglais), avec le titre, le HTML, la catégorie, les exemples et le sommaire. Pour l’afficher dans un parcours, ajoutez sa clé à `tracks` dans `docs/app.js`. Utilisez `#doc/identifiant` pour lier un tutoriel et `#get/orders` pour lier une opération. Les images se placent dans `docs/assets/images/` et s’utilisent avec des chemins relatifs. Les tableaux de quotas proviennent du tutoriel `throttling`. Utilisez des données fictives et des identifiants de substitution dans les exemples et les captures.
+
+## Déployer
+
+Dans **Settings → Pages**, définissez **Source** sur **GitHub Actions**. Le workflow **Documentation Shippingbo** exécute les tests pour les pull requests, les pushes sur `main` et les déclenchements manuels. Un push sur `main` publie automatiquement le contenu de `docs/` si tous les tests passent. Pour publier manuellement, sélectionnez **Actions → Documentation Shippingbo → Run workflow**, choisissez `main` et cochez **Publier sur GitHub Pages après les tests**. L’environnement `github-pages` reçoit uniquement les déploiements de `main`.
+
+Pour un futur domaine personnalisé, renseignez le domaine dans **Settings → Pages → Custom domain** et configurez son DNS conformément à la documentation GitHub. Les chemins relatifs permettent de conserver le même contenu publié. [Configurer un domaine personnalisé sur GitHub Pages](https://docs.github.com/fr/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)

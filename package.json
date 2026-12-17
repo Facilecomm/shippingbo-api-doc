@@ -1,0 +1,12 @@
+{
+  "name": "shippingbo-api-doc",
+  "private": true,
+  "scripts": {
+    "test": "node --check docs/app.js && node tests/check.mjs && node --test tests/render.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0",
+    "playwright": "1.58.2"
+  }
+}
