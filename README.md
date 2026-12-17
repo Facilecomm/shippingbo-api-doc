@@ -23,7 +23,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-`npm test` vérifie la structure et les références OpenAPI, les liens, les ressources et le rendu de toutes les pages en français et en anglais. Le test de rendu modifie un catalogue en mémoire pour vérifier l’ajout, la modification et la suppression d’opérations. Playwright couvre Chromium sur ordinateur et mobile, dont les catégories, badges, tutoriels, images, tableaux de quotas, exemples, copie, recherche clavier, préférences et téléchargement. Le badge PUT est testé à partir d’une opération fictive ajoutée en mémoire.
+`npm test` vérifie la structure et les références OpenAPI, les liens, les ressources et le rendu de toutes les pages en français et en anglais. Le test de rendu modifie un catalogue en mémoire pour vérifier l’ajout, la modification et la suppression d’opérations. Playwright couvre Chromium sur ordinateur et mobile, dont les catégories, badges, tutoriels, images, tableaux de quotas, exemples, copie, recherche clavier, préférences et téléchargement. Une opération fictive permet de vérifier le titre et la catégorie d’une ressource nouvellement ajoutée.
 
 ### Anomalies OpenAPI déjà présentes
 

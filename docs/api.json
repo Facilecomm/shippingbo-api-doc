@@ -5015,6 +5015,406 @@
             "type": "string"
           }
         }
+      },
+      "Apiary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "created_at": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "release_boxes_at_packaging": {
+            "type": "boolean"
+          },
+          "box_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "ApiaryBox": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "created_at": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "apiary_id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "order_id": {
+            "type": "integer",
+            "nullable": true,
+            "format": "int64"
+          }
+        }
+      },
+      "OrderAdditionalField": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "created_at": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "order_id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "PreparationSearch": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "created_at": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "search": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true
+          },
+          "state": {
+            "type": "string"
+          },
+          "address_label_config_id": {
+            "type": "integer",
+            "nullable": true,
+            "format": "int64"
+          },
+          "return_label_config_id": {
+            "type": "integer",
+            "nullable": true,
+            "format": "int64"
+          },
+          "warehouse_zone_id": {
+            "type": "integer",
+            "nullable": true,
+            "format": "int64"
+          },
+          "warehouse_zone_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "forced_weight": {
+            "type": "integer",
+            "nullable": true
+          },
+          "max_orders_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "format": {
+            "type": "string"
+          },
+          "batch_mode": {
+            "type": "boolean"
+          },
+          "batch_min_orders": {
+            "type": "integer",
+            "nullable": true
+          },
+          "batch_max_orders": {
+            "type": "integer",
+            "nullable": true
+          },
+          "batch_max_runs": {
+            "type": "integer",
+            "nullable": true
+          }
+        }
+      },
+      "ProductSlotConfig": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "created_at": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "product_id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "need_refill_picking": {
+            "type": "boolean"
+          },
+          "product_stock_limit": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 0
+          },
+          "product_stock_target": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 0,
+            "description": "When both values are set, this target must exceed the stock limit."
+          },
+          "refill_mode": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "slot",
+              "product",
+              null
+            ]
+          },
+          "kit_stock_rule": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "kit_supply",
+              null
+            ]
+          }
+        }
+      },
+      "ReturnLabelSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "created_at": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "zip": {
+            "type": "string",
+            "nullable": true
+          },
+          "country": {
+            "type": "string",
+            "nullable": true
+          },
+          "merchant_country": {
+            "type": "string",
+            "nullable": true
+          },
+          "total_weight": {
+            "type": "number",
+            "nullable": true
+          },
+          "length": {
+            "type": "number",
+            "nullable": true
+          },
+          "height": {
+            "type": "number",
+            "nullable": true
+          },
+          "width": {
+            "type": "number",
+            "nullable": true
+          },
+          "insurance_value_cents": {
+            "type": "integer",
+            "nullable": true
+          },
+          "insurance_value_currency": {
+            "type": "string",
+            "nullable": true
+          },
+          "api_client_id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "order_id": {
+            "type": "integer",
+            "nullable": true,
+            "format": "int64"
+          },
+          "return_label": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1
+              },
+              "created_at": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "updated_at": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "shipping_ref": {
+                "type": "string"
+              },
+              "carrier_fee_cents": {
+                "type": "integer"
+              },
+              "api_client_id": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1
+              },
+              "shipped_at": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "shipping_method_name": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          },
+          "label_offer_option": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1
+              },
+              "created_at": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "updated_at": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "service": {
+                "type": "string",
+                "nullable": true
+              },
+              "receiver_country": {
+                "type": "string",
+                "nullable": true
+              },
+              "zip_prefix": {
+                "type": "string",
+                "nullable": true
+              },
+              "label_offer_id": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1
+              },
+              "archived": {
+                "type": "boolean"
+              }
+            }
+          },
+          "label_credential": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1
+              },
+              "created_at": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "updated_at": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "type": {
+                "type": "string"
+              }
+            }
+          }
+        }
       }
     },
     "securitySchemes": {
@@ -6966,6 +7366,52 @@
         "tags": [
           "OrderDocument"
         ]
+      },
+      "get": {
+        "summary": "List order documents",
+        "tags": [
+          "OrderDocument"
+        ],
+        "operationId": "get-v1-order_documents",
+        "parameters": [
+          {
+            "name": "search[order_id__eq]",
+            "in": "query",
+            "required": false,
+            "description": "Order ID",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_documents": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OrderDocument"
+                      }
+                    }
+                  },
+                  "required": [
+                    "order_documents"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          }
+        }
       }
     },
     "/order_documents/{orderDocumentId}": {
@@ -7202,18 +7648,6 @@
       }
     },
     "/order_item_product_mappings": {
-      "delete": {
-        "operationId": "delete-order_item_product_mappings",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "summary": "Delete an OrderItemProductMapping",
-        "tags": [
-          "OrderItemProductMapping"
-        ]
-      },
       "get": {
         "description": "",
         "operationId": "get-order_item_product_mappings",
@@ -7304,7 +7738,52 @@
             "type": "string"
           }
         }
-      ]
+      ],
+      "delete": {
+        "summary": "Delete order item product mapping",
+        "tags": [
+          "OrderItemProductMapping"
+        ],
+        "operationId": "delete-order_item_product_mappings",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_item_product_mapping": {
+                      "$ref": "#/components/schemas/OrderItemProductMapping"
+                    }
+                  },
+                  "required": [
+                    "order_item_product_mapping"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "orderItemProductMappingId",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ]
+      }
     },
     "/orders": {
       "get": {
@@ -9185,6 +9664,161 @@
         "x-stoplight": {
           "id": "iiznyp7fywv6i"
         }
+      },
+      "get": {
+        "summary": "Get pre-order reservation",
+        "tags": [
+          "PreOrderReservation"
+        ],
+        "operationId": "get-v1-pre_order_reservations-pre_order_reservation_id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pre_order_reservation": {
+                      "$ref": "#/components/schemas/PreOrderReservation"
+                    }
+                  },
+                  "required": [
+                    "pre_order_reservation"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pre_order_reservation_id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "Update pre-order reservation (PUT alias)",
+        "tags": [
+          "PreOrderReservation"
+        ],
+        "operationId": "put-v1-pre_order_reservations-pre_order_reservation_id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pre_order_reservation": {
+                      "$ref": "#/components/schemas/PreOrderReservation"
+                    }
+                  },
+                  "required": [
+                    "pre_order_reservation"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pre_order_reservation": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "type": "string"
+                      },
+                      "end_reservation_date": {
+                        "type": "string",
+                        "nullable": true,
+                        "format": "date-time"
+                      },
+                      "pre_order_reservation_items_attributes": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "product_id": {
+                              "type": "integer",
+                              "format": "int64",
+                              "minimum": 1
+                            },
+                            "quantity": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "unassigned_quantity": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "consumed_quantity": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "product_id",
+                            "quantity"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "pre_order_reservation"
+                ]
+              },
+              "example": {
+                "pre_order_reservation": {
+                  "end_reservation_date": "2027-01-31T12:00:00Z"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pre_order_reservation_id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ]
       }
     },
     "/preparation_runs": {
@@ -9213,6 +9847,81 @@
         "tags": [
           "PreparationRun"
         ]
+      },
+      "post": {
+        "summary": "Create picking run",
+        "tags": [
+          "PreparationRun"
+        ],
+        "operationId": "post-v1-preparation_runs",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "preparation_run": {
+                      "$ref": "#/components/schemas/PreparationRun"
+                    }
+                  },
+                  "required": [
+                    "preparation_run"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "preparation_run": {
+                    "type": "object",
+                    "properties": {
+                      "preparation_search_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 1
+                      },
+                      "preparation_run_preparator_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "preparation_search_id"
+                    ]
+                  }
+                },
+                "required": [
+                  "preparation_run"
+                ]
+              },
+              "example": {
+                "preparation_run": {
+                  "preparation_search_id": 15
+                }
+              }
+            }
+          },
+          "description": "The picking search ID is required. The picker ID is optional."
+        }
       }
     },
     "/preparation_runs/{preparationRunId}": {
@@ -9475,6 +10184,64 @@
           "ProductAdditionalField"
         ],
         "x-internal": false
+      },
+      "get": {
+        "summary": "List custom product fields",
+        "tags": [
+          "ProductAdditionalField"
+        ],
+        "operationId": "get-v1-product_additional_fields",
+        "parameters": [
+          {
+            "name": "search[product_id__eq]",
+            "in": "query",
+            "required": true,
+            "description": "Product ID",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "search[key__eq]",
+            "in": "query",
+            "required": false,
+            "description": "Field key.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_additional_fields": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ProductAdditionalField"
+                      }
+                    }
+                  },
+                  "required": [
+                    "product_additional_fields"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        }
       }
     },
     "/product_additional_fields/product_id/{product_id}": {
@@ -13132,6 +13899,51 @@
           "id": "kn9ow29yl6eep"
         },
         "x-internal": false
+      },
+      "delete": {
+        "summary": "Delete supplier stock type",
+        "tags": [
+          "SupplierStockType"
+        ],
+        "operationId": "delete-v1-supplier_stock_types-supplier_stock_type_id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "supplier_stock_type": {
+                      "$ref": "#/components/schemas/SupplierStockType"
+                    }
+                  },
+                  "required": [
+                    "supplier_stock_type"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "name": "supplier_stock_type_id",
+            "in": "path",
+            "required": true
+          }
+        ]
       }
     },
     "/suppliers": {
@@ -15427,6 +16239,2966 @@
         }
       },
       "parameters": []
+    },
+    "/apiaries": {
+      "get": {
+        "summary": "List picking stations",
+        "tags": [
+          "Apiary"
+        ],
+        "operationId": "get-v1-apiaries",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "apiaries": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Apiary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "apiaries"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          }
+        }
+      }
+    },
+    "/apiaries/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Apiary ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get picking station",
+        "tags": [
+          "Apiary"
+        ],
+        "operationId": "get-v1-apiaries-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "apiary": {
+                      "$ref": "#/components/schemas/Apiary"
+                    }
+                  },
+                  "required": [
+                    "apiary"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      }
+    },
+    "/apiary_boxes": {
+      "get": {
+        "summary": "List picking bins",
+        "tags": [
+          "ApiaryBox"
+        ],
+        "operationId": "get-v1-apiary_boxes",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "apiary_boxes": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ApiaryBox"
+                      }
+                    }
+                  },
+                  "required": [
+                    "apiary_boxes"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          }
+        }
+      }
+    },
+    "/apiary_boxes/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "ApiaryBox ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get picking bin",
+        "tags": [
+          "ApiaryBox"
+        ],
+        "operationId": "get-v1-apiary_boxes-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "apiary_box": {
+                      "$ref": "#/components/schemas/ApiaryBox"
+                    }
+                  },
+                  "required": [
+                    "apiary_box"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      }
+    },
+    "/carriers/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Carrier ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get carrier",
+        "tags": [
+          "Carrier"
+        ],
+        "operationId": "get-v1-carriers-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "carrier": {
+                      "$ref": "#/components/schemas/Carrier"
+                    }
+                  },
+                  "required": [
+                    "carrier"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      }
+    },
+    "/order_additional_fields": {
+      "get": {
+        "summary": "List custom order fields",
+        "tags": [
+          "OrderAdditionalField"
+        ],
+        "operationId": "get-v1-order_additional_fields",
+        "parameters": [
+          {
+            "name": "search[order_id__eq]",
+            "in": "query",
+            "required": true,
+            "description": "Order ID",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "search[key__eq]",
+            "in": "query",
+            "required": false,
+            "description": "Field key.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_additional_fields": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OrderAdditionalField"
+                      }
+                    }
+                  },
+                  "required": [
+                    "order_additional_fields"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        }
+      },
+      "post": {
+        "summary": "Create custom order field",
+        "tags": [
+          "OrderAdditionalField"
+        ],
+        "operationId": "post-v1-order_additional_fields",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_additional_field": {
+                      "$ref": "#/components/schemas/OrderAdditionalField"
+                    }
+                  },
+                  "required": [
+                    "order_additional_field"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_additional_field": {
+                    "type": "object",
+                    "properties": {
+                      "order_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 1
+                      },
+                      "source": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "source_ref": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "key": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "anyOf": [
+                      {
+                        "required": [
+                          "order_id"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "source",
+                          "source_ref"
+                        ]
+                      }
+                    ],
+                    "required": [
+                      "key",
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "order_additional_field"
+                ]
+              },
+              "example": {
+                "order_additional_field": {
+                  "order_id": 123,
+                  "key": "gift_message",
+                  "value": "Happy birthday"
+                }
+              }
+            }
+          },
+          "description": "The field key and value are required. Identify the order with its numeric ID or with both its source and source reference."
+        }
+      }
+    },
+    "/order_additional_fields/order_id/{order_id}": {
+      "parameters": [
+        {
+          "name": "order_id",
+          "in": "path",
+          "required": true,
+          "description": "Order ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "patch": {
+        "summary": "Update custom order field by order ID",
+        "tags": [
+          "OrderAdditionalField"
+        ],
+        "operationId": "patch-v1-order_additional_fields-order_id-order_id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_additional_field": {
+                      "$ref": "#/components/schemas/OrderAdditionalField"
+                    }
+                  },
+                  "required": [
+                    "order_additional_field"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_additional_field": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "order_additional_field"
+                ]
+              },
+              "example": {
+                "order_additional_field": {
+                  "key": "gift_message",
+                  "value": "Happy birthday"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/order_additional_fields/source/{source}/source_ref/{source_ref}": {
+      "parameters": [
+        {
+          "name": "source",
+          "in": "path",
+          "required": true,
+          "description": "Order source",
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        {
+          "name": "source_ref",
+          "in": "path",
+          "required": true,
+          "description": "Order reference in the source",
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ],
+      "patch": {
+        "summary": "Update custom order field by source reference",
+        "tags": [
+          "OrderAdditionalField"
+        ],
+        "operationId": "patch-v1-order_additional_fields-source-source-source_ref-source_ref",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_additional_field": {
+                      "$ref": "#/components/schemas/OrderAdditionalField"
+                    }
+                  },
+                  "required": [
+                    "order_additional_field"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_additional_field": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "order_additional_field"
+                ]
+              },
+              "example": {
+                "order_additional_field": {
+                  "key": "gift_message",
+                  "value": "Happy birthday"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/order_additional_fields/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "OrderAdditionalField ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "delete": {
+        "summary": "Delete custom order field",
+        "tags": [
+          "OrderAdditionalField"
+        ],
+        "operationId": "delete-v1-order_additional_fields-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_additional_field": {
+                      "$ref": "#/components/schemas/OrderAdditionalField"
+                    }
+                  },
+                  "required": [
+                    "order_additional_field"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      },
+      "get": {
+        "summary": "Get custom order field",
+        "tags": [
+          "OrderAdditionalField"
+        ],
+        "operationId": "get-v1-order_additional_fields-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_additional_field": {
+                      "$ref": "#/components/schemas/OrderAdditionalField"
+                    }
+                  },
+                  "required": [
+                    "order_additional_field"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update custom order field",
+        "tags": [
+          "OrderAdditionalField"
+        ],
+        "operationId": "patch-v1-order_additional_fields-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_additional_field": {
+                      "$ref": "#/components/schemas/OrderAdditionalField"
+                    }
+                  },
+                  "required": [
+                    "order_additional_field"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_additional_field": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "order_additional_field"
+                ]
+              },
+              "example": {
+                "order_additional_field": {
+                  "value": "Happy birthday"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update custom order field (PUT alias)",
+        "tags": [
+          "OrderAdditionalField"
+        ],
+        "operationId": "put-v1-order_additional_fields-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_additional_field": {
+                      "$ref": "#/components/schemas/OrderAdditionalField"
+                    }
+                  },
+                  "required": [
+                    "order_additional_field"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_additional_field": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "order_additional_field"
+                ]
+              },
+              "example": {
+                "order_additional_field": {
+                  "value": "Happy birthday"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/order_dispatches": {
+      "get": {
+        "summary": "List order dispatches",
+        "tags": [
+          "OrderDispatch"
+        ],
+        "operationId": "get-v1-order_dispatches",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_dispatches": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OrderDispatch"
+                      }
+                    }
+                  },
+                  "required": [
+                    "order_dispatches"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          }
+        }
+      }
+    },
+    "/order_items/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "OrderItem ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get order item",
+        "tags": [
+          "OrderItem"
+        ],
+        "operationId": "get-v1-order_items-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_item": {
+                      "$ref": "#/components/schemas/OrderItem"
+                    }
+                  },
+                  "required": [
+                    "order_item"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update order item",
+        "tags": [
+          "OrderItem"
+        ],
+        "operationId": "patch-v1-order_items-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_item": {
+                      "$ref": "#/components/schemas/OrderItem"
+                    }
+                  },
+                  "required": [
+                    "order_item"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_item": {
+                    "type": "object",
+                    "properties": {
+                      "product_ref": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "integer"
+                      },
+                      "product_source": {
+                        "type": "string"
+                      },
+                      "product_source_ref": {
+                        "type": "string"
+                      },
+                      "product_ean": {
+                        "type": "string"
+                      },
+                      "stock_type_ref": {
+                        "type": "string"
+                      },
+                      "price_tax_included_cents": {
+                        "type": "integer"
+                      },
+                      "price_tax_included_currency": {
+                        "type": "string"
+                      },
+                      "tax_cents": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "order_item"
+                ]
+              },
+              "example": {
+                "order_item": {
+                  "quantity": 3
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update order item (PUT alias)",
+        "tags": [
+          "OrderItem"
+        ],
+        "operationId": "put-v1-order_items-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_item": {
+                      "$ref": "#/components/schemas/OrderItem"
+                    }
+                  },
+                  "required": [
+                    "order_item"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_item": {
+                    "type": "object",
+                    "properties": {
+                      "product_ref": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "integer"
+                      },
+                      "product_source": {
+                        "type": "string"
+                      },
+                      "product_source_ref": {
+                        "type": "string"
+                      },
+                      "product_ean": {
+                        "type": "string"
+                      },
+                      "stock_type_ref": {
+                        "type": "string"
+                      },
+                      "price_tax_included_cents": {
+                        "type": "integer"
+                      },
+                      "price_tax_included_currency": {
+                        "type": "string"
+                      },
+                      "tax_cents": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "order_item"
+                ]
+              },
+              "example": {
+                "order_item": {
+                  "quantity": 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{orderId}/order_items/{id}": {
+      "parameters": [
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "description": "Order ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "OrderItem ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get order item by order",
+        "tags": [
+          "OrderItem"
+        ],
+        "operationId": "get-v1-orders-orderId-order_items-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_item": {
+                      "$ref": "#/components/schemas/OrderItem"
+                    }
+                  },
+                  "required": [
+                    "order_item"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update order item by order",
+        "tags": [
+          "OrderItem"
+        ],
+        "operationId": "patch-v1-orders-orderId-order_items-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_item": {
+                      "$ref": "#/components/schemas/OrderItem"
+                    }
+                  },
+                  "required": [
+                    "order_item"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_item": {
+                    "type": "object",
+                    "properties": {
+                      "product_ref": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "integer"
+                      },
+                      "product_source": {
+                        "type": "string"
+                      },
+                      "product_source_ref": {
+                        "type": "string"
+                      },
+                      "product_ean": {
+                        "type": "string"
+                      },
+                      "stock_type_ref": {
+                        "type": "string"
+                      },
+                      "price_tax_included_cents": {
+                        "type": "integer"
+                      },
+                      "price_tax_included_currency": {
+                        "type": "string"
+                      },
+                      "tax_cents": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "order_item"
+                ]
+              },
+              "example": {
+                "order_item": {
+                  "quantity": 3
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update order item by order (PUT alias)",
+        "tags": [
+          "OrderItem"
+        ],
+        "operationId": "put-v1-orders-orderId-order_items-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_item": {
+                      "$ref": "#/components/schemas/OrderItem"
+                    }
+                  },
+                  "required": [
+                    "order_item"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_item": {
+                    "type": "object",
+                    "properties": {
+                      "product_ref": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "integer"
+                      },
+                      "product_source": {
+                        "type": "string"
+                      },
+                      "product_source_ref": {
+                        "type": "string"
+                      },
+                      "product_ean": {
+                        "type": "string"
+                      },
+                      "stock_type_ref": {
+                        "type": "string"
+                      },
+                      "price_tax_included_cents": {
+                        "type": "integer"
+                      },
+                      "price_tax_included_currency": {
+                        "type": "string"
+                      },
+                      "tax_cents": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "order_item"
+                ]
+              },
+              "example": {
+                "order_item": {
+                  "quantity": 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{orderId}/shipments": {
+      "parameters": [
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "description": "Order ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "List shipments by order",
+        "tags": [
+          "Shipment"
+        ],
+        "operationId": "get-v1-orders-orderId-shipments",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          },
+          {
+            "name": "search[shipping_ref__eq]",
+            "in": "query",
+            "required": false,
+            "description": "Shipment tracking reference.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search[package_id__eq]",
+            "in": "query",
+            "required": false,
+            "description": "Package ID.",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shipments": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Shipment"
+                      }
+                    }
+                  },
+                  "required": [
+                    "shipments"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          }
+        }
+      },
+      "post": {
+        "summary": "Create shipment by order",
+        "tags": [
+          "Shipment"
+        ],
+        "operationId": "post-v1-orders-orderId-shipments",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shipment": {
+                      "$ref": "#/components/schemas/Shipment"
+                    }
+                  },
+                  "required": [
+                    "shipment"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "shipment": {
+                    "type": "object",
+                    "properties": {
+                      "carrier_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 1
+                      },
+                      "order_items": {
+                        "type": "array",
+                        "description": "If not specified, all items in the order will be considered as included in the shipment.",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "order_item_id"
+                          ],
+                          "properties": {
+                            "item_quantity": {
+                              "type": "integer"
+                            },
+                            "order_item_id": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      },
+                      "shipping_method_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 1
+                      },
+                      "shipping_ref": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "tracking_url": {
+                        "type": "string",
+                        "description": "If omitted, Shippingbo obtains the tracking URL from the selected carrier. Specify it if the carrier cannot provide one."
+                      },
+                      "ship_order": {
+                        "type": "boolean",
+                        "x-stoplight": {
+                          "id": "svsc7lzkv7s7j"
+                        },
+                        "description": "Force the order to the **shipped** state even if the shipping is partial"
+                      },
+                      "total_weight": {
+                        "type": "integer",
+                        "x-stoplight": {
+                          "id": "0wisjhw4mtuk0"
+                        },
+                        "description": "In grams"
+                      },
+                      "serial_numbers": {
+                        "type": "array",
+                        "x-stoplight": {
+                          "id": "u59h6wni3ox4w"
+                        },
+                        "items": {
+                          "x-stoplight": {
+                            "id": "sktw6mhgjk27n"
+                          },
+                          "type": "object",
+                          "required": [
+                            "order_item_id"
+                          ],
+                          "properties": {
+                            "order_item_id": {
+                              "type": "integer",
+                              "x-stoplight": {
+                                "id": "yc45kb95lmeeb"
+                              }
+                            },
+                            "number": {
+                              "type": "string",
+                              "x-stoplight": {
+                                "id": "00rvm39eiu2ls"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "package_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 1
+                      },
+                      "sscc_barcode": {
+                        "type": "string"
+                      },
+                      "ship_items": {
+                        "type": "boolean"
+                      },
+                      "meta_data": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "anyOf": [
+                      {
+                        "required": [
+                          "shipping_method_id"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "carrier_id"
+                        ]
+                      }
+                    ],
+                    "required": [
+                      "shipping_ref"
+                    ]
+                  }
+                },
+                "required": [
+                  "shipment"
+                ]
+              },
+              "example": {
+                "shipment": {
+                  "shipping_method_id": 5,
+                  "shipping_ref": "SHIP-12345"
+                }
+              }
+            }
+          },
+          "description": "The path identifies the order. Supply the tracking reference and either a shipping method ID or a carrier ID."
+        }
+      }
+    },
+    "/orders/{orderId}/shipments/{id}": {
+      "parameters": [
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "description": "Order ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Shipment ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get shipment by order",
+        "tags": [
+          "Shipment"
+        ],
+        "operationId": "get-v1-orders-orderId-shipments-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shipment": {
+                      "$ref": "#/components/schemas/Shipment"
+                    }
+                  },
+                  "required": [
+                    "shipment"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      }
+    },
+    "/pre_order_reservation_items": {
+      "post": {
+        "summary": "Create pre-order reservation item",
+        "tags": [
+          "PreOrderReservationItem"
+        ],
+        "operationId": "post-v1-pre_order_reservation_items",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pre_order_reservation_item": {
+                      "$ref": "#/components/schemas/PreOrderReservationItem"
+                    }
+                  },
+                  "required": [
+                    "pre_order_reservation_item"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pre_order_reservation_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 1
+                      },
+                      "product_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 1
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "pre_order_reservation_id",
+                      "product_id",
+                      "quantity"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pre_order_reservation_item": {
+                        "type": "object",
+                        "properties": {
+                          "pre_order_reservation_id": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 1
+                          },
+                          "product_ref": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "quantity": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "source": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "source_ref": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "order_source": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "reservation_date": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "end_reservation_date": {
+                            "type": "string",
+                            "nullable": true,
+                            "format": "date-time"
+                          }
+                        },
+                        "anyOf": [
+                          {
+                            "required": [
+                              "pre_order_reservation_id"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "source",
+                              "source_ref",
+                              "order_source",
+                              "reservation_date"
+                            ]
+                          }
+                        ],
+                        "required": [
+                          "product_ref",
+                          "quantity"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "pre_order_reservation_item"
+                    ]
+                  }
+                ]
+              },
+              "example": {
+                "pre_order_reservation_id": 12,
+                "product_id": 45,
+                "quantity": 5
+              }
+            }
+          },
+          "description": "Use reservation and product IDs, or a product reference and either a reservation ID or the source fields and reservation date."
+        }
+      }
+    },
+    "/pre_order_reservation_items/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "PreOrderReservationItem ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get pre-order reservation item",
+        "tags": [
+          "PreOrderReservationItem"
+        ],
+        "operationId": "get-v1-pre_order_reservation_items-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pre_order_reservation_item": {
+                      "$ref": "#/components/schemas/PreOrderReservationItem"
+                    }
+                  },
+                  "required": [
+                    "pre_order_reservation_item"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update pre-order reservation item",
+        "tags": [
+          "PreOrderReservationItem"
+        ],
+        "operationId": "patch-v1-pre_order_reservation_items-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pre_order_reservation_item": {
+                      "$ref": "#/components/schemas/PreOrderReservationItem"
+                    }
+                  },
+                  "required": [
+                    "pre_order_reservation_item"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "quantity"
+                ]
+              },
+              "example": {
+                "quantity": 6
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update pre-order reservation item (PUT alias)",
+        "tags": [
+          "PreOrderReservationItem"
+        ],
+        "operationId": "put-v1-pre_order_reservation_items-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pre_order_reservation_item": {
+                      "$ref": "#/components/schemas/PreOrderReservationItem"
+                    }
+                  },
+                  "required": [
+                    "pre_order_reservation_item"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "quantity"
+                ]
+              },
+              "example": {
+                "quantity": 6
+              }
+            }
+          }
+        }
+      }
+    },
+    "/preparation_searches": {
+      "get": {
+        "summary": "List picking searches",
+        "tags": [
+          "PreparationSearch"
+        ],
+        "operationId": "get-v1-preparation_searches",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of results to return.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Pagination offset.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "search[address_label_config_id__eq]",
+            "in": "query",
+            "required": false,
+            "description": "Shipping label configuration ID.",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "search[name__eq]",
+            "in": "query",
+            "required": false,
+            "description": "Picking search name.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "preparation_searches": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PreparationSearch"
+                      }
+                    }
+                  },
+                  "required": [
+                    "preparation_searches"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          }
+        }
+      }
+    },
+    "/preparation_searches/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "PreparationSearch ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get picking search",
+        "tags": [
+          "PreparationSearch"
+        ],
+        "operationId": "get-v1-preparation_searches-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "preparation_search": {
+                      "$ref": "#/components/schemas/PreparationSearch"
+                    }
+                  },
+                  "required": [
+                    "preparation_search"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      }
+    },
+    "/product_additional_fields/user_ref/{user_ref}": {
+      "parameters": [
+        {
+          "name": "user_ref",
+          "in": "path",
+          "required": true,
+          "description": "Product reference",
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ],
+      "patch": {
+        "summary": "Update custom product field by product reference",
+        "tags": [
+          "ProductAdditionalField"
+        ],
+        "operationId": "patch-v1-product_additional_fields-user_ref-user_ref",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_additional_field": {
+                      "$ref": "#/components/schemas/ProductAdditionalField"
+                    }
+                  },
+                  "required": [
+                    "product_additional_field"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "product_additional_field": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "product_additional_field"
+                ]
+              },
+              "example": {
+                "product_additional_field": {
+                  "key": "color",
+                  "value": "Blue"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/product_additional_fields/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "ProductAdditionalField ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "delete": {
+        "summary": "Delete custom product field",
+        "tags": [
+          "ProductAdditionalField"
+        ],
+        "operationId": "delete-v1-product_additional_fields-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_additional_field": {
+                      "$ref": "#/components/schemas/ProductAdditionalField"
+                    }
+                  },
+                  "required": [
+                    "product_additional_field"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      },
+      "get": {
+        "summary": "Get custom product field",
+        "tags": [
+          "ProductAdditionalField"
+        ],
+        "operationId": "get-v1-product_additional_fields-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_additional_field": {
+                      "$ref": "#/components/schemas/ProductAdditionalField"
+                    }
+                  },
+                  "required": [
+                    "product_additional_field"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update custom product field",
+        "tags": [
+          "ProductAdditionalField"
+        ],
+        "operationId": "patch-v1-product_additional_fields-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_additional_field": {
+                      "$ref": "#/components/schemas/ProductAdditionalField"
+                    }
+                  },
+                  "required": [
+                    "product_additional_field"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "product_additional_field": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "product_additional_field"
+                ]
+              },
+              "example": {
+                "product_additional_field": {
+                  "value": "Blue"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update custom product field (PUT alias)",
+        "tags": [
+          "ProductAdditionalField"
+        ],
+        "operationId": "put-v1-product_additional_fields-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_additional_field": {
+                      "$ref": "#/components/schemas/ProductAdditionalField"
+                    }
+                  },
+                  "required": [
+                    "product_additional_field"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "product_additional_field": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "product_additional_field"
+                ]
+              },
+              "example": {
+                "product_additional_field": {
+                  "value": "Blue"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/product_barcodes/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "ProductBarcode ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "delete": {
+        "summary": "Delete product barcode",
+        "tags": [
+          "ProductBarcode"
+        ],
+        "operationId": "delete-v1-product_barcodes-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_barcode": {
+                      "$ref": "#/components/schemas/ProductBarcode"
+                    }
+                  },
+                  "required": [
+                    "product_barcode"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      }
+    },
+    "/product_slot_configs": {
+      "post": {
+        "summary": "Create product slot configuration",
+        "tags": [
+          "ProductSlotConfig"
+        ],
+        "operationId": "post-v1-product_slot_configs",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_slot_config": {
+                      "$ref": "#/components/schemas/ProductSlotConfig"
+                    }
+                  },
+                  "required": [
+                    "product_slot_config"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "product_slot_config": {
+                    "type": "object",
+                    "properties": {
+                      "product_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 1
+                      },
+                      "need_refill_picking": {
+                        "type": "boolean"
+                      },
+                      "product_stock_limit": {
+                        "type": "integer",
+                        "nullable": true,
+                        "minimum": 0
+                      },
+                      "product_stock_target": {
+                        "type": "integer",
+                        "nullable": true,
+                        "minimum": 0,
+                        "description": "When both values are set, this target must exceed the stock limit."
+                      },
+                      "refill_mode": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          "slot",
+                          "product",
+                          null
+                        ]
+                      },
+                      "kit_stock_rule": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          "kit_supply",
+                          null
+                        ]
+                      }
+                    },
+                    "required": [
+                      "product_id"
+                    ]
+                  }
+                },
+                "required": [
+                  "product_slot_config"
+                ]
+              },
+              "example": {
+                "product_slot_config": {
+                  "product_id": 45,
+                  "product_stock_limit": 5,
+                  "product_stock_target": 20
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/product_slot_configs/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "ProductSlotConfig ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "delete": {
+        "summary": "Delete product slot configuration",
+        "tags": [
+          "ProductSlotConfig"
+        ],
+        "operationId": "delete-v1-product_slot_configs-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_slot_config": {
+                      "$ref": "#/components/schemas/ProductSlotConfig"
+                    }
+                  },
+                  "required": [
+                    "product_slot_config"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      },
+      "get": {
+        "summary": "Get product slot configuration",
+        "tags": [
+          "ProductSlotConfig"
+        ],
+        "operationId": "get-v1-product_slot_configs-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_slot_config": {
+                      "$ref": "#/components/schemas/ProductSlotConfig"
+                    }
+                  },
+                  "required": [
+                    "product_slot_config"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update product slot configuration",
+        "tags": [
+          "ProductSlotConfig"
+        ],
+        "operationId": "patch-v1-product_slot_configs-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_slot_config": {
+                      "$ref": "#/components/schemas/ProductSlotConfig"
+                    }
+                  },
+                  "required": [
+                    "product_slot_config"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "product_slot_config": {
+                    "type": "object",
+                    "properties": {
+                      "need_refill_picking": {
+                        "type": "boolean"
+                      },
+                      "product_stock_limit": {
+                        "type": "integer",
+                        "nullable": true,
+                        "minimum": 0
+                      },
+                      "product_stock_target": {
+                        "type": "integer",
+                        "nullable": true,
+                        "minimum": 0,
+                        "description": "When both values are set, this target must exceed the stock limit."
+                      },
+                      "refill_mode": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          "slot",
+                          "product",
+                          null
+                        ]
+                      },
+                      "kit_stock_rule": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          "kit_supply",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "product_slot_config"
+                ]
+              },
+              "example": {
+                "product_slot_config": {
+                  "product_stock_limit": 5,
+                  "product_stock_target": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update product slot configuration (PUT alias)",
+        "tags": [
+          "ProductSlotConfig"
+        ],
+        "operationId": "put-v1-product_slot_configs-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_slot_config": {
+                      "$ref": "#/components/schemas/ProductSlotConfig"
+                    }
+                  },
+                  "required": [
+                    "product_slot_config"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          },
+          "400": {
+            "description": "Missing or invalid parameters."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "product_slot_config": {
+                    "type": "object",
+                    "properties": {
+                      "need_refill_picking": {
+                        "type": "boolean"
+                      },
+                      "product_stock_limit": {
+                        "type": "integer",
+                        "nullable": true,
+                        "minimum": 0
+                      },
+                      "product_stock_target": {
+                        "type": "integer",
+                        "nullable": true,
+                        "minimum": 0,
+                        "description": "When both values are set, this target must exceed the stock limit."
+                      },
+                      "refill_mode": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          "slot",
+                          "product",
+                          null
+                        ]
+                      },
+                      "kit_stock_rule": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          "kit_supply",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "product_slot_config"
+                ]
+              },
+              "example": {
+                "product_slot_config": {
+                  "product_stock_limit": 5,
+                  "product_stock_target": 20
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/return_label_summaries": {
+      "get": {
+        "summary": "List return label summaries",
+        "tags": [
+          "ReturnLabelSummary"
+        ],
+        "operationId": "get-v1-return_label_summaries",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "return_label_summaries": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ReturnLabelSummary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "return_label_summaries"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          }
+        }
+      }
+    },
+    "/shipments/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Shipment ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get shipment",
+        "tags": [
+          "Shipment"
+        ],
+        "operationId": "get-v1-shipments-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shipment": {
+                      "$ref": "#/components/schemas/Shipment"
+                    }
+                  },
+                  "required": [
+                    "shipment"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      }
+    },
+    "/shipping_methods/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "ShippingMethod ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get shipping method",
+        "tags": [
+          "ShippingMethod"
+        ],
+        "operationId": "get-v1-shipping_methods-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shipping_method": {
+                      "$ref": "#/components/schemas/ShippingMethod"
+                    }
+                  },
+                  "required": [
+                    "shipping_method"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      }
+    },
+    "/supplier_products/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "SupplierProduct ID",
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get supplier product",
+        "tags": [
+          "SupplierProduct"
+        ],
+        "operationId": "get-v1-supplier_products-id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "supplier_product": {
+                      "$ref": "#/components/schemas/SupplierProduct"
+                    }
+                  },
+                  "required": [
+                    "supplier_product"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied."
+          },
+          "404": {
+            "description": "Resource not found."
+          }
+        }
+      }
     }
   },
   "servers": [
