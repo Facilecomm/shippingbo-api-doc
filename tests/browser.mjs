@@ -214,6 +214,24 @@ try {
   await page.locator('#menu').click()
   await page.locator('aside .api-group[open] summary').getByText('Other resources',{exact:true}).waitFor()
   assert.deepEqual(errors,[])
+  // File endpoints must describe a download, never an empty JSON object.
+  const pdfRoutes = [
+    'get/address_labels/{address_label_id}/file',
+    'get/background_jobs/{background_job_id}/file',
+    'get/order_documents/{orderDocumentId}/file',
+  ]
+  for (const [language, label, width] of [['FR', 'Fichier binaire', 1440], ['EN', 'Binary file', 390]]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.locator('header button').filter({ hasText: new RegExp('^' + language + '$') }).click()
+    for (const route of pdfRoutes) {
+      await page.goto(new URL('#' + route, page.url()).href)
+      await page.locator('main .line').getByText(route.slice(3), { exact: true }).waitFor({ timeout: 5000 })
+      const pdf = page.locator('.responses [data-section="200:application/pdf"]')
+      await pdf.getByText(label, { exact: true }).waitFor({ timeout: 5000 })
+      assert.equal(await pdf.locator('.json-view, .properties').count(), 0)
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    }
+  }
   console.log('Chromium OK',ids.length,'operations',guides.length,'tutorials')
 } finally {
   await browser?.close()
