@@ -66,7 +66,7 @@ try {
     for (const category of lang==='fr'?['Commandes','Produits']:['Orders','Products']) {
       await page.locator('aside .api-group summary').getByText(category,{exact:true}).waitFor()
     }
-    for (const method of ['GET','POST','PATCH','DELETE']) {
+    for (const method of ['GET','POST','PUT','PATCH','DELETE']) {
       const badge = page.locator('main .method').getByText(method,{exact:true}).first()
       assert(await badge.isVisible(),method)
       assert(await badge.evaluate(el=>el.scrollWidth<=el.clientWidth),method)
@@ -115,7 +115,7 @@ try {
   assert(!await page.locator('body').evaluate(el=>el.classList.contains('open')))
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1))
 
-  // The current Shippingbo contract has no PUT operation. Exercise the badge through the data loader.
+  // Exercise the fallback title and category with a resource absent from the current contract.
   const updated = json('api')
   updated.paths['/integration_test'] = {put:{responses:{200:{description:'OK'}}}}
   await page.route(base+'api.json', route=>route.fulfill({json:updated}))
