@@ -6953,7 +6953,7 @@
             }
           }
         },
-        "description": "If you don't have credentials you can create them [here](https://developer.shippingbo.com/docs/api/3cyqfc8phvbca-create-a-shippingbo-application)"
+        "description": "Need credentials? See [Create an application](#doc/create-application)."
       }
     },
     "responses": {
