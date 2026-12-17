@@ -50,6 +50,34 @@ Renseignez le résumé et les descriptions de référence dans le fichier OpenAP
 
 Ajoutez la même clé dans `docs/fr.json` et `docs/guides.json` (anglais), avec le titre, le HTML, la catégorie, les exemples et le sommaire. Pour l’afficher dans un parcours, ajoutez sa clé à `tracks` dans `docs/app.js`. Utilisez `#doc/identifiant` pour lier un tutoriel et `#get/orders` pour lier une opération. Les images se placent dans `docs/assets/images/` et s’utilisent avec des chemins relatifs. Les tableaux de quotas proviennent du tutoriel `throttling`. Utilisez des données fictives et des identifiants de substitution dans les exemples et les captures.
 
+## Contrôler les droits et les paramètres d’une opération
+
+Pour l’API v1, vérifier le couple contrôleur/action dans les routes Rails puis dans
+`RequestableRoutesByApiV1`. Une action autorisée par cette liste ne garantit pas
+qu’une application dispose du droit de l’appeler.
+
+Comparer les scopes activés par Doorkeeper dans le serveur OAuth aux rôles attribués
+par `OauthApplicationUserActivator` et aux actions de `AccessAuthorizationFactory`
+dans OMS. Le rôle de base `Api` est attribué automatiquement. Certaines options,
+la propriété de la ressource et les politiques du compte peuvent encore limiter l’accès.
+
+- Déclarer les scopes publics dans le flux `ShippingboAuth`. Chaque objet du tableau
+  `security` est une possibilité distincte. Garder les deux en-têtes communs dans
+  chaque possibilité. Les scopes réunis dans un même tableau sont cumulatifs.
+- Pour un accès de base, utiliser `x-scope-status` avec `base-access`.
+  En l’absence de correspondance vérifiée, utiliser `unverified-scope` ou
+  `unverified-route`. Ces deux états indiquent une incertitude documentaire.
+  L’authentification globale continue de s’appliquer.
+- Pour la création d’un webhook, `x-object-scopes` indique les alternatives à
+  ajouter à `web_hook` selon `object_class`. Vérifier les règles de
+  `UpdateHookConstants` et les contrôles du contrôleur.
+- Comparer les paramètres autorisés aux validations du modèle, aux valeurs par défaut,
+  aux transformations avant validation et aux tests de contrôleur. Vérifier les filtres
+  imposés par `MandatorySearchParamsForIndex`. Séparer les schémas de création,
+  de modification et de lecture lorsque les champs autorisés diffèrent.
+- Traduire chaque description dans `docs/api-fr.json`. Vérifier les variantes
+  de paramètres avec `npm test` puis le rendu avec `npm run test:browser`.
+
 ## Explorer les schémas OpenAPI
 
 Lancez `python3 -m http.server 8787 --directory docs` et ouvrez

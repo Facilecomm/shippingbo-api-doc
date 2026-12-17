@@ -46,6 +46,29 @@ function variants(spec, raw, state, t) {
   return options.join('')
 }
 
+function scopeInfo(op, t) {
+  const state = op['x-scope-status']
+  const alternatives = (op.security || [])
+    .filter(rule => rule.ShippingboAuth?.length)
+    .map(rule => rule.ShippingboAuth.map(scope => `<code>${e(scope)}</code>`).join(t(' et ', ' and ')))
+  if (!state && !alternatives.length) return ''
+  const detail = state === 'base-access'
+    ? t('Accès API de base, sans scope supplémentaire', 'Base API access, no additional scope')
+    : state === 'unverified-route'
+      ? t('Disponibilité de cette route en API v1 à confirmer', 'API v1 route availability unconfirmed')
+      : alternatives.length
+        ? alternatives.join(t(' ou ', ' or '))
+        : t('Aucun scope public confirmé', 'No confirmed public scope')
+  const rules = Object.entries(op['x-object-scopes'] || {})
+  const byObject = rules.length
+    ? `<details class="scope-rules"><summary>${t('Scope supplémentaire par objet', 'Additional scope by object')}</summary>
+       <dl>${rules.map(([name, scopes]) =>
+         `<dt><code>${e(name)}</code></dt><dd>${scopes.map(scope => `<code>${e(scope)}</code>`).join(t(' ou ', ' or '))}</dd>`
+       ).join('')}</dl></details>`
+    : ''
+  return `<p class="scope-info"><strong>${t('Accès OAuth', 'OAuth access')}</strong> ${detail}</p>${byObject}`
+}
+
 export function endpointView(context, operation, session) {
   const { t, translate, request } = context
   const { s: spec, m, p, item, op } = operation
@@ -244,5 +267,6 @@ export function endpointView(context, operation, session) {
       '</h2><p>' +
       t('Aucun format documenté', 'No documented media type') +
       '</p></section>'
+  html = scopeInfo(op, t) + html
   return { html, bind }
 }

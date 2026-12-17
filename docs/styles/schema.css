@@ -644,3 +644,29 @@ dialog.json-modal {
     flex-basis: 100%;
   }
 }
+
+.endpoint .scope-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  font-size: .9rem;
+}
+.endpoint .scope-info code {
+  padding: .18rem .45rem;
+  border-radius: .35rem;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.endpoint .scope-rules dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow-wrap: anywhere;
+  gap: .6rem;
+}
+.endpoint .scope-rules dd {
+  margin: 0;
+}
+@media (min-width: 700px) {
+  .endpoint .scope-rules dl { grid-template-columns: 1fr 1fr; }
+}
