@@ -2347,6 +2347,7 @@
             "description": "State displayed for the run",
             "enum": [
               "initialization",
+              "action_required",
               "new",
               "in_progress",
               "finished",
@@ -2355,27 +2356,43 @@
             "type": "string"
           },
           "actual_orders_count": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Number of orders in this preparation run.",
+            "minimum": 0
           },
           "actual_orders_ids": {
             "type": "array",
             "items": {
-              "type": "integer"
-            }
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "description": "IDs of the orders in this preparation run."
           },
           "preparation_search_id": {
-            "type": "integer"
+            "type": "integer",
+            "description": "ID of the saved picking search.",
+            "nullable": true,
+            "format": "int64",
+            "minimum": 1
           },
           "preparation_search_name": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "Name of the saved picking search."
           },
           "preparation_search_filters": {
             "type": "object",
-            "additionalProperties": {}
+            "additionalProperties": true,
+            "description": "Filters of the saved picking search, or null if no search is associated.",
+            "nullable": true
           },
           "preparation_run_preparator_id": {
-            "type": "integer"
+            "type": "integer",
+            "description": "ID of the preparator assigned to the run.",
+            "nullable": true,
+            "format": "int64",
+            "minimum": 1
           }
         },
         "title": "PreparationRun",
@@ -3223,19 +3240,27 @@
           },
           "custom_shipping_ref": {
             "type": "string",
-            "description": "custom tracking number"
+            "description": "custom tracking number",
+            "nullable": true
           },
           "custom_barcode": {
             "type": "string",
-            "description": "custom barcode to scan in the warehouse"
+            "description": "custom barcode to scan in the warehouse",
+            "nullable": true
           },
           "custom_shipping_method_id": {
             "type": "integer",
-            "description": "id of your selected shipping method"
+            "description": "id of your selected shipping method",
+            "nullable": true,
+            "format": "int64",
+            "minimum": 1
           },
           "custom_carrier_id": {
             "type": "integer",
-            "description": "id of your selected carrier"
+            "description": "id of your selected carrier",
+            "nullable": true,
+            "format": "int64",
+            "minimum": 1
           }
         }
       },
@@ -3268,7 +3293,10 @@
             }
           },
           "comment": {
-            "type": "string"
+            "type": "string",
+            "description": "Comment on the expected return line.",
+            "nullable": true,
+            "maxLength": 255
           }
         },
         "title": "ReturnOrderExpectedItem",
@@ -3511,7 +3539,9 @@
           "supplier_id": {
             "type": "integer",
             "nullable": true,
-            "description": "Supplier associated with this shipment."
+            "description": "Supplier associated with this shipment.",
+            "format": "int64",
+            "minimum": 1
           }
         }
       },
@@ -4301,38 +4331,62 @@
             }
           },
           "reception_type": {
-            "type": "string"
+            "type": "string",
+            "description": "Type of inbound delivery.",
+            "nullable": true
           },
           "comment": {
-            "type": "string"
+            "type": "string",
+            "description": "Comment on the inbound delivery.",
+            "nullable": true
           },
           "external_ref": {
-            "type": "string"
+            "type": "string",
+            "description": "External reference of the inbound delivery.",
+            "nullable": true
           },
           "packing_list": {
-            "type": "string"
+            "type": "string",
+            "description": "Packing list for this delivery.",
+            "nullable": true
           },
           "arrived_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "Arrival date and time with time zone.",
+            "nullable": true
           },
           "package_count": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Number of packages.",
+            "nullable": true,
+            "minimum": 0
           },
           "container": {
-            "type": "string"
+            "type": "string",
+            "description": "Container information.",
+            "nullable": true
           },
           "bonding_of_truck": {
-            "type": "string"
+            "type": "string",
+            "description": "Truck seal information.",
+            "nullable": true
           },
           "carrier": {
-            "type": "string"
+            "type": "string",
+            "description": "Carrier for the inbound delivery.",
+            "nullable": true
           },
           "driver_name": {
-            "type": "string"
+            "type": "string",
+            "description": "Name of the driver.",
+            "nullable": true
           },
           "pallet_count": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Number of pallets.",
+            "nullable": true,
+            "minimum": 0
           }
         }
       },
@@ -4467,19 +4521,25 @@
             "type": "string",
             "x-stoplight": {
               "id": "jm7uct09m76k7"
-            }
+            },
+            "format": "date-time"
           },
           "id": {
-            "type": "integer"
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
           },
           "product_id": {
-            "type": "integer"
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "nullable": true
           },
           "product_ref": {
             "type": "string"
           },
           "quantity": {
-            "minimum": 1,
+            "minimum": 0,
             "type": "integer"
           },
           "received_quantity": {
@@ -4493,27 +4553,31 @@
             "type": "string",
             "x-stoplight": {
               "id": "cff3fbhmijjaa"
-            }
+            },
+            "format": "date-time"
           },
           "comment": {
             "type": "string",
             "x-stoplight": {
               "id": "3yqr6wtm7hyoa"
-            }
+            },
+            "nullable": true
           },
           "product_user_ref": {
             "type": "string",
             "x-stoplight": {
               "id": "tuxdzh69jehrm"
             },
-            "readOnly": true
+            "readOnly": true,
+            "nullable": true
           },
           "product_ean13": {
             "type": "string",
             "x-stoplight": {
               "id": "xpil5n1nt7nl9"
             },
-            "readOnly": true
+            "readOnly": true,
+            "nullable": true
           },
           "expected_serials": {
             "type": "array",
@@ -18757,10 +18821,14 @@
                     "format": "date-time"
                   },
                   "package_count": {
-                    "type": "integer"
+                    "type": "integer",
+                    "minimum": 0,
+                    "nullable": true
                   },
                   "pallet_count": {
-                    "type": "integer"
+                    "type": "integer",
+                    "minimum": 0,
+                    "nullable": true
                   },
                   "container": {
                     "type": "string"
@@ -19864,10 +19932,14 @@
                     "format": "date-time"
                   },
                   "package_count": {
-                    "type": "integer"
+                    "type": "integer",
+                    "minimum": 0,
+                    "nullable": true
                   },
                   "pallet_count": {
-                    "type": "integer"
+                    "type": "integer",
+                    "minimum": 0,
+                    "nullable": true
                   },
                   "container": {
                     "type": "string"
@@ -25297,7 +25369,8 @@
           },
           "name": "supply_capsule_item_id",
           "in": "path",
-          "required": true
+          "required": true,
+          "description": "ID of the inbound delivery line to delete."
         }
       ],
       "delete": {
@@ -25315,6 +25388,9 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "The current state of the inbound delivery does not allow this line to be deleted."
           }
         },
         "operationId": "delete-supply_capsule_items-supply_capsule_item_id",

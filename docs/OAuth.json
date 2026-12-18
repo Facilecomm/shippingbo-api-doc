@@ -292,14 +292,23 @@
                 ],
                 "properties": {
                   "client_id": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "ID of the application that obtained the token."
                   },
                   "client_secret": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 1,
+                    "format": "password",
+                    "writeOnly": true,
+                    "description": "Secret of the application that obtained the token."
                   },
                   "token": {
                     "type": "string",
-                    "description": "Can be access or refresh token"
+                    "description": "Can be access or refresh token",
+                    "minLength": 1,
+                    "format": "password",
+                    "writeOnly": true
                   }
                 }
               }
