@@ -61,6 +61,8 @@ try {
   page.on('response', r => {if(r.status()>=400) errors.push(r.status()+' '+r.url())})
   await page.goto(base+'#api')
   const previewURL = page.url()
+  const { checkLabel } = await import('./label-browser.mjs')
+  await checkLabel(page, previewURL)
   // Simulate a static host serving 404.html at the originally requested URL.
   const missing = await page.context().browser().newPage()
   const origin404 = new URL(previewURL).origin

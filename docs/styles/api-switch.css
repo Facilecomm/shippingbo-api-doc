@@ -1,0 +1,30 @@
+header #api-switch {
+  max-width: 180px;
+  min-width: 96px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #8799b966;
+  border-radius: 7px;
+  padding: 7px;
+  cursor: pointer;
+}
+.dark #api-switch {color-scheme: dark}
+header:has(#api-switch) .brand {width:auto; flex:0 1 155px; min-width:0}
+header:has(#api-switch) .brand img {max-width:100%}
+@media(max-width: 740px) {
+  header:has(#api-switch) {gap:7px; padding-inline:10px}
+  header #api-switch {min-width:80px; max-width:110px; padding:5px 1px; font-size:12px}
+}
+
+@media(max-width: 480px) {
+  header:has(#api-switch) .brand {flex:0 1 80px}
+  header #api-switch {min-width:104px; max-width:104px; font-size:11px}
+  header:has(#api-switch) #languages button {padding-inline:4px}
+}
+
+@media(max-width: 360px) {
+  header:has(#api-switch) {gap:3px; padding-inline:5px}
+}

@@ -1,0 +1,429 @@
+<template>
+<h1>Get started with Shippingbo TMS</h1>
+<h2>1. Send your first API request</h2>
+<p>Once Shippingbo communicated to you your TMS credentials, you can test your access and your authentication system by using the endpoint <a href="#post/test/labels"><strong>Try your implementation</strong></a></p>
+<h3>By using Shippingbo OMS (recommended)</h3>
+<p>The request will return a default payload with fake labels, no call will be fired to the selected carrier but Shippingbo will check all the payload and will compare some payload fields with your OMS data and settings like the <strong>sbo_order_id</strong> and <strong>address_label_config_id</strong></p>
+<pre><code class="language-curl">curl --request POST \
+  --url https://tms.shippingbo.com/test/labels \
+  --header &#39;Content-Type: application/json&#39; \
+  --header &#39;User-Agent: YourApplication/1.0 Your application&#39; \
+  --header &#39;X-API-APP-ID: YOUR OAUTH APPLICATION ID&#39; \
+  --header &#39;X-API-ACCESS-TOKEN: TOKEN&#39; \
+  --header &#39;X-API-VERSION: API_VERSION&#39; \
+  --data &#39;{
+  &quot;consignment_id&quot;: &quot;string&quot;,
+  &quot;sbo_order_id&quot;: 0,
+  &quot;label_type&quot;: &quot;PDF&quot;,
+  &quot;address_label_config_id&quot;: 0,
+  &quot;convert_price_in_euro&quot;: false,
+  &quot;shipping_type&quot;: &quot;COMMERCIAL_SHIPMENT&quot;,
+  &quot;currency&quot;: &quot;EUR&quot;,
+  &quot;documents&quot;: [
+    {
+      &quot;type&quot;: &quot;CN23&quot;,
+      &quot;encoded64_pdf&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;A4&quot;
+    }
+  ],
+  &quot;parcels_info&quot;: [
+    {
+      &quot;length&quot;: 0,
+      &quot;width&quot;: 0,
+      &quot;height&quot;: 0,
+      &quot;weight&quot;: 0,
+      &quot;package_id&quot;: &quot;string&quot;,
+      &quot;insurance_value&quot;: 0,
+      &quot;description&quot;: &quot;string&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;description&quot;: &quot;string&quot;,
+          &quot;quantity&quot;: 0,
+          &quot;unit_weight&quot;: 0,
+          &quot;unit_value_price&quot;: 0,
+          &quot;hs_code&quot;: &quot;string&quot;,
+          &quot;origin_country&quot;: &quot;string&quot;,
+          &quot;sku&quot;: &quot;string&quot;,
+          &quot;ean13&quot;: &quot;string&quot;
+        }
+      ]
+    }
+  ]
+}&#39;
+</code></pre>
+<pre><code class="language-php">&lt;?php
+
+$request = new HttpRequest();
+$request-&gt;setUrl(&#39;https://tms.shippingbo.com/test/labels&#39;);
+$request-&gt;setMethod(HTTP_METH_POST);
+
+$request-&gt;setHeaders([
+  &#39;Content-Type&#39; =&gt; &#39;application/json&#39;,
+  &#39;User-Agent&#39; =&gt; &#39;YourApplication/1.0 Your application&#39;,
+  &#39;X-API-APP-ID&#39; =&gt; &#39;YOUR OAUTH APPLICATION ID&#39;,
+  &#39;X-API-ACCESS-TOKEN&#39; =&gt; &#39;TOKEN&#39;,
+  &#39;X-API-VERSION&#39; =&gt; &#39;API_VERSION&#39;
+]);
+
+$request-&gt;setBody(&#39;{
+  &quot;consignment_id&quot;: &quot;string&quot;,
+  &quot;sbo_order_id&quot;: 0,
+  &quot;label_type&quot;: &quot;PDF&quot;,
+  &quot;address_label_config_id&quot;: 0,
+  &quot;convert_price_in_euro&quot;: false,
+  &quot;shipping_type&quot;: &quot;COMMERCIAL_SHIPMENT&quot;,
+  &quot;currency&quot;: &quot;EUR&quot;,
+  &quot;documents&quot;: [
+    {
+      &quot;type&quot;: &quot;CN23&quot;,
+      &quot;encoded64_pdf&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;A4&quot;
+    }
+  ],
+  &quot;parcels_info&quot;: [
+    {
+      &quot;length&quot;: 0,
+      &quot;width&quot;: 0,
+      &quot;height&quot;: 0,
+      &quot;weight&quot;: 0,
+      &quot;package_id&quot;: &quot;string&quot;,
+      &quot;insurance_value&quot;: 0,
+      &quot;description&quot;: &quot;string&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;description&quot;: &quot;string&quot;,
+          &quot;quantity&quot;: 0,
+          &quot;unit_weight&quot;: 0,
+          &quot;unit_value_price&quot;: 0,
+          &quot;hs_code&quot;: &quot;string&quot;,
+          &quot;origin_country&quot;: &quot;string&quot;,
+          &quot;sku&quot;: &quot;string&quot;,
+          &quot;ean13&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;documents&quot;: [
+        {
+          &quot;type&quot;: &quot;CN23&quot;,
+          &quot;encoded64_pdf&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;A4&quot;
+        }
+      ]
+    }
+  ]
+}&#39;);
+
+try {
+  $response = $request-&gt;send();
+
+  echo $response-&gt;getBody();
+} catch (HttpException $ex) {
+  echo $ex;
+}
+</code></pre>
+<h3>By using your own Order Management System</h3>
+<p>When you are using an external OMS you must pass many other values because the Shippingbo TMS does not have access to your OMS data</p>
+<pre><code class="language-curl">curl --request POST \
+  --url https://tms.shippingbo.com/test/labels \
+  --header &#39;Content-Type: application/json&#39; \
+  --header &#39;User-Agent: YourApplication/1.0 Your application&#39; \
+  --header &#39;X-API-APP-ID: YOUR OAUTH APPLICATION ID&#39; \
+  --header &#39;X-API-ACCESS-TOKEN: TOKEN&#39; \
+  --header &#39;X-API-VERSION: API_VERSION&#39; \
+  --data &#39;{
+  &quot;consignment_id&quot;: &quot;string&quot;,
+  &quot;sbo_order_id&quot;: 0,
+  &quot;earliest_chosen_delivery_at&quot;: &quot;string&quot;,
+  &quot;latest_chosen_delivery_at&quot;: &quot;string&quot;,
+  &quot;client_ref1&quot;: &quot;string&quot;,
+  &quot;client_ref2&quot;: &quot;string&quot;,
+  &quot;shipping_price&quot;: 0,
+  &quot;currency&quot;: &quot;string&quot;,
+  &quot;label_type&quot;: &quot;PDF&quot;,
+  &quot;address_label_config_id&quot;: 0,
+  &quot;convert_price_in_euro&quot;: false,
+  &quot;origin_created_at&quot;: &quot;2019-08-24T14:15:22Z&quot;,
+  &quot;shipping_type&quot;: &quot;COMMERCIAL_SHIPMENT&quot;,
+  &quot;documents&quot;: [
+    {
+      &quot;type&quot;: &quot;CN23&quot;,
+      &quot;encoded64_pdf&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;A4&quot;
+    }
+  ],
+  &quot;receiver_address&quot;: {
+    &quot;city&quot;: &quot;string&quot;,
+    &quot;zip&quot;: &quot;string&quot;,
+    &quot;street1&quot;: &quot;string&quot;,
+    &quot;street2&quot;: &quot;string&quot;,
+    &quot;street3&quot;: &quot;string&quot;,
+    &quot;country&quot;: &quot;string&quot;,
+    &quot;civility&quot;: &quot;string&quot;,
+    &quot;firstname&quot;: &quot;string&quot;,
+    &quot;lastname&quot;: &quot;string&quot;,
+    &quot;company_name&quot;: &quot;string&quot;,
+    &quot;email&quot;: &quot;string&quot;,
+    &quot;phone1&quot;: &quot;string&quot;,
+    &quot;phone2&quot;: &quot;string&quot;,
+    &quot;eori&quot;: &quot;string&quot;,
+    &quot;vat&quot;: &quot;string&quot;,
+    &quot;instructions&quot;: &quot;string&quot;,
+    &quot;relay_ref&quot;: &quot;string&quot;
+  },
+  &quot;sender_address&quot;: {
+    &quot;city&quot;: &quot;string&quot;,
+    &quot;zip&quot;: &quot;string&quot;,
+    &quot;street1&quot;: &quot;string&quot;,
+    &quot;street2&quot;: &quot;string&quot;,
+    &quot;street3&quot;: &quot;string&quot;,
+    &quot;country&quot;: &quot;string&quot;,
+    &quot;civility&quot;: &quot;string&quot;,
+    &quot;firstname&quot;: &quot;string&quot;,
+    &quot;lastname&quot;: &quot;string&quot;,
+    &quot;company_name&quot;: &quot;string&quot;,
+    &quot;email&quot;: &quot;string&quot;,
+    &quot;phone1&quot;: &quot;string&quot;,
+    &quot;phone2&quot;: &quot;string&quot;,
+    &quot;eori&quot;: &quot;string&quot;,
+    &quot;vat&quot;: &quot;string&quot;
+  },
+  &quot;return_address&quot;: {
+    &quot;city&quot;: &quot;string&quot;,
+    &quot;zip&quot;: &quot;string&quot;,
+    &quot;street1&quot;: &quot;string&quot;,
+    &quot;street2&quot;: &quot;string&quot;,
+    &quot;street3&quot;: &quot;string&quot;,
+    &quot;country&quot;: &quot;string&quot;,
+    &quot;civility&quot;: &quot;string&quot;,
+    &quot;firstname&quot;: &quot;string&quot;,
+    &quot;lastname&quot;: &quot;string&quot;,
+    &quot;company_name&quot;: &quot;string&quot;,
+    &quot;email&quot;: &quot;string&quot;,
+    &quot;phone1&quot;: &quot;string&quot;,
+    &quot;phone2&quot;: &quot;string&quot;,
+    &quot;eori&quot;: &quot;string&quot;,
+    &quot;vat&quot;: &quot;string&quot;
+  },
+  &quot;parcels_info&quot;: [
+    {
+      &quot;length&quot;: 0,
+      &quot;width&quot;: 0,
+      &quot;height&quot;: 0,
+      &quot;weight&quot;: 0,
+      &quot;package_id&quot;: &quot;string&quot;,
+      &quot;insurance_value&quot;: 0,
+      &quot;description&quot;: &quot;string&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;description&quot;: &quot;string&quot;,
+          &quot;quantity&quot;: 0,
+          &quot;unit_weight&quot;: 0,
+          &quot;unit_value_price&quot;: 0,
+          &quot;hs_code&quot;: &quot;string&quot;,
+          &quot;origin_country&quot;: &quot;string&quot;,
+          &quot;sku&quot;: &quot;string&quot;,
+          &quot;ean13&quot;: &quot;string&quot;
+        }
+      ]
+    }
+  ]
+}&#39;
+</code></pre>
+<pre><code class="language-php">&lt;?php
+
+$request = new HttpRequest();
+$request-&gt;setUrl(&#39;https://tms.shippingbo.com/test/labels&#39;);
+$request-&gt;setMethod(HTTP_METH_POST);
+
+$request-&gt;setHeaders([
+  &#39;Content-Type&#39; =&gt; &#39;application/json&#39;,
+  &#39;User-Agent&#39; =&gt; &#39;YourApplication/1.0 Your application&#39;,
+  &#39;X-API-APP-ID&#39; =&gt; &#39;YOUR OAUTH APPLICATION ID&#39;,
+  &#39;X-API-ACCESS-TOKEN&#39; =&gt; &#39;TOKEN&#39;,
+  &#39;X-API-VERSION&#39; =&gt; &#39;API_VERSION&#39;
+]);
+
+$request-&gt;setBody(&#39;{
+  &quot;consignment_id&quot;: &quot;string&quot;,
+  &quot;sbo_order_id&quot;: 0,
+  &quot;earliest_chosen_delivery_at&quot;: &quot;string&quot;,
+  &quot;latest_chosen_delivery_at&quot;: &quot;string&quot;,
+  &quot;client_ref1&quot;: &quot;string&quot;,
+  &quot;client_ref2&quot;: &quot;string&quot;,
+  &quot;shipping_price&quot;: 0,
+  &quot;currency&quot;: &quot;string&quot;,
+  &quot;label_type&quot;: &quot;PDF&quot;,
+  &quot;address_label_config_id&quot;: 0,
+  &quot;convert_price_in_euro&quot;: false,
+  &quot;origin_created_at&quot;: &quot;2019-08-24T14:15:22Z&quot;,
+  &quot;shipping_type&quot;: &quot;COMMERCIAL_SHIPMENT&quot;,
+  &quot;documents&quot;: [
+    {
+      &quot;type&quot;: &quot;CN23&quot;,
+      &quot;encoded64_pdf&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;A4&quot;
+    }
+  ],
+  &quot;receiver_address&quot;: {
+    &quot;city&quot;: &quot;string&quot;,
+    &quot;zip&quot;: &quot;string&quot;,
+    &quot;street1&quot;: &quot;string&quot;,
+    &quot;street2&quot;: &quot;string&quot;,
+    &quot;street3&quot;: &quot;string&quot;,
+    &quot;country&quot;: &quot;string&quot;,
+    &quot;civility&quot;: &quot;string&quot;,
+    &quot;firstname&quot;: &quot;string&quot;,
+    &quot;lastname&quot;: &quot;string&quot;,
+    &quot;company_name&quot;: &quot;string&quot;,
+    &quot;email&quot;: &quot;string&quot;,
+    &quot;phone1&quot;: &quot;string&quot;,
+    &quot;phone2&quot;: &quot;string&quot;,
+    &quot;eori&quot;: &quot;string&quot;,
+    &quot;vat&quot;: &quot;string&quot;,
+    &quot;instructions&quot;: &quot;string&quot;,
+    &quot;relay_ref&quot;: &quot;string&quot;
+  },
+  &quot;sender_address&quot;: {
+    &quot;city&quot;: &quot;string&quot;,
+    &quot;zip&quot;: &quot;string&quot;,
+    &quot;street1&quot;: &quot;string&quot;,
+    &quot;street2&quot;: &quot;string&quot;,
+    &quot;street3&quot;: &quot;string&quot;,
+    &quot;country&quot;: &quot;string&quot;,
+    &quot;civility&quot;: &quot;string&quot;,
+    &quot;firstname&quot;: &quot;string&quot;,
+    &quot;lastname&quot;: &quot;string&quot;,
+    &quot;company_name&quot;: &quot;string&quot;,
+    &quot;email&quot;: &quot;string&quot;,
+    &quot;phone1&quot;: &quot;string&quot;,
+    &quot;phone2&quot;: &quot;string&quot;,
+    &quot;eori&quot;: &quot;string&quot;,
+    &quot;vat&quot;: &quot;string&quot;
+  },
+  &quot;return_address&quot;: {
+    &quot;city&quot;: &quot;string&quot;,
+    &quot;zip&quot;: &quot;string&quot;,
+    &quot;street1&quot;: &quot;string&quot;,
+    &quot;street2&quot;: &quot;string&quot;,
+    &quot;street3&quot;: &quot;string&quot;,
+    &quot;country&quot;: &quot;string&quot;,
+    &quot;civility&quot;: &quot;string&quot;,
+    &quot;firstname&quot;: &quot;string&quot;,
+    &quot;lastname&quot;: &quot;string&quot;,
+    &quot;company_name&quot;: &quot;string&quot;,
+    &quot;email&quot;: &quot;string&quot;,
+    &quot;phone1&quot;: &quot;string&quot;,
+    &quot;phone2&quot;: &quot;string&quot;,
+    &quot;eori&quot;: &quot;string&quot;,
+    &quot;vat&quot;: &quot;string&quot;
+  },
+  &quot;parcels_info&quot;: [
+    {
+      &quot;length&quot;: 0,
+      &quot;width&quot;: 0,
+      &quot;height&quot;: 0,
+      &quot;weight&quot;: 0,
+      &quot;package_id&quot;: &quot;string&quot;,
+      &quot;insurance_value&quot;: 0,
+      &quot;description&quot;: &quot;string&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;description&quot;: &quot;string&quot;,
+          &quot;quantity&quot;: 0,
+          &quot;unit_weight&quot;: 0,
+          &quot;unit_value_price&quot;: 0,
+          &quot;hs_code&quot;: &quot;string&quot;,
+          &quot;origin_country&quot;: &quot;string&quot;,
+          &quot;sku&quot;: &quot;string&quot;,
+          &quot;ean13&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;dangerous_goods&quot;: [
+        {
+          &quot;onu_code&quot;: &quot;string&quot;,
+          &quot;packaging_group&quot;: &quot;string&quot;,
+          &quot;class_code&quot;: &quot;string&quot;,
+          &quot;category&quot;: &quot;string&quot;,
+          &quot;label_code&quot;: &quot;string&quot;,
+          &quot;tunnel_code&quot;: &quot;string&quot;,
+          &quot;packaging_type&quot;: &quot;string&quot;,
+          &quot;coefficient&quot;: 0,
+          &quot;quantity&quot;: 0,
+          &quot;unit&quot;: &quot;KG&quot;,
+          &quot;onu_description&quot;: &quot;string&quot;,
+          &quot;product_description&quot;: &quot;string&quot;,
+          &quot;package_code_identification&quot;: &quot;string&quot;,
+          &quot;gross_weight&quot;: &quot;string&quot;,
+          &quot;limited_quantity&quot;: true,
+          &quot;environmentally_hazardous&quot;: true,
+          &quot;dhl_ref&quot;: &quot;string&quot;,
+          &quot;dhl_description&quot;: &quot;string&quot;,
+          &quot;dhl_economy_select_ref&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;documents&quot;: [
+        {
+          &quot;type&quot;: &quot;CN23&quot;,
+          &quot;encoded64_pdf&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;A4&quot;
+        }
+      ]
+    }
+  ]
+}&#39;);
+
+try {
+  $response = $request-&gt;send();
+
+  echo $response-&gt;getBody();
+} catch (HttpException $ex) {
+  echo $ex;
+}
+</code></pre>
+<h2>2. Go live</h2>
+<p>When your system is able to manage all the possible <a href="#post/labels">responses and errors</a> you can go live with the Shipping TMS and use the <a href="#post/labels">Generate labels</a> endpoint</p>
+<blockquote>
+<h4>Watch Out!</h4>
+<p>Keep in mind, all carriers have their own data validators so you may have a  <strong>Missing field error</strong> for a carrier but not for an other one</p>
+</blockquote>
+<h2>3. Mark your shipment as shipped - Shippingbo OMS only</h2>
+<p>Now your labels are generated and your parcels fully prepared you must advise your customer that the order is shipped, you must implement a last call <a href="#post/ship">Mark your shipment as shipped</a></p>
+<pre><code class="language-curl">curl --request POST \
+  --url https://tms.shippingbo.com/ship \
+  --header &#39;Content-Type: application/json&#39; \
+  --header &#39;User-Agent: YourApplication/1.0 Your application&#39; \
+  --header &#39;X-API-ACCESS-TOKEN: TOKEN&#39; \
+  --header &#39;X-API-APP-ID: YOUR OAUTH APPLICATION ID&#39; \
+  --header &#39;X-API-VERSION: API_VERSION&#39; \
+  --data &#39;{
+  &quot;consignment_id&quot;: &quot;string&quot;
+}&#39;
+</code></pre>
+<pre><code class="language-php">&lt;?php
+
+$request = new HttpRequest();
+$request-&gt;setUrl(&#39;https://tms.shippingbo.com/ship&#39;);
+$request-&gt;setMethod(HTTP_METH_POST);
+
+$request-&gt;setHeaders([
+  &#39;Content-Type&#39; =&gt; &#39;application/json&#39;,
+  &#39;User-Agent&#39; =&gt; &#39;YourApplication/1.0 Your application&#39;,
+  &#39;X-API-APP-ID&#39; =&gt; &#39;YOUR OAUTH APPLICATION ID&#39;,
+  &#39;X-API-ACCESS-TOKEN&#39; =&gt; &#39;TOKEN&#39;,
+  &#39;X-API-VERSION&#39; =&gt; &#39;API_VERSION&#39;
+]);
+
+$request-&gt;setBody(&#39;{
+  &quot;consignment_id&quot;: &quot;string&quot;
+}&#39;);
+
+try {
+  $response = $request-&gt;send();
+
+  echo $response-&gt;getBody();
+} catch (HttpException $ex) {
+  echo $ex;
+}
+</code></pre>
+<p>You must use the same <strong>consignment_id</strong> as the <a href="#post/labels">Generate labels</a> call, then the linked Shippingbo order will pass to the <strong>shipped</strong> state. All the notifications: SMS, emails, webhooks, etc... will be triggered by the change</p>
+
+</template>

@@ -1,0 +1,38 @@
+<template>
+<h1>Application setup</h1>
+<h2>Developer platform</h2>
+<p>In order to start connecting your application to Shippingbo,
+you must first setup a developer account on the <a href="https://dev.shippingbo.com">Shippingbo Developer platform</a>.</p>
+<h2>Creating your application</h2>
+<p>Once your account is correctly setup and validated,
+you can access the <a href="https://dev.shippingbo.com">Applications page</a> and select &quot;Create an application&quot;.</p>
+<p>There, type in a distinctive name for your application (e.g. &quot;MyCompany label generation API&quot;), and check the scope &quot;Label API&quot;.</p>
+<p>You must also set a non-empty Redirect URI. Shippingbo users will be redirected to this URL when they will setup your label API on their account, providing you with identifying information about them, and allowing you to authenticate them on your end if necessary. See how to accept new customer connexions on the <a href="#doc/Accept-connections">Accepting Connections</a> section.
+Providing such a non-empty redirect URI is mandatory, but if you have no use for it, you may set a dummy URL in the field.</p>
+<p>Read and agree to the Shippingbo Terms and Conditions, submit the form, and your app is created!</p>
+<p>You will then gain a read access to the authentication details of your new application, such as its ID, UID and scope. In particular, you can also obtain the application’s authentication secret, which is used for <a href="#doc/Implement-authentication">authenticating requests</a>.</p>
+<h2>Setting up your carrier configuration</h2>
+<p>Once the application is created, you will also gain access to a form which will allow you to create and configure a &quot;carrier configuration&quot;, i.e. a set of settings which describe your label generation API and the types of shipping services it accepts.</p>
+<p>A form will allow you to setup the carrier configuration:</p>
+<ul>
+<li>The display name of the carrier configuration</li>
+<li>The endpoint URL that Shippingbo must call to generate labels</li>
+<li>The public URL of a custom logo to use for displaying your carrier to your Shippingbo customers</li>
+<li>A list of the shipping services allowed in the <code>service</code> field of the <a href="#post/generate-labels">label request body</a></li>
+</ul>
+<p>Additional settings may be made available in the future to specify particular behaviors in the way Shippingbo builds its API request body.</p>
+<p>You may create different carrier configurations if you have multiple endpoints,
+or an endpoint that can implement different behaviors (e.g. with or without generated PDF label), or for other internal reasons.</p>
+<h2>Application validation process</h2>
+<p>Before they can be offered to Shippingbo customers, each carrier configuration that you create must pass a vetting process. This process is an extension of the generic <a href="../#doc/public-use">application validation process</a> for Shippingbo developer applications, with additional verifications on the details of your carrier configurations.</p>
+<p>During your development phase for your API connector, you may request <a href="mailto:support@shippingbo.com">Shippingbo support</a> to setup your own WIP carrier configuration on your own Shippingbo test account, in order to try to generate labels with your API through our systems in close-to-real conditions.</p>
+<p>Once you are satisfied with your implementation and have checked it works on your test environment, you can start validation process of your application by clicking on the corresponding button on you carrier configuration settings page.
+Our team will then be notified and will check that your implementation respects the specified API contract, and if everything looks fine, your carrier configuration will be flagged as validated and ready for customer use.</p>
+<h2>Connecting customers to your application</h2>
+<p>Once your application is validated, Shippingbo customers will be able to connect to your application. </p>
+<p>See how to accept new customer connexions on the <a href="#doc/Accept-connections">Accepting Connections</a> section.</p>
+<p>Once the connection is established, the customer will gain access to your label generation API through our systems, and Shippingbo will make requests to your API in their name.</p>
+<h2>Processing label requests</h2>
+<p>You may discriminate the customers who use Shippingbo to call your API through the <code>api_client_id</code> and <code>label_credential_id</code> fields of the <a href="#post/generate-labels">label request body</a>, which you will have provided to them beforehand and will be setup in their Shippingbo carrier contract configuration.</p>
+
+</template>

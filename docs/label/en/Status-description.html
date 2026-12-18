@@ -1,0 +1,100 @@
+<template>
+<h2>What are the possible status for tracking information and what they mean ?</h2>
+<p>Through the <code>parcel_status</code> parameter in the payload, you can mention the status of the parcel you&#39;re pushing tracking information for among a list of allowed statuses. You can find below, those statuses and what they mean.
+The column <em>Final</em> that you can see below indicates if the given status is a final status. It means that when the status is received, the shipping is considered as over by our system and then tracking is stopped.</p>
+<table>
+<thead>
+<tr>
+<th>Status name</th>
+<th>Final</th>
+<th>Status description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>unloaded</td>
+<td>NO</td>
+<td>The parcel hasn&#39;t been loaded yet by the carrier.</td>
+</tr>
+<tr>
+<td>being processed</td>
+<td>NO</td>
+<td>This status is likely general. It means that the parcel is between the hands of the carrier and that its delivery is in progress, following its usual process, without trouble.</td>
+</tr>
+<tr>
+<td>receiver action required</td>
+<td>NO</td>
+<td>An action is required by the receiver so the delivery can continue.</td>
+</tr>
+<tr>
+<td>delivery scheduled</td>
+<td>NO</td>
+<td>A date of delivery has been set so there is a new appointment with the receiver for the delivery.</td>
+</tr>
+<tr>
+<td>delivery failed</td>
+<td>YES</td>
+<td>The delivery to the receiver has failed.</td>
+</tr>
+<tr>
+<td>delayed</td>
+<td>NO</td>
+<td>Parcel delivery has been delayed.</td>
+</tr>
+<tr>
+<td>at pick up point</td>
+<td>NO</td>
+<td>Parcel is waiting at a pick up point.</td>
+</tr>
+<tr>
+<td>to be picked up at carrier store</td>
+<td>NO</td>
+<td>Parcel is waiting to be picked up directly at the carrier&#39;s store.</td>
+</tr>
+<tr>
+<td>delivered</td>
+<td>YES</td>
+<td>Parcel has been delivered to the receiver.</td>
+</tr>
+<tr>
+<td>receiver notified</td>
+<td>NO</td>
+<td>Receiver has been notified and waiting for response to pursue delivery.</td>
+</tr>
+<tr>
+<td>receiver notification failed</td>
+<td>NO</td>
+<td>Receiver notification failed, he may not be reachable or carrier struggles to reach him.</td>
+</tr>
+<tr>
+<td>at customs</td>
+<td>NO</td>
+<td>Parcel is being processed at customs.</td>
+</tr>
+<tr>
+<td>in trouble</td>
+<td>NO</td>
+<td>Something wrong happened with the parcel. Shipping is interrupted or compromised.</td>
+</tr>
+<tr>
+<td>rejected</td>
+<td>YES</td>
+<td>Parcel has been rejected by the receiver.</td>
+</tr>
+<tr>
+<td>returned</td>
+<td>YES</td>
+<td>Parcel has been returned to the sender.</td>
+</tr>
+<tr>
+<td>return in progress</td>
+<td>NO</td>
+<td>Parcel return is in progress.</td>
+</tr>
+<tr>
+<td>sender action required</td>
+<td>NO</td>
+<td>An action is required by the sender so the shipping can pursue.</td>
+</tr>
+</tbody></table>
+
+</template>

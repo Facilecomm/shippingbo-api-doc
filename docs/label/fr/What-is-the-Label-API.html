@@ -1,0 +1,25 @@
+<template>
+<h1>Qu’est-ce que la Label API ?</h1>
+<p>La Label API permet de connecter un système de génération d’étiquettes à Shippingbo. Elle s’adresse aux transporteurs qui souhaitent proposer leurs services aux utilisateurs de Shippingbo et aux entreprises qui exploitent leur propre TMS.</p>
+<p>Sur la <a href="https://dev.shippingbo.com">plateforme développeur Shippingbo</a>, choisissez le rôle <strong>Label Provider</strong> et <a href="#doc/Application-setup">configurez votre application</a>. Lors de la création, vous obtenez un secret qui permet de <a href="#doc/Implement-authentication">vérifier la signature des requêtes</a>.</p>
+<p>Dans l’application, renseignez les éléments suivants.</p>
+<ul>
+<li>Le nom de la configuration transporteur</li>
+<li>L’URL de votre <a href="#post/generate-labels">service de génération d’étiquettes</a></li>
+<li>Les services proposés, par exemple la livraison le lendemain, le transport de produits frais ou le retrait en point relais</li>
+</ul>
+<p>Chaque demande d’étiquette contient deux identifiants.</p>
+<ul>
+<li><code>api_client_id</code> désigne le compte Shippingbo du client à l’origine de la demande.</li>
+<li><code>label_credential_id</code> désigne le contrat du client avec le transporteur.</li>
+</ul>
+<p>Lorsque le client lie son contrat à votre service, ces identifiants sont fournis dans les paramètres de l’URL de <a href="#doc/Accept-connections">connexion OAuth</a>. Conservez leur association avec votre client pour reconnaître ses prochaines demandes.</p>
+<p>La configuration du contrat peut aussi préciser le nom de l’agence dont dépend le client. Dans ce cas, la requête contient également ce nom.</p>
+<h2>Comment ça marche ?</h2>
+<p>Votre serveur reçoit une <a href="#doc/Label-request">demande de génération d’étiquettes</a> et renvoie les données d’expédition avec l’étiquette.</p>
+<figure class="connector-flow label-flow"><figcaption>Étiquette fournie par le transporteur</figcaption><div aria-hidden="true"><b>Préparateur</b><b>Shippingbo</b><b>Votre serveur</b></div><ol><li class="flow-right flow-pair-0"><span><strong>1</strong> <span class="flow-direction">Préparateur → Shippingbo</span>Demande d’étiquette</span></li><li class="flow-note">Shippingbo prépare les données de la demande</li><li class="flow-right flow-pair-1"><span><strong>2</strong> <span class="flow-direction">Shippingbo → Votre serveur</span>Demande de génération</span></li><li class="flow-left flow-pair-1"><span><strong>3</strong> <span class="flow-direction">Votre serveur → Shippingbo</span>Réponse avec les données et le PDF</span></li><li class="flow-left flow-pair-0"><span><strong>4</strong> <span class="flow-direction">Shippingbo → Préparateur</span>Impression de l’étiquette</span></li></ol></figure>
+<h2>Mode sans PDF (Labeless)</h2>
+<p>Si votre système ne produit pas de PDF, Shippingbo peut générer l’étiquette à partir des adresses de l’expéditeur et du destinataire, des informations sur le colis et des codes-barres.</p>
+<figure class="connector-flow label-flow"><figcaption>Étiquette générée par Shippingbo</figcaption><div aria-hidden="true"><b>Préparateur</b><b>Shippingbo</b><b>Votre serveur</b></div><ol><li class="flow-right flow-pair-0"><span><strong>1</strong> <span class="flow-direction">Préparateur → Shippingbo</span>Demande d’étiquette</span></li><li class="flow-note">Shippingbo prépare les données de la demande</li><li class="flow-right flow-pair-1"><span><strong>2</strong> <span class="flow-direction">Shippingbo → Votre serveur</span>Demande de génération</span></li><li class="flow-left flow-pair-1"><span><strong>3</strong> <span class="flow-direction">Votre serveur → Shippingbo</span>Réponse avec les données sans PDF</span></li><li class="flow-note">Shippingbo génère le PDF</li><li class="flow-left flow-pair-0"><span><strong>4</strong> <span class="flow-direction">Shippingbo → Préparateur</span>Impression de l’étiquette</span></li></ol></figure>
+
+</template>

@@ -1,0 +1,49 @@
+<template>
+<h1>Label request</h1>
+<h2>Headers</h2>
+<p>To implement correctly the Label API you should parse and check the value of the HTTP Authorization header, using the scheme described in the <a href="#doc/Implement-authentication">Request authentication</a> section.</p>
+<pre><code class="language-curl">curl -X POST https://your-label-api.com/generate-labels \
+  --header &#39;Authorization: X-Shippingbo-Hmac-SHA256 &lt;computed_hmac&gt;&#39; \
+  --header &#39;Content-Type: application/json&#39; \
+  --header &#39;Accept: application/json&#39; \
+  --data-binary @request.json
+</code></pre>
+<h2>Request body</h2>
+<p>The request body will be a JSON object following <a href="#post/generate-labels">this schema</a>.</p>
+<h2>Response</h2>
+<p>For each <code>package_id</code> referenced in the <code>parcels_info</code> array in the request body, you must provide an object in the <code>labels</code> array of the response body.
+This object must contain the aforementioned <code>package_id</code>, as well as the generated <code>shipping_number</code> and <code>tracking_url</code> for the generated package label.</p>
+<p>You must also provide a <code>shipping_method_id</code> known by Shippingbo.
+A list of valid IDs that you can use will be provided to you by your Shippingbo integration contact, along with their corresponding meaning regarding the shipping service and carrier names that will appear to the Shippingbo customer. </p>
+<p>Moreover, depending on your choice of implementation, you may need to provide the resulting PDF file for each package label.</p>
+<h3>With label</h3>
+<blockquote>
+<p>The encoded label must be a base64-encoded <strong>PDF</strong></p>
+</blockquote>
+<pre><code class="language-json">{
+  &quot;labels&quot;: [
+    {
+      &quot;package_id&quot;: 123,
+      &quot;encoded64_label&quot;: &quot;UGRmVGVzdExhYmVs\n&quot;,
+      &quot;shipping_number&quot;: &quot;ABC123&quot;,
+      &quot;tracking_url&quot;: &quot;https://your_tracking_website.com/ABC123&quot;
+    }
+  ],
+  &quot;shipping_method_id&quot;: 321
+}
+</code></pre>
+<h3>Labeless</h3>
+<p>Note in this case Shippingbo will generate a label for each packages (the labeless option must be enabled on your application)</p>
+<pre><code class="language-json">{
+  &quot;labels&quot;: [
+    {
+      &quot;package_id&quot;: 123,
+      &quot;shipping_number&quot;: &quot;ABC123&quot;,
+      &quot;tracking_url&quot;: &quot;https://your_tracking_website.com/ABC123&quot;
+    }
+  ],
+  &quot;shipping_method_id&quot;: 321
+}
+</code></pre>
+
+</template>
