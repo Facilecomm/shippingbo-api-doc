@@ -144,3 +144,15 @@ Pour tester avant publication, lancer `npx wrangler dev --local` depuis la racin
 et ouvrir `/test` puis `/test/a/b` sur le serveur indiqué. Vérifier le statut 404,
 le contenu HTML et les liens de retour. Les fragments commençant par `#`
 restent gérés dans le navigateur.
+
+## Prévisualisation de la Label API
+
+Servez `docs/` à la racine du serveur local, puis ouvrez `/label/` ou choisissez **Label API** dans le sélecteur. L’OMS reste à la racine et ses liens existants conservent leur destination.
+
+- Le catalogue dans `docs/components/api-switch.js` associe un nom à un dossier relatif. Chaque API possède sa propre entrée HTML et son propre contrat. Pour ajouter une API, déclarez son dossier dans le catalogue et chargez le sélecteur et sa feuille de style depuis son entrée.
+- `docs/label/api.json` provient de Label API 2.0. Les liens Stoplight ont été adaptés à la navigation locale. Ne fusionnez pas ce fichier avec `docs/api.json`.
+- `docs/label/label.js` construit la navigation, la recherche par titre et route, et les exemples HTTP. Le composant partagé `endpointView` affiche les paramètres, corps et réponses. Les appels HMAC sont destinés au transporteur. Le suivi utilise les en-têtes de l’API TMS.
+- Les guides sont des fragments HTML statiques de confiance sous `docs/label/fr/` et `docs/label/en/`. Ajoutez les deux versions dans une balise `<template>` et déclarez leur identifiant dans `guides`. Relisez le HTML avant intégration. Les descriptions de schémas sans traduction restent en anglais.
+- Lancez `npm test` puis `npm run test:browser`. Lors de l’ajout de guides ou d’opérations, vérifiez les nombres attendus dans les tests Label et les règles de sélection du serveur et des en-têtes.
+
+La route de retour utilise les références de l’aller dans le contrat fourni. Vérifiez ce point avec le responsable de l’API avant de remplacer les références par les modèles de retour.

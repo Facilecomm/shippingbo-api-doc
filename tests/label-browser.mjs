@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict'
+
+export async function checkLabel(page, previewURL) {
+  const size = page.viewportSize()
+  // The test server only maps the site root to index.html.
+  const label = new URL('./label/',previewURL)
+  const serveIndex = route => route.continue({url:new URL('index.html',label).href})
+  await page.route(label.href,serveIndex)
+  await page.selectOption('#api-switch', {label:'Label API'}, {timeout:5000})
+  await page.waitForSelector('.guide h1', {timeout:5000})
+  assert.equal(new URL(page.url()).pathname, new URL('./label/',previewURL).pathname)
+  const links = await page.locator('#links a[href^="#"]').evaluateAll(nodes => nodes.map(n => n.hash))
+  assert.equal(links.length,10)
+  for (const hash of links) {
+    await page.goto(new URL(hash,page.url()).href)
+    if (hash.startsWith('#doc/')) {
+      await page.waitForSelector(`.guide[data-guide="${hash.slice(5)}"]`,{timeout:3000})
+      assert.ok(await page.locator('.guide').count(),hash)
+      if (hash.endsWith('Status-description')) assert.equal(await page.locator('.guide tbody tr').count(),17)
+    } else {
+      await page.waitForFunction(path => document.querySelector('.address')?.innerText.endsWith(path),hash.slice(5),{timeout:3000})
+      const http = await page.locator('.http').innerText({timeout:3000})
+      assert.match(http,hash.includes('/tracking/') ? /^POST https:\/\/tms\.shippingbo\.com\/tracking\/.*\nX-API-ACCESS-TOKEN:/ : /^POST https:\/\/your-label-api\.com\/.*\nAuthorization: X-Shippingbo-Hmac-SHA256/)
+      assert.ok(await page.locator('.endpoint table').count())
+    }
+  }
+  await page.setViewportSize({width:375,height:780})
+  await page.keyboard.press('Control+k')
+  await page.fill('#filter','tracking',{timeout:3000})
+  await page.locator('#links a[href*="/tracking/"]').click({timeout:3000})
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true)
+  await page.unroute(label.href,serveIndex)
+  await page.setViewportSize(size)
+  await page.selectOption('#api-switch',{label:'OMS API'})
+  await page.waitForURL(new URL('./',previewURL).href,{timeout:3000})
+  await page.goto(previewURL)
+  console.log('Label API OK · 4 operations · 6 guides')
+}

@@ -1,0 +1,14 @@
+<template>
+<h1>Accepting connections</h1>
+<p>When configuring your application on their Shippingbo account, your customers will be redirect to the &quot;Redirect URI&quot; which you specified during <a href="#doc/Application-setup">the setup of your application</a>.</p>
+<p>The authentication process follows the <a href="../#doc/authentication-oauth">generic OAuth process for Shippingbo developer applications</a>. However, for a label API application, you will also be provided additional query string parameters:</p>
+<ul>
+<li><code>sbo_api_client_id</code>: Unique identifier of the customer&#39;s API Client (i.e. main account) in Shippingbo. You can use this to associate a given customer on your end with a Shippingbo customer when receiving label generation requests.</li>
+<li><code>sbo_label_credential_id</code>: Unique identifier of the customer&#39;s carrier configuration in Shippingbo. If a customer has multiple configurations for your label API, this will help you distinguish them when receiving label generation requests.</li>
+<li><code>code</code>: OAuth authorization code for this specific connexion. It can be used to generate an OAuth refresh token and access tokens, which you can then use for performing requests on the Shippingbo API, in particular for pushing tracking events for this customer&#39;s shipments.</li>
+</ul>
+<p>You may use this redirection to authenticate the customer on your website, in order to save the association between their account on your end and their API client ID on Shippingbo.</p>
+<p>When you&#39;re done authenticating the customer and processing the query parameters that were provided in the redirection query parameters, you should redirect the customers back to <code>https://app.shippingbo.com/label_credentials/accept_oauth</code> in order to complete the connexion setup process on our end and ensure a smooth integration.</p>
+<p>You are now ready to <a href="#doc/Label-request">process label requests from your customer</a>.</p>
+
+</template>

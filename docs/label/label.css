@@ -1,0 +1,20 @@
+#sidebar {padding:24px 18px}
+#sidebar.visible {display:block; transform:none; z-index:20; background:var(--bg,white)}
+#filter {width:100%; border:1px solid #8799b966; padding:10px; border-radius:8px; background:transparent; color:inherit}
+#links a, main article > a:has(small) {display:block; border-radius:7px; padding:9px; font-size:14px; color:inherit}
+#links a:hover,#links a[aria-current] {background:#039fe91a; color:#008ddb}
+#links h3 {margin:24px 8px 8px; font-size:15px}
+small,.address {display:block; font-family:monospace; overflow-wrap:anywhere; margin:6px 0}
+small b {color:#009979}
+.address, .guide pre, .http {padding:14px; border-radius:8px; background:#142843; color:#e4edf9; overflow:auto}
+.http {max-height:300px; white-space:pre-wrap; overflow-wrap:anywhere}
+.guide {max-width:820px; line-height:1.75; overflow-wrap:anywhere}
+.guide li {margin:10px 0}
+.guide table {width:100%; border-collapse:collapse}
+.guide td,.guide th {padding:10px; border-bottom:1px solid #8799b966; text-align:left}
+blockquote {margin:20px 0; padding:14px; border-left:3px solid #049ee9; background:#049ee910}
+@media(max-width:740px) {#search span,#search kbd {display:none}}
+
+.copy-snippet {color:#008ddb; padding:6px; cursor:pointer}
+.guide a,.endpoint > a {color:#008ddb; text-decoration:underline}
+#languages button.active {background:#039fe91a; color:#008ddb}

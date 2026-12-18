@@ -1,0 +1,40 @@
+<template>
+<h1>What is the Label API ?</h1>
+<p>The Label API is a generic connector to connect any label provider system, the Label API is very useful to carriers who want reach Shippingbo users or if you have your own TMS.</p>
+<p>In order to provide a label API, you must set it up through the <a href="https://dev.shippingbo.com">Shippingbo Developer platform</a>, under the role &quot;Label Provider&quot;.
+The setup process for the application is described in the <a href="#doc/Application-setup">Application setup</a> section.</p>
+<p>Creating the application will initialize a secret, which will be used for authentication. See the <a href="#doc/Implement-authentication">Request authentication</a> section for implementation details for the authorization header.</p>
+<p>You must provide the configuration in the application, for it to be usable :</p>
+<ul>
+<li>Name of the carrier configuration</li>
+<li>Endpoint url for your label generation API</li>
+<li>List of services you provide (next day, fresh delivery, relay pickup etc..)</li>
+</ul>
+<p>Two identifiers will be present in the label generation request coming from us :</p>
+<ul>
+<li><code>api_client_id</code> that identifies the customer Shippingbo account (it will allow you to know which client made the request)</li>
+<li><code>label_credential_id</code> that identifies the contract that the customer has with the carrier
+These two information are sent (in the URL query params) <a href="#doc/Accept-connections">during OAuth identification</a> when the customer carrier contract is linked to your service. You must keep it to allow you to identify him when he&#39;ll make his future label generation requests to your services.</li>
+</ul>
+<p>An agency name can also be set in the customer carrier configuration that can serve to identify the agency related to the customer. It it also present in request payload. </p>
+<h2>How does it work ?</h2>
+<p>The Label API is very easy to use, your server just have to be ready to receive the label generation request, as per the <a href="#doc/Label-request">Label request</a> section.</p>
+<ol>
+<li>Preparator → Shippingbo: Ask for a shipping label</li>
+<li>Note over Shippingbo: Shippingbo generates a generic payload</li>
+<li>Shippingbo → Your server: Ask for a label</li>
+<li>Your server → Shippingbo: Respond with a generic response and label</li>
+<li>Shippingbo → Preparator: Print the label</li>
+</ol>
+<h2>Labeless implementation</h2>
+<p>Shippingbo is able to generate the label if you system cannot do it with recepient address, shipper address, parcel info and barcodes.</p>
+<ol>
+<li>Preparator → Shippingbo: Ask for a label</li>
+<li>Note over Shippingbo: Shippingbo generates a generic payload</li>
+<li>Shippingbo → Your server: Ask for a label</li>
+<li>Your server → Shippingbo: Respond with a generic response without label</li>
+<li>Note over Shippingbo: Shippingbo generates a PDF label</li>
+<li>Shippingbo → Preparator: Print the label</li>
+</ol>
+
+</template>

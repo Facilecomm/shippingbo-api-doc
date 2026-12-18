@@ -1,0 +1,40 @@
+<template>
+<h1>Traiter une demande d’étiquettes</h1>
+<p><a href="#doc/Implement-authentication">Vérifiez la signature</a>, puis lisez le <a href="#post/generate-labels">corps de la requête</a>. Dans <code>labels</code>, renvoyez une entrée pour chaque <code>package_id</code> de <code>parcels_info</code>. Indiquez le même <code>package_id</code>, le numéro <code>shipping_number</code>, le lien <code>tracking_url</code> et la méthode <code>shipping_method_id</code> convenue lors de l’intégration.</p>
+<p>Pour une étiquette classique, fournissez le PDF encodé en Base64 dans <code>encoded64_label</code>. En mode Labeless, omettez le PDF.</p>
+<h2>Requête</h2>
+<pre><code class="language-curl">curl -X POST \
+  --url https://your-label-api.com/generate-labels \
+  --header &#39;Authorization: X-Shippingbo-Hmac-SHA256 &lt;computed_hmac&gt;&#39; \
+  --header &#39;Content-Type: application/json&#39; \
+  --header &#39;Accepted: application/json&#39; \
+  [...]
+}&#39;
+</code></pre>
+<h2>Avec PDF</h2>
+<pre><code class="language-json">{
+  &quot;labels&quot;: [
+    {
+      &quot;package_id&quot;: 123,
+      &quot;encoded64_label&quot;: &quot;UGRmVGVzdExhYmVs\n&quot;,
+      &quot;shipping_number&quot;: &quot;ABC123&quot;,
+      &quot;tracking_url&quot;: &quot;https://your_tracking_website.com/ABC123&quot;
+    }
+  ],
+  &quot;shipping_method_id&quot;: 321
+}
+</code></pre>
+<h2>Sans PDF</h2>
+<pre><code class="language-json">{
+  &quot;labels&quot;: [
+    {
+      &quot;package_id&quot;: 123,
+      &quot;shipping_number&quot;: &quot;ABC123&quot;,
+      &quot;tracking_url&quot;: &quot;https://your_tracking_website.com/ABC123&quot;
+    }
+  ],
+  &quot;shipping_method_id&quot;: 321
+}
+</code></pre>
+
+</template>

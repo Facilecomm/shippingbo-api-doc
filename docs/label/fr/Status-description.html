@@ -1,0 +1,99 @@
+<template>
+<h1>Statuts de suivi</h1>
+<p>Utilisez ces valeurs dans le champ <code>parcel_status</code> lors de <a href="#post/tracking/%7Btracking_id%7D">l’envoi du suivi</a>. Un statut final met fin au suivi.</p>
+<table>
+<thead>
+<tr>
+<th>Statut</th>
+<th>Final</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>unloaded</td>
+<td>Non</td>
+<td>En attente de chargement</td>
+</tr>
+<tr>
+<td>being processed</td>
+<td>Non</td>
+<td>Acheminement en cours</td>
+</tr>
+<tr>
+<td>receiver action required</td>
+<td>Non</td>
+<td>Action du destinataire requise</td>
+</tr>
+<tr>
+<td>delivery scheduled</td>
+<td>Non</td>
+<td>Livraison planifiée</td>
+</tr>
+<tr>
+<td>delivery failed</td>
+<td>Oui</td>
+<td>Échec de livraison</td>
+</tr>
+<tr>
+<td>delayed</td>
+<td>Non</td>
+<td>Retard de livraison</td>
+</tr>
+<tr>
+<td>at pick up point</td>
+<td>Non</td>
+<td>Disponible en point relais</td>
+</tr>
+<tr>
+<td>to be picked up at carrier store</td>
+<td>Non</td>
+<td>Disponible en agence</td>
+</tr>
+<tr>
+<td>delivered</td>
+<td>Oui</td>
+<td>Livré</td>
+</tr>
+<tr>
+<td>receiver notified</td>
+<td>Non</td>
+<td>Destinataire averti, en attente de réponse</td>
+</tr>
+<tr>
+<td>receiver notification failed</td>
+<td>Non</td>
+<td>Notification impossible</td>
+</tr>
+<tr>
+<td>at customs</td>
+<td>Non</td>
+<td>En douane</td>
+</tr>
+<tr>
+<td>in trouble</td>
+<td>Non</td>
+<td>Incident de transport</td>
+</tr>
+<tr>
+<td>rejected</td>
+<td>Oui</td>
+<td>Refusé par le destinataire</td>
+</tr>
+<tr>
+<td>returned</td>
+<td>Oui</td>
+<td>Retourné à l’expéditeur</td>
+</tr>
+<tr>
+<td>return in progress</td>
+<td>Non</td>
+<td>Retour en cours</td>
+</tr>
+<tr>
+<td>sender action required</td>
+<td>Non</td>
+<td>Action de l’expéditeur requise</td>
+</tr>
+</tbody></table>
+
+</template>

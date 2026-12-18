@@ -1,0 +1,11 @@
+<template>
+<h1>Connecter un client</h1>
+<p>Shippingbo redirige le client vers l’URI déclarée dans <a href="#doc/Application-setup">votre application</a>. Identifiez le client et associez les paramètres suivants à son compte.</p>
+<ul>
+<li><code>sbo_api_client_id</code> identifie le client Shippingbo.</li>
+<li><code>sbo_label_credential_id</code> identifie son contrat transporteur.</li>
+<li>Échangez <code>code</code> contre un jeton d’accès et un jeton de renouvellement via <a href="../#doc/authentication-oauth">OAuth</a> pour <a href="#post/tracking/%7Btracking_id%7D">transmettre le suivi</a>.</li>
+</ul>
+<p>Enregistrez cette association pour les <a href="#doc/Label-request">demandes d’étiquettes</a>, puis redirigez le client vers <code>https://app.shippingbo.com/label_credentials/accept_oauth</code>.</p>
+
+</template>

@@ -1,0 +1,15 @@
+<template>
+<h1>Découvrir la Label API</h1>
+<p>Vous développez une intégration transporteur ou votre propre TMS ? Avec la Label API, vos clients Shippingbo peuvent imprimer leurs étiquettes depuis leur poste de préparation.</p>
+<h2>De la commande à l’impression</h2>
+<ol>
+<li>Le préparateur demande une étiquette dans Shippingbo.</li>
+<li>Shippingbo envoie une <a href="#doc/Implement-authentication">demande signée</a> à votre serveur.</li>
+<li>Vous identifiez le client et le contrat avec <code>api_client_id</code> et <code>label_credential_id</code>, puis renvoyez les données du colis et le PDF encodé en Base64.</li>
+<li>Shippingbo imprime l’étiquette.</li>
+</ol>
+<h2>Mode sans PDF (Labeless)</h2>
+<p>Si ce mode est activé, renvoyez les données du colis sans PDF. Shippingbo génère l’étiquette à partir des adresses et des codes-barres avant impression.</p>
+<p>Commencez par <a href="#doc/Application-setup">configurer votre application</a>, puis <a href="#doc/Accept-connections">connectez un client</a> et <a href="#doc/Label-request">traitez votre première demande</a>.</p>
+
+</template>

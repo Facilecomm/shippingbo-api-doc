@@ -1,0 +1,128 @@
+<template>
+<h1>Request authentication</h1>
+<p>Each request made to your label generation webservice will include an Authorization header using a custom HMAC-based scheme, which you may read to authenticate our requests.</p>
+<h2>Authorization scheme</h2>
+<p>In order to authenticate our requests, we will populate the standard &quot;Authorization&quot; HTTP header with a custom scheme, &quot;X-Shippingbo-Hmac-SHA256&quot;, followed with a HMAC.</p>
+<pre><code class="language-curl">curl -X POST \
+  --url https://your-label-api.com/generate-labels \
+  --header &quot;Authorization: X-Shippingbo-Hmac-SHA256 &lt;computed_hmac&gt;&quot; \
+  [...]
+</code></pre>
+<p>The HMAC is computed using the secret of the application that you set up on <a href="https://dev.shippingbo.com">the Shippingbo Developer platform</a>, as well as the body of the HTTP request:</p>
+<p><code>computed_hmac = HMAC_SHA256(&lt;application_secret&gt;, &lt;http_request_body&gt;)</code></p>
+<p>To authenticate our request, you can compute the HMAC on your end by using your secret and the body of the request, and check that the value matches exactly with the HMAC provided in the header.</p>
+<h4>Compute the HMAC digest according to the following algorithm</h4>
+<pre><code class="language-ruby"># The following example uses Ruby and the Sinatra web framework to verify a webhook request:
+require &#39;rubygems&#39;
+require &#39;base64&#39;
+require &#39;openssl&#39;
+require &#39;sinatra&#39;
+require &#39;active_support/security_utils&#39;
+# The Shippingbo app&#39;s client secret, viewable from the Developer Dashboard. In a production environment, set the client secret as an environment variable to prevent exposing it in code.
+CLIENT_SECRET = &#39;my_client_secret&#39;
+helpers do
+  # Compare the computed HMAC digest based on the client secret and the request contents to the reported HMAC in the headers
+  def verify_webhook(data, hmac_header)
+    calculated_hmac = Base64.strict_encode64(OpenSSL::HMAC.digest(&#39;sha256&#39;, CLIENT_SECRET, data))
+    ActiveSupport::SecurityUtils.secure_compare(calculated_hmac, hmac_header)
+  end
+end
+# Respond to HTTP POST requests sent to this web service
+post &#39;/&#39; do
+  request.body.rewind
+
+  auth_header = env[&quot;HTTP_AUTHORIZATION&quot;]
+  auth_array = auth_header.to_s.split(&#39; &#39;, 2)
+
+  auth_scheme = auth_array[0]
+  # If you expect other callers with specific authentication processes,
+  # you can setup a branch to process different authorization schemes
+  halt 401 unless auth_array[1] &amp;&amp; auth_scheme == &#39;X-Shippingbo-Hmac-SHA256&#39;
+
+  hmac_header = auth_array[1]
+  data = request.body.read
+  verified = verify_webhook(data, hmac_header)
+
+  halt 401 unless verified
+
+  # Process webhook payload
+  # ...
+end
+</code></pre>
+<pre><code class="language-php"># The following example uses PHP to verify a webhook request:
+&lt;?php
+# The Shippingbo app&#39;s client secret, viewable from the Developer Dashboard. In a production environment, set the client secret as an environment variable to prevent exposing it in code.
+define(&#39;CLIENT_SECRET&#39;, &#39;my_client_secret&#39;);
+function verify_webhook($data, $hmac_header)
+{
+  $calculated_hmac = base64_encode(hash_hmac(&#39;sha256&#39;, $data, CLIENT_SECRET, true));
+  return hash_equals($calculated_hmac, $hmac_header);
+}
+
+$auth_header = $_SERVER[&quot;HTTP_AUTHORIZATION&quot;] ?? &quot;&quot;;
+$auth_array = explode(&quot; &quot;, $auth_header, 2);
+
+$verified = false;
+
+$auth_scheme = $auth_array[0];
+# If you expect other callers with specific authentication processes,
+# you can setup other branches to process different authorization schemes
+if (isset($auth_array[1]) &amp;&amp; hash_equals(&#39;X-Shippingbo-Hmac-SHA256&#39;, $auth_scheme)) {
+  $hmac_header = $auth_array[1];
+  $data = file_get_contents(&#39;php://input&#39;);
+  $verified = verify_webhook($data, $hmac_header);
+}
+
+error_log(&#39;Webhook verified: &#39;.var_export($verified, true)); // Check error.log to see the result
+if ($verified) {
+  # Process webhook payload
+  # ...
+} else {
+  http_response_code(401);
+}
+?&gt;
+</code></pre>
+<pre><code class="language-python"># The following example uses Python and the Flask framework to verify a webhook request:
+
+from flask import Flask, request, abort
+import hmac
+import hashlib
+import base64
+
+app = Flask(__name__)
+
+# The Shippingbo app&#39;s client secret, viewable from the Developer Dashboard. In a production environment, set the client secret as an environment variable to prevent exposing it in code.
+CLIENT_SECRET = &#39;my_client_secret&#39;
+
+def verify_webhook(data, hmac_header):
+    digest = hmac.new(CLIENT_SECRET.encode(&#39;utf-8&#39;), data, digestmod=hashlib.sha256).digest()
+    computed_hmac = base64.b64encode(digest)
+
+    return hmac.compare_digest(computed_hmac, hmac_header.encode(&#39;utf-8&#39;))
+
+@app.route(&#39;/webhook&#39;, methods=[&#39;POST&#39;])
+def handle_webhook():
+    auth_header = request.headers.get(&#39;Authorization&#39;, &#39;&#39;)
+    auth_array = auth_header.split(&#39; &#39;, 1)
+
+    verified = False
+
+    auth_scheme = auth_array[0]
+    # If you expect other callers with specific authentication processes,
+    # you can setup other branches to process different authorization schemes
+    if len(auth_array) == 2 and auth_scheme == &#39;X-Shippingbo-Hmac-SHA256&#39;:
+        data = request.get_data()
+        hmac_header = auth_array[1]
+        verified = verify_webhook(data, hmac_header)
+
+    if not verified:
+        abort(401)
+
+    # Process webhook payload
+    # ...
+
+    return (&#39;&#39;, 200)
+</code></pre>
+<p>Next chapter: <a href="#doc/Label-request">Get ready for the Label request</a></p>
+
+</template>
