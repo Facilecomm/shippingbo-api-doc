@@ -1,0 +1,841 @@
+{
+  "openapi": "3.1.0",
+  "x-stoplight": {
+    "id": "bpe85rud900rt"
+  },
+  "info": {
+    "title": "LabelProviderApi",
+    "version": "1.0",
+    "description": "",
+    "summary": ""
+  },
+  "servers": [
+    {
+      "url": "https://app.shippingbo.com",
+      "description": "Shippingbo API Server"
+    }
+  ],
+  "paths": {
+    "/partnership/success": {
+      "post": {
+        "summary": "",
+        "operationId": "post-partnership-success",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "x-stoplight": {
+          "id": "lxuf1gzx072m3"
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "partnership_request_id": {
+                    "type": "integer",
+                    "x-stoplight": {
+                      "id": "7nlcr2k8hx3rw"
+                    }
+                  },
+                  "label_offer_ids": {
+                    "type": "array",
+                    "x-stoplight": {
+                      "id": "y1gpb3d2or80k"
+                    },
+                    "items": {
+                      "x-stoplight": {
+                        "id": "8gcn0npnbq9xi"
+                      },
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Partnership"
+        ]
+      }
+    },
+    "/label_offers/propagate_to_client": {
+      "post": {
+        "summary": "Propagate offers to clients",
+        "operationId": "post-label_offers-propagate_to_client",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LabelOffer",
+                    "x-stoplight": {
+                      "id": "n9illr7iei56i"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-stoplight": {
+          "id": "0wnm7qwzf4798"
+        },
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "type": "array",
+                    "x-stoplight": {
+                      "id": "vea9crmidvykh"
+                    },
+                    "description": "Label offers ids",
+                    "items": {
+                      "x-stoplight": {
+                        "id": "xfurvdo1ulc3x"
+                      },
+                      "type": "integer"
+                    }
+                  },
+                  "partner_ship_request_id": {
+                    "type": "number",
+                    "x-stoplight": {
+                      "id": "u6a4dm0qb4o6p"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Propagating label offers to a partner client.",
+        "tags": [
+          "LabelOffer"
+        ]
+      }
+    },
+    "/label_offers/all_subscribers": {
+      "get": {
+        "summary": "Get list of all subscribers",
+        "operationId": "get-label_offers-all_subscribers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "subscribers": {
+                      "type": "array",
+                      "x-stoplight": {
+                        "id": "sfmo9sb8gujbd"
+                      },
+                      "items": {
+                        "$ref": "#/components/schemas/LabelProviderSubscriber",
+                        "x-stoplight": {
+                          "id": "6y1gdu1pauhxu"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Get the list of all clients subscribed to at least one of your label offers.",
+        "tags": [
+          "LabelOffer"
+        ],
+        "x-stoplight": {
+          "id": "q2pvydvrmk8l9"
+        }
+      },
+      "parameters": []
+    },
+    "/label_offers/{id}/subscribers": {
+      "get": {
+        "summary": "Get list of subscribers for a label offer",
+        "operationId": "get-label_offers-subscribers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "subscribers": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/LabelOfferSubscriber"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Get the list of clients subscribed to a specific label offer.",
+        "tags": [
+          "LabelOffer"
+        ],
+        "x-stoplight": {
+          "id": "vgxpqvshwvi2k"
+        }
+      },
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Unique ID of the label offer"
+        }
+      ]
+    },
+    "/partnership_requests/{id}/revoke": {
+      "post": {
+        "description": "",
+        "operationId": "",
+        "summary": "Revoke partnership",
+        "x-stoplight": {
+          "id": "bndnjj940w0pv"
+        },
+        "tags": [
+          "Partnership"
+        ],
+        "x-internal": true
+      },
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "id",
+          "in": "path",
+          "required": true
+        }
+      ]
+    },
+    "/provided_clients": {
+      "get": {
+        "summary": "Get list of all your provided clients",
+        "tags": [
+          "ProvidedClient"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "provided_clients": {
+                      "type": "array",
+                      "x-stoplight": {
+                        "id": "fu977gmrjbijg"
+                      },
+                      "items": {
+                        "$ref": "#/components/schemas/ProvidedClient",
+                        "x-stoplight": {
+                          "id": "zt2ln0s419uqn"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "index_provided_clients",
+        "x-stoplight": {
+          "id": "c83ldoo3cyejf"
+        }
+      },
+      "post": {
+        "summary": "Create a new provided client",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "provided_client": {
+                      "$ref": "#/components/schemas/ProvidedClient",
+                      "x-stoplight": {
+                        "id": "15ypc1078cng8"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "create_provided_clients",
+        "x-stoplight": {
+          "id": "w06sau3kt2jmq"
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "provided_client": {
+                    "$ref": "#/components/schemas/ProvidedClient",
+                    "x-stoplight": {
+                      "id": "wl5ayahm9pc73"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "This operation can only performed once Shippingbo has setup your Label Provider account to do so.\nPlease contact our Support team for further information.",
+        "tags": [
+          "ProvidedClient"
+        ]
+      }
+    },
+    "/provided_clients/{id}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "integer"
+          },
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Unique ID of your provided client"
+        }
+      ],
+      "get": {
+        "summary": "Get provided client",
+        "tags": [
+          "ProvidedClient"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "provided_client": {
+                      "$ref": "#/components/schemas/ProvidedClient",
+                      "x-stoplight": {
+                        "id": "s19ex5rflksvs"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "operationId": "show_provided_client",
+        "x-stoplight": {
+          "id": "1dz5spsbeyw3b"
+        },
+        "parameters": []
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LabelOffer": {
+        "title": "LabelOffer",
+        "x-stoplight": {
+          "id": "7mv2a7mbhe3sg"
+        },
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "zc3uc1i41id5q"
+            }
+          },
+          "carrier_name": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "gw0kusopr3gyf"
+            }
+          },
+          "label_provider_name": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "jzd2o1ysxjv42"
+            }
+          },
+          "name": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "wqoqmvtoo9e0v"
+            }
+          },
+          "active": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "izcinh07skaib"
+            }
+          }
+        }
+      },
+      "LabelProviderSubscriber": {
+        "title": "LabelProviderSubscriber",
+        "x-stoplight": {
+          "id": "rzmgkrwncnq8u"
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CommonLabelOfferSubscriber",
+            "x-stoplight": {
+              "id": "dtkfokk19slev"
+            }
+          },
+          {
+            "type": "object",
+            "x-stoplight": {
+              "id": "lvflo8v2ikfbn"
+            },
+            "properties": {
+              "label_offer_subscriptions": {
+                "type": "array",
+                "x-stoplight": {
+                  "id": "0c0x7kwh3mndd"
+                },
+                "description": "The list of label offer subscriptions of this subscriber",
+                "items": {
+                  "x-stoplight": {
+                    "id": "4gj0h537m7ghv"
+                  },
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label_offer_id"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "x-stoplight": {
+                        "id": "ov7oib93eszmj"
+                      },
+                      "description": "Unique ID of the label offer subscription"
+                    },
+                    "name": {
+                      "type": "string",
+                      "x-stoplight": {
+                        "id": "yxfimci1f08vw"
+                      },
+                      "description": "Display name of the label offer subscription"
+                    },
+                    "archived": {
+                      "type": "boolean",
+                      "x-stoplight": {
+                        "id": "7jho0rx3unvx2"
+                      },
+                      "description": "True if the subscription has been archived, i.e. is currently inactive."
+                    },
+                    "label_offer_id": {
+                      "type": "integer",
+                      "x-stoplight": {
+                        "id": "132dgf0j0quws"
+                      },
+                      "description": "Unique ID of the label offer to which this subscription refers."
+                    },
+                    "carrier_name": {
+                      "type": "string",
+                      "x-stoplight": {
+                        "id": "5zrvimqi6r0a3"
+                      },
+                      "description": "Name of the carrier provided by this label offer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "CommonLabelOfferSubscriber": {
+        "title": "CommonLabelOfferSubscriber",
+        "x-stoplight": {
+          "id": "1ku96paapayrp"
+        },
+        "type": "object",
+        "x-internal": true,
+        "required": [
+          "mkp_buyer_id",
+          "api_client_id"
+        ],
+        "properties": {
+          "mkp_buyer_id": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "f6y771ccorams"
+            },
+            "description": "Unique MKP buyer ID of the subscriber"
+          },
+          "api_client_id": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "kaw3php7uvn1b"
+            },
+            "description": "Unique API client ID of the subscriber"
+          },
+          "company_name": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "l8wgc7ugd1v1d"
+            },
+            "description": "Company name of the subscriber"
+          },
+          "label_provider_reference": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "zk9k9i1gezmwx"
+            },
+            "description": "Label provider reference of the subscriber"
+          },
+          "contact_info": {
+            "$ref": "#/components/schemas/SubscriberContactInfo",
+            "x-stoplight": {
+              "id": "ha26vaqslgxn3"
+            }
+          }
+        }
+      },
+      "SubscriberContactInfo": {
+        "title": "SubscriberContactInfo",
+        "x-stoplight": {
+          "id": "60qtaejt8pimv"
+        },
+        "type": "object",
+        "x-internal": false,
+        "properties": {
+          "firstname": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "zvxt268g0p9wp"
+            }
+          },
+          "lastname": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "6bududzi5sny8"
+            }
+          },
+          "civility": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "2cwu5jspvwr54"
+            }
+          },
+          "street": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "wi1bfypfqrzcq"
+            }
+          },
+          "zip": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "f63s4i58guufv"
+            }
+          },
+          "city": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "u7o4jw703mioe"
+            }
+          },
+          "country": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "3edk6e7lpw2nx"
+            }
+          },
+          "email": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "skpbes9423vt4"
+            }
+          },
+          "phone_number": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "ls9ycvww30kxk"
+            }
+          },
+          "mobile_phone": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "8tmpsdi3g4vir"
+            }
+          }
+        },
+        "description": "Contact info of the subscriber.\n\nOnly filled if at least one of this client’s subscriptions is currently active"
+      },
+      "LabelOfferSubscriber": {
+        "title": "LabelOfferSubscriber",
+        "x-stoplight": {
+          "id": "8mhovud50ezsq"
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CommonLabelOfferSubscriber"
+          },
+          {
+            "type": "object",
+            "x-stoplight": {
+              "id": "q7zrd95cwg6fl"
+            },
+            "properties": {
+              "label_offer_subscription": {
+                "type": "object",
+                "x-stoplight": {
+                  "id": "qdphzps27jmk8"
+                },
+                "description": "Details of the label offer subscription used by this subscriber for this label offer",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "x-stoplight": {
+                      "id": "w0gtgxyrgi0t4"
+                    },
+                    "description": "Unique ID of the label offer subscription"
+                  },
+                  "name": {
+                    "type": "string",
+                    "x-stoplight": {
+                      "id": "tnlw0ytok4plb"
+                    },
+                    "description": "Display name of the label offer subscription"
+                  },
+                  "archived": {
+                    "type": "boolean",
+                    "x-stoplight": {
+                      "id": "ykg569p571j1w"
+                    },
+                    "description": "True if the subscription has been archived, i.e. is currently inactive."
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ProvidedClient": {
+        "title": "ProvidedClient",
+        "x-stoplight": {
+          "id": "wl9irx02suj6n"
+        },
+        "type": "object",
+        "description": "Represents one of the clients for which you provide labels.",
+        "required": [
+          "id",
+          "source_label_provider_id",
+          "source_ref",
+          "company name",
+          "firstname",
+          "lastname",
+          "email"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "p81azkcq8m9ve"
+            },
+            "description": "Unique ID of your provided client\n\nGenerated automatically by Shippingbo on creation",
+            "readOnly": true
+          },
+          "source_label_provider_id": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "th7tdzbmzz8ki"
+            },
+            "description": "Your own label provider ID",
+            "readOnly": true
+          },
+          "sellsy_ref": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "0z0tpi0emj7gi"
+            },
+            "readOnly": true
+          },
+          "source_ref": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "nw4mseit0rpbo"
+            },
+            "description": "A custom reference you can choose to identify this client\n\ne.g. for your own invoicing needs"
+          },
+          "company name": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "h9bxlzjojj0am"
+            },
+            "description": "Company name of your client"
+          },
+          "firstname": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "hsoo9jt6gzkto"
+            },
+            "description": "First name of your client"
+          },
+          "lastname": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "4k0yfv7g21ak3"
+            },
+            "description": "Last name of your client"
+          },
+          "email": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "uqbom79pvmwqi"
+            },
+            "description": "Contact email of your client"
+          },
+          "country": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "j9ppyomlfezf4"
+            },
+            "description": "Country of residence of your client"
+          },
+          "zip": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "j65o09ajp1uda"
+            },
+            "description": "ZIP code of your client's address"
+          },
+          "city": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "r05vojsekkb4d"
+            },
+            "description": "City name of your client's address"
+          },
+          "street": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "cib8ergqe6g43"
+            },
+            "description": "Address of your client"
+          },
+          "phone_number": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "8fu6ro9hzyijo"
+            },
+            "description": "Phone number of your client"
+          },
+          "mobile_phone": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "nl2kp7269q99t"
+            },
+            "description": "Mobile phone of your client",
+            "readOnly": true
+          },
+          "state": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "n7gtm3ggfonkx"
+            },
+            "description": "State/province of the address of your client",
+            "readOnly": true
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "Access token": {
+        "name": "X-API-ACCESS-TOKEN",
+        "type": "apiKey",
+        "in": "header"
+      },
+      "API Version": {
+        "name": "X-API-VERSION",
+        "type": "apiKey",
+        "in": "header",
+        "description": "This is the API Version\n\nThe most recent version is 1"
+      },
+      "Application ID": {
+        "name": "X-API-APP-ID",
+        "type": "apiKey",
+        "in": "header",
+        "description": "This is the ID of the application you've created on https://dev.shippingbo.com"
+      },
+      "API User": {
+        "name": "X-API-USER",
+        "type": "apiKey",
+        "in": "header",
+        "description": "This is the ID of your API user"
+      },
+      "API User Token": {
+        "name": "X-API-TOKEN",
+        "type": "apiKey",
+        "in": "header",
+        "description": "This is the API token for your API user"
+      },
+      "Legacy User": {
+        "name": "X-User",
+        "type": "apiKey",
+        "in": "header"
+      },
+      "Legacy Token": {
+        "name": "X-Token",
+        "type": "apiKey",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "API Version": [],
+      "Application ID": [],
+      "Access token": []
+    },
+    {
+      "API User": [],
+      "API User Token": [],
+      "API Version": []
+    }
+  ],
+  "x-internal": true
+}

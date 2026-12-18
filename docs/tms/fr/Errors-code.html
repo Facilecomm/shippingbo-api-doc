@@ -1,0 +1,68 @@
+<template>
+<h1>Codes d’erreur</h1>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Statut HTTP</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>bad_request</td>
+<td>400</td>
+<td>Erreur du transporteur</td>
+</tr>
+<tr>
+<td>invalid_payload</td>
+<td>400</td>
+<td>Requête invalide. Consultez le champ <code>details</code>.</td>
+</tr>
+<tr>
+<td>receiver_address_missing</td>
+<td>400</td>
+<td>Adresse de livraison absente de la commande et de <code>receiver_address</code>.</td>
+</tr>
+<tr>
+<td>label_config_not_mapped</td>
+<td>400</td>
+<td>Configuration absente de la commande et de <code>address_label_config</code>.</td>
+</tr>
+<tr>
+<td>unsupported_carrier</td>
+<td>400</td>
+<td>Transporteur non pris en charge</td>
+</tr>
+<tr>
+<td>label_expired</td>
+<td>400</td>
+<td>Étiquette expirée</td>
+</tr>
+<tr>
+<td>no_matching_label_offer_option</td>
+<td>400</td>
+<td>Aucune option compatible avec la configuration</td>
+</tr>
+<tr>
+<td>shipping_method_missing</td>
+<td>400</td>
+<td>Méthode d’expédition manquante pour le service sélectionné</td>
+</tr>
+<tr>
+<td>unauthorized</td>
+<td>401</td>
+<td>Échec de connexion</td>
+</tr>
+<tr>
+<td>forbidden</td>
+<td>403</td>
+<td>Accès refusé ou version d’API non prise en charge</td>
+</tr>
+<tr>
+<td>label_processing</td>
+<td>409</td>
+<td>Génération en cours pour ce <code>consignment_id</code>. Réessayez plus tard.</td>
+</tr>
+</tbody></table>
+
+</template>

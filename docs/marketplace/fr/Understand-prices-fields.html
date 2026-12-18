@@ -1,0 +1,34 @@
+<template>
+<h1>Comprendre les prix</h1>
+<p>Les montants sont en centimes. Pour chaque ligne, additionnez le prix unitaire multiplié par la quantité, le transport, l’emballage, les autres frais et les frais de marketplace. Les totaux de la commande regroupent ces mêmes postes.</p>
+<p>Indiquez zéro pour un poste inexistant. Shippingbo tente de recalculer les montants absents.</p>
+<pre><code class="language-json">{
+  [...]
+  &quot;wrap_price_tax_included_cents&quot;: 0,
+  &quot;wrap_price_cents&quot;: 0,
+  &quot;wrap_tax_cents&quot;: 0,
+  &quot;order_items&quot;: {
+    [...],
+    &quot;wrap_price_tax_included_cents&quot;: 0,
+    &quot;wrap_price_cents&quot;: 0,
+    &quot;wrap_tax_cents&quot;: 0
+  }
+}
+</code></pre>
+<p>Renseignez deux valeurs parmi le montant HT, la taxe et le montant TTC pour calculer la troisième.</p>
+<pre><code class="language-json">{
+  [...]
+  &quot;total_price_cents&quot;: 1200, # total order price tax included
+  &quot;total_without_tax_cents&quot;: 1000, # total order price tax excluded
+  &quot;total_tax_cents&quot;: 200, # total order tax
+  &quot;order_items&quot;: {
+    [...],
+    &quot;price_tax_included_cents&quot;: 300, # price tax included
+    &quot;price_cents&quot;: null, # price tax excluded, here, it will be computed thanks to the 2 others completed fields
+    &quot;tax_cents&quot;: 20 # tax
+  }
+}
+</code></pre>
+<p><a href="#get/orders/%7BOrderSourceRef%7D">Consulter une commande</a></p>
+
+</template>

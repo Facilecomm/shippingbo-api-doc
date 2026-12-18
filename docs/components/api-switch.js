@@ -1,7 +1,10 @@
 const root = new URL('../', import.meta.url)
 const catalog = [
   ['OMS API', './'],
-  ['Label API', 'label/']
+  ['Label API', 'label/'],
+  ['TMS API', 'tms/'],
+  ['Marketplace Partner', 'marketplace/'],
+  ['Label Provider', 'label-provider/']
 ]
 const select = document.createElement('select')
 select.id = 'api-switch'
@@ -15,3 +18,12 @@ const selected = select.value
 window.addEventListener('pageshow', () => { select.value = selected })
 select.addEventListener('change', () => location.assign(select.value))
 document.querySelector('header .brand').after(select)
+
+const narrow = matchMedia('(max-width: 740px)')
+function fitNames() {
+  for (const [index,[name]] of catalog.entries()) {
+    select.options[index].text = narrow.matches ? name.replace('Marketplace Partner','Marketplace') : name
+  }
+}
+narrow.addEventListener('change',fitNames)
+fitNames()

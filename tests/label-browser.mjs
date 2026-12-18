@@ -31,8 +31,48 @@ export async function checkLabel(page, previewURL) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true)
   await page.unroute(label.href,serveIndex)
   await page.setViewportSize(size)
+  await checkAdditionalApis(page,previewURL)
   await page.selectOption('#api-switch',{label:'OMS API'})
   await page.waitForURL(new URL('./',previewURL).href,{timeout:3000})
   await page.goto(previewURL)
   console.log('Label API OK · 4 operations · 6 guides')
+}
+
+async function checkAdditionalApis(page,previewURL) {
+  const size = page.viewportSize()
+  for (const [slug,operations,guides,server,auth] of [
+    ['tms',5,3,'https://tms.shippingbo.com','X-API-ACCESS-TOKEN'],
+    ['marketplace',5,2,'https://your_hostname_prod/api/v0','Authorization: Basic'],
+    ['label-provider',8,1,'https://app.shippingbo.com','X-API-APP-ID']
+  ]) {
+    const url = new URL('./'+slug+'/',previewURL)
+    const serve = route => route.continue({url:new URL('index.html',url).href})
+    await page.route(url.href,serve)
+    await page.selectOption('#api-switch',url.href,{timeout:4000})
+    await page.waitForURL(url.href,{timeout:4000})
+    await page.waitForSelector('.guide h1',{timeout:4000})
+    const links = await page.locator('#links a[href^="#"]').evaluateAll(nodes => nodes.map(n => n.hash))
+    assert.equal(links.filter(hash => hash.startsWith('#doc/')).length,guides)
+    assert.equal(new Set(links).size,operations+guides)
+    for (const [lang,width] of [['fr',1280],['en',375]]) {
+      await page.setViewportSize({width,height:800})
+      await page.locator('#languages').getByText(lang.toUpperCase()).click({timeout:3000})
+      for (const hash of links) {
+        await page.goto(new URL(hash,url).href)
+        if (hash.startsWith('#doc/')) {
+          await page.waitForSelector('.guide[data-guide="'+hash.slice(5)+'"]',{timeout:4000})
+        } else {
+          const address = hash.slice(1,hash.indexOf('/')).toUpperCase()+' '+server+hash.slice(hash.indexOf('/'))
+          await page.waitForFunction(value => document.querySelector('.address')?.innerText === value,address,{timeout:4000})
+          const http = await page.locator('.http').innerText({timeout:3000})
+          assert.ok(http.startsWith(address) && http.includes(auth),hash)
+        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),slug+hash)
+      }
+    }
+    await page.setViewportSize(size)
+    await page.getByText('FR',{exact:true}).first().click({timeout:3000})
+    await page.unroute(url.href,serve)
+    console.log(slug,operations,'operations',guides,'guides OK')
+  }
 }

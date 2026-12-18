@@ -1,0 +1,14 @@
+<template>
+<h1>Connecter une marketplace à Shippingbo</h1>
+<p>Le connecteur permet aux marchands d’importer leurs commandes dans Shippingbo. Pour démarrer le partenariat, communiquez les URL de production et de test, les routes, le logo, une présentation, le contact support et une capture expliquant où trouver les identifiants du marchand. Chaque marchand doit disposer de ses propres identifiants HTTP Basic.</p>
+<h2>Synchronisation</h2>
+<ol>
+<li>Un client confirme une commande. Shippingbo <a href="#get/orders">récupère les commandes modifiées</a> toutes les dix minutes.</li>
+<li>Le marchand prépare la commande. Shippingbo <a href="#patch/ship_order/%7BOrderSourceRef%7D">transmet les informations d’expédition</a> et la marketplace prévient le client.</li>
+<li>Shippingbo <a href="#patch/update_stock">met à jour le stock</a>.</li>
+</ol>
+<h2>Notification par webhook</h2>
+<p>En complément, <a href="#post/webhooks">configurez un webhook</a>. Dès la notification de création ou de modification, Shippingbo <a href="#get/orders/%7BOrderSourceRef%7D">demande la commande</a> avant de poursuivre le même processus.</p>
+<p><a href="https://www.postman.com/research-operator-63397585/workspace/f4462a8e-b73e-48f4-8f48-ae1349386fd7/overview">See Postman Workspace.</a></p>
+
+</template>

@@ -1,0 +1,1989 @@
+{
+  "openapi": "3.1.0",
+  "x-stoplight": {
+    "id": "qmr7dyuntp543"
+  },
+  "info": {
+    "title": "TMS API",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "description": "Production ⚠️",
+      "url": "https://tms.shippingbo.com"
+    },
+    {
+      "url": "https://tms-staging.shippingbo.com",
+      "description": "Staging Server"
+    }
+  ],
+  "paths": {
+    "/test/labels": {
+      "post": {
+        "summary": "Try your implemention",
+        "operationId": "TestGenerateLabels",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "labels": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Label"
+                      }
+                    },
+                    "documents": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Document"
+                      }
+                    },
+                    "carrier": {
+                      "type": "string"
+                    },
+                    "shipping_method": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorWithDetails",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "code",
+                      "request_id": "11323332",
+                      "message": "My error message",
+                      "timestamp": 3216549876312
+                    }
+                  }
+                },
+                "examples": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "string",
+                      "request_id": "string",
+                      "message": "string",
+                      "timestamp": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "string",
+                      "request_id": "string",
+                      "message": "string",
+                      "timestamp": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateLabels",
+                "x-examples": {
+                  "example-1": {
+                    "consignment_id": 1,
+                    "service": "express",
+                    "customer_id": "123",
+                    "agency_name": "Toulouse",
+                    "earliest_chosen_delivery_at": "2022-03-25T00:00:00.000Z",
+                    "latest_chosen_delivery_at": "2022-03-26T00:00:00.000Z",
+                    "client_ref1": "ref1",
+                    "client_ref2": "ref2",
+                    "insurance_value": 30,
+                    "insurance_currency": "EUR",
+                    "shipping_price": "10.3",
+                    "shipping_price_currency": "EUR",
+                    "instructions": "Merci de laisser derrière le portail",
+                    "relay_ref": "AZE123",
+                    "sender_address": {
+                      "city": "Toulouse",
+                      "zip": "31100",
+                      "street1": "Toto and Co",
+                      "street2": "15 rue Boudeville",
+                      "street3": null,
+                      "country": "FR",
+                      "fullname": "Toto Tata",
+                      "phone1": "0102030405",
+                      "phone2": "0611223344"
+                    },
+                    "receiver_address": {
+                      "city": "New-York",
+                      "zip": "NY 11201",
+                      "street1": "99 Schermerhorn St",
+                      "street2": null,
+                      "street3": null,
+                      "country": "US",
+                      "fullname": "Guillaume Leseur",
+                      "phone1": null,
+                      "phone2": null
+                    },
+                    "parcels_info": [
+                      {
+                        "length": 10.2,
+                        "width": 12.3,
+                        "height": 14,
+                        "weight": 400,
+                        "parcel_number": 1,
+                        "package_id": 456,
+                        "items": [
+                          {
+                            "description": "This is a product description",
+                            "quantity": 1,
+                            "weight": 10.2,
+                            "unit_value": 25,
+                            "unit_value_currency": "EUR",
+                            "hs_code": "123456",
+                            "origin_country": "FR"
+                          }
+                        ]
+                      },
+                      {
+                        "length": 10.2,
+                        "width": 12.3,
+                        "height": 14,
+                        "weight": 400,
+                        "parcel_number": 2,
+                        "origin_ref": "dvorak",
+                        "package_id": 456,
+                        "items": [
+                          {
+                            "description": "This is a product description",
+                            "quantity": 1,
+                            "weight": 10.2,
+                            "unit_value": 25,
+                            "unit_value_currency": "EUR",
+                            "hs_code": "123456",
+                            "origin_country": "FR"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "examples": {}
+            }
+          },
+          "description": ""
+        },
+        "x-internal": false,
+        "description": "Use this endpoint to test your credentials and your implementation\nThe body is the exact same as /labels but without making real label",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/User-Agent"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-VERSION"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-APP-ID"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-ACCESS-TOKEN"
+          }
+        ]
+      }
+    },
+    "/labels": {
+      "post": {
+        "summary": "Generate labels",
+        "operationId": "GenerateLabels",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "labels": {
+                      "type": "array",
+                      "description": "The list of generated labels for each parcel",
+                      "items": {
+                        "$ref": "#/components/schemas/Label"
+                      }
+                    },
+                    "documents": {
+                      "type": "array",
+                      "description": "Additional documents related to the entire shipment.\n\nSome carriers choose to provide one document (e.g. CN23 or invoice) per package, instead of a global document for the entire shipment.\nIn which case, the documents will be returned in the `documents` array of each `label` in the response.",
+                      "items": {
+                        "$ref": "#/components/schemas/Document"
+                      }
+                    },
+                    "carrier": {
+                      "type": "string"
+                    },
+                    "shipping_method": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorWithDetails",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "code",
+                      "request_id": "11323332",
+                      "message": "My error message",
+                      "timestamp": 3216549876312
+                    }
+                  }
+                },
+                "examples": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "string",
+                      "request_id": "string",
+                      "message": "string",
+                      "timestamp": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "string",
+                      "request_id": "string",
+                      "message": "string",
+                      "timestamp": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateLabels",
+                "x-examples": {
+                  "example-1": {
+                    "consignment_id": 1,
+                    "service": "express",
+                    "customer_id": "123",
+                    "agency_name": "Toulouse",
+                    "earliest_chosen_delivery_at": "2022-03-25T00:00:00.000Z",
+                    "latest_chosen_delivery_at": "2022-03-26T00:00:00.000Z",
+                    "client_ref1": "ref1",
+                    "client_ref2": "ref2",
+                    "insurance_value": 30,
+                    "insurance_currency": "EUR",
+                    "shipping_price": "10.3",
+                    "shipping_price_currency": "EUR",
+                    "instructions": "Merci de laisser derrière le portail",
+                    "relay_ref": "AZE123",
+                    "sender_address": {
+                      "city": "Toulouse",
+                      "zip": "31100",
+                      "street1": "Toto and Co",
+                      "street2": "15 rue Boudeville",
+                      "street3": null,
+                      "country": "FR",
+                      "fullname": "Toto Tata",
+                      "phone1": "0102030405",
+                      "phone2": "0611223344"
+                    },
+                    "receiver_address": {
+                      "city": "New-York",
+                      "zip": "NY 11201",
+                      "street1": "99 Schermerhorn St",
+                      "street2": null,
+                      "street3": null,
+                      "country": "US",
+                      "fullname": "Guillaume Leseur",
+                      "phone1": null,
+                      "phone2": null
+                    },
+                    "parcels_info": [
+                      {
+                        "length": 10.2,
+                        "width": 12.3,
+                        "height": 14,
+                        "weight": 400,
+                        "parcel_number": 1,
+                        "package_id": 456,
+                        "items": [
+                          {
+                            "description": "This is a product description",
+                            "quantity": 1,
+                            "weight": 10.2,
+                            "unit_value": 25,
+                            "unit_value_currency": "EUR",
+                            "hs_code": "123456",
+                            "origin_country": "FR"
+                          }
+                        ]
+                      },
+                      {
+                        "length": 10.2,
+                        "width": 12.3,
+                        "height": 14,
+                        "weight": 400,
+                        "parcel_number": 2,
+                        "origin_ref": "dvorak",
+                        "package_id": 456,
+                        "items": [
+                          {
+                            "description": "This is a product description",
+                            "quantity": 1,
+                            "weight": 10.2,
+                            "unit_value": 25,
+                            "unit_value_currency": "EUR",
+                            "hs_code": "123456",
+                            "origin_country": "FR"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "examples": {}
+            }
+          },
+          "description": ""
+        },
+        "x-internal": false,
+        "description": "Use this endpoint to generate labels for a shipment\nThe shipment can contain several parcel and the enpoint will return a label for each parcel",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/User-Agent"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-VERSION"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-APP-ID"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-ACCESS-TOKEN"
+          }
+        ]
+      }
+    },
+    "/return_labels": {
+      "post": {
+        "summary": "Generate return labels",
+        "operationId": "GenerateReturnLabels",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "labels": {
+                      "type": "array",
+                      "description": "The list of generated labels for each parcel",
+                      "items": {
+                        "$ref": "#/components/schemas/Label"
+                      }
+                    },
+                    "documents": {
+                      "type": "array",
+                      "description": "Additional documents related to the entire shipment",
+                      "items": {
+                        "$ref": "#/components/schemas/Document"
+                      }
+                    },
+                    "carrier": {
+                      "type": "string"
+                    },
+                    "shipping_method": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorWithDetails",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "code",
+                      "request_id": "11323332",
+                      "message": "My error message",
+                      "timestamp": 3216549876312
+                    }
+                  }
+                },
+                "examples": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "string",
+                      "request_id": "string",
+                      "message": "string",
+                      "timestamp": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "string",
+                      "request_id": "string",
+                      "message": "string",
+                      "timestamp": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateReturnLabels"
+              }
+            }
+          },
+          "description": ""
+        },
+        "x-internal": false,
+        "description": "Use this endpoint to generate return labels for a shipment\nThe shipment can contain several parcel and the enpoint will return a label for each parcel",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/User-Agent"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-VERSION"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-APP-ID"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-ACCESS-TOKEN"
+          }
+        ],
+        "x-stoplight": {
+          "id": "9qkacjkc1nf8d"
+        }
+      },
+      "parameters": []
+    },
+    "/ship": {
+      "post": {
+        "summary": "Mark your shipment as shipped",
+        "operationId": "Ship",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "OK"
+                },
+                "examples": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorWithDetails",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "code",
+                      "request_id": "11323332",
+                      "message": "My error message",
+                      "timestamp": 3216549876312
+                    }
+                  }
+                },
+                "examples": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "string",
+                      "request_id": "string",
+                      "message": "string",
+                      "timestamp": 0
+                    }
+                  }
+                },
+                "examples": {}
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "string",
+                      "request_id": "string",
+                      "message": "string",
+                      "timestamp": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error",
+                  "x-examples": {
+                    "example-1": {
+                      "code": "string",
+                      "request_id": "string",
+                      "message": "string",
+                      "timestamp": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "x-examples": {
+                  "example-1": {
+                    "consignment_id": 1,
+                    "service": "express",
+                    "customer_id": "123",
+                    "agency_name": "Toulouse",
+                    "earliest_chosen_delivery_at": "2022-03-25T00:00:00.000Z",
+                    "latest_chosen_delivery_at": "2022-03-26T00:00:00.000Z",
+                    "client_ref1": "ref1",
+                    "client_ref2": "ref2",
+                    "insurance_value": 30,
+                    "insurance_currency": "EUR",
+                    "shipping_price": "10.3",
+                    "shipping_price_currency": "EUR",
+                    "instructions": "Merci de laisser derrière le portail",
+                    "relay_ref": "AZE123",
+                    "sender_address": {
+                      "city": "Toulouse",
+                      "zip": "31100",
+                      "street1": "Toto and Co",
+                      "street2": "15 rue Boudeville",
+                      "street3": null,
+                      "country": "FR",
+                      "fullname": "Toto Tata",
+                      "phone1": "0102030405",
+                      "phone2": "0611223344"
+                    },
+                    "receiver_address": {
+                      "city": "New-York",
+                      "zip": "NY 11201",
+                      "street1": "99 Schermerhorn St",
+                      "street2": null,
+                      "street3": null,
+                      "country": "US",
+                      "fullname": "Guillaume Leseur",
+                      "phone1": null,
+                      "phone2": null
+                    },
+                    "parcels_info": [
+                      {
+                        "length": 10.2,
+                        "width": 12.3,
+                        "height": 14,
+                        "weight": 400,
+                        "parcel_number": 1,
+                        "package_id": 456,
+                        "items": [
+                          {
+                            "description": "This is a product description",
+                            "quantity": 1,
+                            "weight": 10.2,
+                            "unit_value": 25,
+                            "unit_value_currency": "EUR",
+                            "hs_code": "123456",
+                            "origin_country": "FR"
+                          }
+                        ]
+                      },
+                      {
+                        "length": 10.2,
+                        "width": 12.3,
+                        "height": 14,
+                        "weight": 400,
+                        "parcel_number": 2,
+                        "origin_ref": "dvorak",
+                        "package_id": 456,
+                        "items": [
+                          {
+                            "description": "This is a product description",
+                            "quantity": 1,
+                            "weight": 10.2,
+                            "unit_value": 25,
+                            "unit_value_currency": "EUR",
+                            "hs_code": "123456",
+                            "origin_country": "FR"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "properties": {
+                  "consignment_id": {
+                    "type": "string",
+                    "description": "Identifier of consignment to ship. Much have been used to generate successfully labels with an associated sbo_order_id in /labels"
+                  },
+                  "parcels_info": {
+                    "type": "array",
+                    "minItems": 1,
+                    "description": "List of packages to ship.\n\nIf not provided, all packages in the consignment will be sent.\n\nIf provided, must be a non-empty list of valid packages belonging to the consignment.",
+                    "items": {
+                      "$ref": "#/components/schemas/ParcelInfo",
+                      "x-stoplight": {
+                        "id": "c8hhm0c9nm1ss"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "consignment_id"
+                ]
+              },
+              "examples": {}
+            }
+          },
+          "description": ""
+        },
+        "x-internal": false,
+        "description": "Use this endpoint to ship a shipment for labels already generated for an sbo_order using /labels.\n\nYou can specify what is actually shipped specifying parcels in 'parcels_info', but package_ids and items skus must correspond to what was used in /labels. If not passed, parcels_info used to generate labels will be considered as the ones to ship.\n\nIf a package_id is already shipped, an error will be raised",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/User-Agent"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-VERSION"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-APP-ID"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-ACCESS-TOKEN"
+          }
+        ]
+      }
+    },
+    "/validate_shipments": {
+      "post": {
+        "summary": "Validate a list of shipments",
+        "operationId": "post-validate_shipments",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "documents"
+                  ],
+                  "properties": {
+                    "documents": {
+                      "x-stoplight": {
+                        "id": "5m2wbotcol3ak"
+                      },
+                      "description": "Array of documents generated, with their information.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DocumentValidation",
+                        "x-stoplight": {
+                          "id": "t8mg8g60jiemp"
+                        }
+                      }
+                    },
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorWithDetails",
+                      "x-stoplight": {
+                        "id": "57za6six2v72w"
+                      },
+                      "description": "If a non-critical error occured, but the transport slip could still be generated anyway, the details about this error will be provided in this field."
+                    }
+                  }
+                },
+                "examples": {
+                  "Example 1": {
+                    "value": {
+                      "documents": [
+                        {
+                          "encoded64_document": "string",
+                          "document_format": "CSV",
+                          "document_type": "SHIPMENT REQUEST"
+                        }
+                      ],
+                      "error": {
+                        "request_id": "AF1900-D000487FV487",
+                        "code": "28000",
+                        "message": "Loading date is incorrect.",
+                        "timestamp": "2019-08-24T14:15:22Z",
+                        "details": {
+                          "message": "Loading date has passed."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorWithDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Send a request to the carrier’s API to validate a list of shipments, and generate a corresponding transport slip.\n\nThis operation is only supported by some carriers :\n- GeodisByApi",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "address_label_config_id",
+                  "shipments"
+                ],
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "x-stoplight": {
+                      "id": "n8afukeq3ra93"
+                    },
+                    "description": "Identify your request with an ID. Can be displayed on top of your transport slip to identify it and returned in case of error."
+                  },
+                  "address_label_config_id": {
+                    "type": "number",
+                    "x-stoplight": {
+                      "id": "2i5bx135g24y3"
+                    },
+                    "description": "The identifier of the SBO address label configuration."
+                  },
+                  "shipments": {
+                    "type": "array",
+                    "x-stoplight": {
+                      "id": "d9pc5b39o5o7l"
+                    },
+                    "minItems": 1,
+                    "description": "Shipments to validate.",
+                    "items": {
+                      "$ref": "#/components/schemas/ShipmentInfo",
+                      "x-stoplight": {
+                        "id": "xesiyzwd3z3yd"
+                      }
+                    }
+                  },
+                  "language": {
+                    "x-stoplight": {
+                      "id": "m8hclcbkyfyfc"
+                    },
+                    "enum": [
+                      "fr",
+                      "en"
+                    ],
+                    "description": "Defines the language of generated documents and eventual errors displayed. English is set by default if no value given."
+                  },
+                  "transport_slip_disabled": {
+                    "type": "boolean",
+                    "x-stoplight": {
+                      "id": "14jl5cg0wc637"
+                    },
+                    "description": "Avoid transport slip generation."
+                  }
+                }
+              },
+              "examples": {
+                "Example 1": {
+                  "value": {
+                    "request_id": "AF19100-000DFVG45",
+                    "address_label_config_id": 294450478,
+                    "shipments": [
+                      {
+                        "shipping_number": "4558962045788",
+                        "consignment_id": "47888400436",
+                        "package_id": "950100047",
+                        "barcode": "0001444782169743245870"
+                      }
+                    ],
+                    "language": "fr",
+                    "transport_slip_disabled": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/User-Agent"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-VERSION"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-APP-ID"
+          },
+          {
+            "$ref": "#/components/parameters/X-API-ACCESS-TOKEN"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ReceiverAddress": {
+        "x-examples": {
+          "example-1": {
+            "city": "Toulouse",
+            "zip": "31100",
+            "street1": "Toto and Co",
+            "street2": "15 rue Boudeville",
+            "street3": null,
+            "country": "FR",
+            "fullname": "Toto Tata",
+            "phone1": "0102030405",
+            "phone2": "0611223344"
+          }
+        },
+        "description": "Defaults to sbo order value. Required if no sbo order passed",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Address"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "instructions": {
+                "type": "string"
+              },
+              "relay_ref": {
+                "type": "string",
+                "description": "Unique identifier of a pickup location supported by the carrier, when shipping to a pickup location."
+              }
+            }
+          }
+        ]
+      },
+      "Address": {
+        "type": "object",
+        "x-examples": {
+          "example-1": {
+            "city": "Toulouse",
+            "zip": "31100",
+            "street1": "Toto and Co",
+            "street2": "15 rue Boudeville",
+            "street3": null,
+            "country": "FR",
+            "fullname": "Toto Tata",
+            "phone1": "0102030405",
+            "phone2": "0611223344"
+          }
+        },
+        "description": "Defaults to sbo account configuration",
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "zip": {
+            "type": "string"
+          },
+          "street1": {
+            "type": "string"
+          },
+          "street2": {
+            "type": "string"
+          },
+          "street3": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "h7v9gmhwocoi3"
+            }
+          },
+          "country": {
+            "type": "string",
+            "description": "Must be a valid country ISO 3166 alpha-2 code"
+          },
+          "civility": {
+            "type": "string"
+          },
+          "firstname": {
+            "type": "string"
+          },
+          "lastname": {
+            "type": "string"
+          },
+          "company_name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone1": {
+            "type": "string"
+          },
+          "phone2": {
+            "type": "string"
+          },
+          "eori": {
+            "type": "string"
+          },
+          "vat": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "city",
+          "zip",
+          "street1",
+          "country",
+          "firstname",
+          "lastname"
+        ]
+      },
+      "ParcelInfo": {
+        "type": "object",
+        "x-examples": {
+          "example-1": {
+            "length": 10.2,
+            "width": 12.3,
+            "height": 14,
+            "weight": 400,
+            "parcel_number": 1,
+            "package_id": 456,
+            "items": [
+              {
+                "description": "This is a product description",
+                "quantity": 1,
+                "weight": 10.2,
+                "unit_value": 25,
+                "unit_value_currency": "EUR",
+                "hs_code": "123456",
+                "origin_country": "FR"
+              }
+            ]
+          }
+        },
+        "properties": {
+          "length": {
+            "type": "integer",
+            "format": "millimeter",
+            "description": "Length of the package in millimeters"
+          },
+          "width": {
+            "type": "integer",
+            "format": "millimeter",
+            "description": "Width of the package in millimeters"
+          },
+          "height": {
+            "type": "integer",
+            "format": "millimeter",
+            "description": "Height of the package in millimeters"
+          },
+          "weight": {
+            "type": "integer",
+            "format": "gram",
+            "description": "Weight of the package in grams"
+          },
+          "package_id": {
+            "type": "string",
+            "description": "User-provided parcel identifier.\nMust be different for each parcel_info in a consignment."
+          },
+          "products_price": {
+            "type": "integer",
+            "description": "Sum of the price of the products in this parcel, in cents. Generally used for customs purposes.\nDefaults to the sum of prices in the `items` array if provided (or in the `cn23_info` array if both are provided)."
+          },
+          "insurance_value": {
+            "type": "integer",
+            "format": "cents",
+            "description": "Insured value for the package, in cents."
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the contents of the package, generally used for customs declarations."
+          },
+          "items": {
+            "type": "array",
+            "description": "The list of items contained in the parcel.\nCan be omitted for some carriers for national shipments.\nIf items are specified in one parcel, they must be specified in all of them.",
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            }
+          },
+          "source_product_info": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "9rdoeaw8kshp2"
+            },
+            "description": "Used internally to provide more information about the items for specific marketplaces (i.e. Amazon product references for Amazon Shipping orders).\nDefaults to the value of the `items` array.\nWe recommend only filling the `items` array with the complete information.",
+            "items": {
+              "$ref": "#/components/schemas/Item",
+              "x-stoplight": {
+                "id": "2xzmlsspbo5si"
+              }
+            }
+          },
+          "cn23_info": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "ldixn1b38wav9"
+            },
+            "description": "Used internally to provide more information about the items for international customs purposes (prices, hs codes, etc.).\nDefaults to the value of the `items` array.\nWe recommend only filling the `items` array with the complete information.",
+            "items": {
+              "$ref": "#/components/schemas/Item",
+              "x-stoplight": {
+                "id": "bnrj5int59r8y"
+              }
+            }
+          },
+          "dangerous_goods": {
+            "type": "array",
+            "description": "Describe the dangerous goods contained among the items of the package.",
+            "items": {
+              "$ref": "#/components/schemas/DangerousGood"
+            }
+          },
+          "documents": {
+            "type": "array",
+            "description": "Additional documents that you want to associate to this shipment, such as a user-provided invoice.\nIf the carrier used does not implement multi-parcel shipments, you must pass documents at the parcel level.",
+            "items": {
+              "$ref": "#/components/schemas/Document"
+            }
+          }
+        },
+        "required": [
+          "package_id"
+        ]
+      },
+      "Item": {
+        "type": "object",
+        "x-examples": {
+          "example-1": {
+            "description": "This is a product description",
+            "quantity": 1,
+            "weight": 10.2,
+            "unit_value": 25,
+            "unit_value_currency": "EUR",
+            "hs_code": "123456",
+            "origin_country": "FR"
+          }
+        },
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Description of the product"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Number of multiples of this product in the package"
+          },
+          "unit_weight": {
+            "type": "integer",
+            "format": "gram",
+            "description": "Unit weight of this product in grams"
+          },
+          "unit_value_price": {
+            "type": "integer",
+            "format": "cents",
+            "description": "Unit value of this product in cents"
+          },
+          "hs_code": {
+            "type": "string",
+            "pattern": "/\\A\\d{4,11}\\z/",
+            "description": "Check https://www.foreign-trade.com/reference/hscode.htm for details"
+          },
+          "origin_country": {
+            "type": "string",
+            "description": "Must be a valid country ISO 3166 alpha-2 code"
+          },
+          "sku": {
+            "type": "string",
+            "description": "Unique identifier of the product.\nIf an sbo_order is passed, must correspond to a sku of a mapped product"
+          },
+          "ean13": {
+            "type": "string"
+          },
+          "additional_fields": {
+            "type": "array",
+            "description": "Pass here some additional key/value pairs that can be needed for some carriers",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "sku"
+        ]
+      },
+      "DangerousGood": {
+        "type": "object",
+        "x-examples": {
+          "example-1": {
+            "id": 980190966,
+            "product_id": 922957134,
+            "onu_code": "1956",
+            "packaging_group": "1A1",
+            "class_code": "3",
+            "category": "3",
+            "label_code": "N",
+            "tunnel_code": "E",
+            "packaging_type": "85854",
+            "coefficient": 3,
+            "created_at": "2021-09-21T08:47:39.036Z",
+            "updated_at": "2022-02-08T17:09:31.964Z",
+            "quantity": 1236,
+            "unit": "KG",
+            "onu_description": "coolqsdgsdf dsf",
+            "product_description": "qsdf qsdfqsdfq",
+            "package_code_identification": "sdf efsdf",
+            "gross_weight": null,
+            "limited_quantity": false,
+            "environmentally_hazardous": false,
+            "dhl_ref": null,
+            "dhl_description": null,
+            "dhl_economy_select_ref": null
+          }
+        },
+        "properties": {
+          "onu_code": {
+            "type": "string",
+            "description": "Dangerous goods UN code\n\nUsually in the format \"UNxxxx\"",
+            "pattern": "UN[0-9]{4}"
+          },
+          "packaging_group": {
+            "type": "string",
+            "description": "Dangerous goods packing group\n\nI, II or III",
+            "pattern": "I|II|III"
+          },
+          "class_code": {
+            "type": "string",
+            "description": "Dangerous goods class",
+            "pattern": "[1-9](\\.[1-9])?"
+          },
+          "category": {
+            "type": "string",
+            "deprecated": true
+          },
+          "label_code": {
+            "type": "string",
+            "deprecated": true
+          },
+          "tunnel_code": {
+            "type": "string",
+            "deprecated": true
+          },
+          "packaging_type": {
+            "type": "string",
+            "deprecated": true
+          },
+          "coefficient": {
+            "type": "integer",
+            "deprecated": true
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "KG",
+              "L"
+            ],
+            "default": "KG",
+            "description": "Unit of the dangerous goods\n\nKG for solids, L for liquids"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Amount of the dangerous goods\n\nExpressed in 1/1000ths of the unit\n(g if unit is KG, mL if unit is L)"
+          },
+          "onu_description": {
+            "type": "string",
+            "deprecated": true
+          },
+          "product_description": {
+            "type": "string",
+            "deprecated": true
+          },
+          "package_code_identification": {
+            "type": "string",
+            "description": "Code of the packing instructions for dangerous goods requiring them\n\ne.g. \"PI965_SECTION_II\" for small lithium batteries"
+          },
+          "gross_weight": {
+            "type": "string",
+            "deprecated": true
+          },
+          "limited_quantity": {
+            "type": "boolean",
+            "deprecated": true
+          },
+          "environmentally_hazardous": {
+            "type": "boolean",
+            "deprecated": true
+          },
+          "dhl_ref": {
+            "type": "string",
+            "description": "Dangerous goods reference to use for DHL"
+          },
+          "dhl_description": {
+            "type": "string",
+            "deprecated": true
+          },
+          "dhl_economy_select_ref": {
+            "type": "string",
+            "description": "Dangerous goods reference to use for DHL using the \"Economy Select\" service"
+          }
+        }
+      },
+      "Document": {
+        "title": "Document",
+        "x-stoplight": {
+          "id": "evfewpumrg0l7"
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/DocumentType",
+            "description": "The type of additional document"
+          },
+          "encoded64_pdf": {
+            "type": "string",
+            "format": "base64",
+            "description": "The Base64-encoded contents of the PDF document"
+          },
+          "format": {
+            "$ref": "#/components/schemas/DocumentFormat"
+          }
+        },
+        "required": [
+          "type",
+          "encoded64_pdf"
+        ]
+      },
+      "Label": {
+        "title": "Label",
+        "x-stoplight": {
+          "id": "7gt4upmoha9ci"
+        },
+        "type": "object",
+        "properties": {
+          "encoded64_label": {
+            "type": "string",
+            "format": "base64",
+            "description": "The Base64-encoded contents of the generated label in the requested format (PDF or ZPL)"
+          },
+          "package_id": {
+            "type": "integer",
+            "description": "The package identifier as provided in the request"
+          },
+          "shipping_number": {
+            "type": "string",
+            "description": "The generated shipping number reference for this package"
+          },
+          "tracking_url": {
+            "type": "string",
+            "description": "The URL to the web page for tracking the shipping status of the package"
+          },
+          "barcode": {
+            "type": "string",
+            "description": "The barcode generated for this package"
+          },
+          "documents": {
+            "type": "array",
+            "description": "The additional documents related to this package\n\nSome carriers choose to provide one global document (e.g. CN23 or invoice) for the entire shipment, instead of one per package.\nIn which case, the documents will be returned in the `documents` array at the root of the response.",
+            "items": {
+              "$ref": "#/components/schemas/Document"
+            }
+          }
+        }
+      },
+      "GenerateLabels": {
+        "title": "GenerateLabels",
+        "x-stoplight": {
+          "id": "5pct3ff8bd23o"
+        },
+        "type": "object",
+        "x-internal": false,
+        "properties": {
+          "consignment_id": {
+            "description": "User-provided identifier for the shipment.\nMust be unique for a given API client.",
+            "type": "string"
+          },
+          "sbo_order_id": {
+            "type": "integer",
+            "description": "Id of the Shippingbo order, if using the API to generate labels for an existing Shippingbo order.\nMust exist and only have mapped products."
+          },
+          "requested_shipping_date": {
+            "type": "string",
+            "description": "The requested shipping date for the consignment.\nDefaults to the next open day.",
+            "format": "date-time",
+            "example": "2022-01-01T12:00:00.000Z"
+          },
+          "earliest_chosen_delivery_at": {
+            "type": "string",
+            "description": "Must be used if the chosen carrier use delivery slots\nDefaults to sbo order value",
+            "format": "date-time",
+            "example": "2022-01-01T12:00:00.000Z"
+          },
+          "latest_chosen_delivery_at": {
+            "type": "string",
+            "description": "Must be used if the chosen carrier use delivery slots\nDefaults to sbo order value",
+            "format": "date-time",
+            "example": "2022-01-01T12:00:00.000Z"
+          },
+          "origin": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "2zh247qqrh2qd"
+            },
+            "description": "Name of the order’s origin. Can be the same as the source, but could also be a customer who delegates the shipping of their own orders to you."
+          },
+          "source": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "dp2gfk66x8i2b"
+            },
+            "description": "Name of the initial source of the order, e.g. the name of a marketplace, shopping platform, website, etc."
+          },
+          "client_ref1": {
+            "type": "string",
+            "description": "This is the customer source ref, usually the reference generated by the shop\n\nDefaults to sbo order source ref\n\nRequired if no sbo order passed"
+          },
+          "client_ref2": {
+            "type": "string",
+            "description": "This is the customer origin ref, usually the reference of the order for the customer.\n\nDefaults to sbo order origin ref"
+          },
+          "client_ref3": {
+            "type": "string",
+            "description": "This is an additional reference for the consignment."
+          },
+          "invoice_ref": {
+            "type": "string",
+            "description": "This is the reference of the order invoice.\n\nDefault to sbo order value"
+          },
+          "total_price": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "oyxkdgcx7ym72"
+            },
+            "description": "Total price of the consignment, including shipping, additional fees, etc.\nDefaults to the sum of product prices and shipping price."
+          },
+          "total_products_price": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "6tbx0rtblenv4"
+            },
+            "description": "Sum total of the prices of the products in the shipment. Generally used for customs purposes.\nDefaults to the computed sum of `product_price` in the `parcels_info` array."
+          },
+          "shipping_price": {
+            "type": "integer",
+            "format": "cents",
+            "description": "Shipping price of the consignment.\nDefaults to sbo order value"
+          },
+          "currency": {
+            "type": "string",
+            "description": "Defaults to sbo order value if exists, else EUR. Must be a valid currency ISO 4217 code"
+          },
+          "label_type": {
+            "$ref": "#/components/schemas/LabelType"
+          },
+          "label_format": {
+            "x-stoplight": {
+              "id": "qqhhg60ytcpq9"
+            },
+            "default": "10x15",
+            "type": "string",
+            "enum": [
+              "10x15",
+              "INCLUDED",
+              "A4"
+            ]
+          },
+          "address_label_config_id": {
+            "type": "integer",
+            "description": "Identifier of the carrier service configuration in the Shippingbo backend.\nRequired if no sbo order passed. Otherwise, defaults to mapped carrier."
+          },
+          "origin_created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Defaults to sbo order value. Required if no sbo order passed",
+            "example": "2022-01-01T12:00:00.000Z"
+          },
+          "shipping_type": {
+            "$ref": "#/components/schemas/ShippingType"
+          },
+          "documents": {
+            "type": "array",
+            "description": "Additional documents that you want to associate to this shipment, such as a user-provided invoice.\nIf the carrier implements multi-parcel shipments, you must pass documents here at the shipment level. Otherwise, you must pass documents at the parcel level.",
+            "items": {
+              "$ref": "#/components/schemas/Document"
+            }
+          },
+          "receiver_address": {
+            "$ref": "#/components/schemas/ReceiverAddress"
+          },
+          "sender_address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "return_address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "parcels_info": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The list of packages included in the shipment.\nOne label will be returned per parcel.\nSome carriers support multi-parcel shipments, while others will just generate as many shipments and tracking numbers.",
+            "items": {
+              "$ref": "#/components/schemas/ParcelInfo"
+            }
+          },
+          "generate_cn23": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "h4f12qo09p1yp"
+            },
+            "description": "Allows to generate customs documents along with the labels (includes *Invoice*, *Proforma* and *CN23* documents). You need to have corresponding customs documents options enabled on the Shippingbo app otherwise it will not work even if this option is at `true`."
+          }
+        },
+        "required": [
+          "consignment_id",
+          "client_ref1",
+          "parcels_info"
+        ]
+      },
+      "GenerateReturnLabels": {
+        "title": "GenerateReturnLabels",
+        "x-stoplight": {
+          "id": "64qoafqxki18j"
+        },
+        "type": "object",
+        "x-internal": false,
+        "required": [
+          "consignment_id",
+          "client_ref1",
+          "parcels_info"
+        ],
+        "properties": {
+          "consignment_id": {
+            "description": "Must be unique.",
+            "type": "string"
+          },
+          "client_ref1": {
+            "type": "string",
+            "description": "This is the customer source ref, usually the reference generated by the shop\n\nDefaults to sbo order source ref\n\nRequired if no sbo order passed"
+          },
+          "client_ref2": {
+            "type": "string",
+            "description": "This is the customer origin ref, usually the reference of the order for the customer.\n\nDefaults to sbo order origin ref"
+          },
+          "client_ref3": {
+            "type": "string",
+            "description": "This is an additional reference for the consignment."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Defaults to sbo order value if exists, else EUR. Must be a valid currency ISO 4217 code"
+          },
+          "label_type": {
+            "$ref": "#/components/schemas/LabelType"
+          },
+          "label_format": {
+            "default": "10x15",
+            "type": "string",
+            "enum": [
+              "10x15",
+              "INCLUDED"
+            ]
+          },
+          "return_label_config_id": {
+            "type": "integer",
+            "description": "Defaults to sbo order value. Required if no sbo order passed",
+            "x-stoplight": {
+              "id": "ywdq7grtu6jdk"
+            }
+          },
+          "documents": {
+            "type": "array",
+            "description": "If the carrier implement multi parcel you must pass documents here, if not you must pass documents for each parcel",
+            "items": {
+              "$ref": "#/components/schemas/Document"
+            }
+          },
+          "receiver_address": {
+            "$ref": "#/components/schemas/ReceiverAddress"
+          },
+          "sender_address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "parcels_info": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/ParcelInfo"
+            }
+          }
+        }
+      },
+      "Error": {
+        "title": "Error",
+        "x-stoplight": {
+          "id": "s8byi9t6nt155"
+        },
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "description": "The identifier of the original request"
+          },
+          "code": {
+            "type": "string",
+            "description": "The error code"
+          },
+          "message": {
+            "type": "string",
+            "description": "The error description"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The date and time of the error response"
+          }
+        }
+      },
+      "ErrorWithDetails": {
+        "x-stoplight": {
+          "id": "1xbtbunlj48qe"
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Error"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "details": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "Optional additional details about the error.\n\nMay be built from the carrier’s API response."
+              }
+            }
+          }
+        ]
+      },
+      "ShipmentInfo": {
+        "title": "ShipmentInfo",
+        "x-stoplight": {
+          "id": "cg6ygxh72tzey"
+        },
+        "type": "object",
+        "description": "A shipment to validate",
+        "properties": {
+          "shipping_number": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "ppm3uwqbwtu9q"
+            },
+            "description": "The shipping number found in the `Label` object returned by the `/labels` operation"
+          },
+          "consignment_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-stoplight": {
+              "id": "saqhk0eba7jtj"
+            },
+            "description": "The consignment identifier provided in the `GenerateLabels` parameter to the `/labels` operation.\n\nCurrently unused, but may be used by other carriers in the future."
+          },
+          "package_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-stoplight": {
+              "id": "b4e7vocopknag"
+            },
+            "description": "The package identifier provided in the `ParcelInfo` parameter to the `/labels` operation.\n\nCurrently unused, but may be used by other carriers in the future."
+          },
+          "barcode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-stoplight": {
+              "id": "70zggsvt1dh20"
+            },
+            "description": "The barcode found in the `Label` object returned by the `/labels` operation.\n\n\nCurrently unused, but may be used by other carriers in the future."
+          }
+        },
+        "required": [
+          "shipping_number"
+        ]
+      },
+      "StatusInfo": {
+        "title": "StatusInfo",
+        "x-stoplight": {
+          "id": "99u3eyjbqruwy"
+        },
+        "type": "object",
+        "description": "Status information of a parcel",
+        "examples": [
+          {
+            "status": "being processed",
+            "description": "The parcel is currently in our sorting office and will be shipped soon.",
+            "datetime": "2022-07-04T09:00:00Z"
+          },
+          {
+            "status": "delivered",
+            "description": "The parcel has been delivered and accepted by the recipient.",
+            "datetime": "2022-07-06T014:00:00Z"
+          }
+        ],
+        "required": [
+          "status",
+          "datetime"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Status of the parcel. Only values among a list of predefined status allowed.",
+            "x-stoplight": {
+              "id": "txm2j0ukmbk25"
+            },
+            "example": "being processed"
+          },
+          "description": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "rz6f2x8gb8uwl"
+            },
+            "description": "Detailed description of parcel status."
+          },
+          "datetime": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "1iecysq6nxpqy"
+            },
+            "format": "date-time",
+            "description": "The date and time of the moment where the given parcel took the status."
+          }
+        }
+      },
+      "DocumentType": {
+        "title": "DocumentType",
+        "x-stoplight": {
+          "id": "avmdeumhoaeqe"
+        },
+        "type": "string",
+        "enum": [
+          "CN23",
+          "INVOICE",
+          "PROFORMA",
+          "DANGEROUS_GOODS_DECLARATION",
+          "EXTRA_DOC"
+        ],
+        "description": ""
+      },
+      "DocumentFormat": {
+        "title": "DocumentFormat",
+        "x-stoplight": {
+          "id": "f2qil8printew"
+        },
+        "type": "string",
+        "enum": [
+          "A4",
+          "10x15"
+        ]
+      },
+      "ShippingType": {
+        "title": "ShippingType",
+        "x-stoplight": {
+          "id": "43e533cuix044"
+        },
+        "type": "string",
+        "enum": [
+          "GIFT",
+          "COMMERCIAL_SAMPLE",
+          "COMMERCIAL_SHIPMENT",
+          "DOCUMENT",
+          "OTHER",
+          "GOODS_RETURN"
+        ],
+        "default": "COMMERCIAL_SHIPMENT",
+        "description": "International shipment type for customs declaration"
+      },
+      "LabelType": {
+        "title": "LabelType",
+        "x-stoplight": {
+          "id": "1h5gbuxxi5hvi"
+        },
+        "type": "string",
+        "enum": [
+          "PDF",
+          "ZPL"
+        ],
+        "default": "PDF",
+        "description": "Type of file to generate.\nZPL can correspond to other carrier-specific thermal printing formats, and may be unavailable for some carriers."
+      },
+      "DocumentValidation": {
+        "title": "DocumentValidation",
+        "x-stoplight": {
+          "id": "6x69d2f2i4z24"
+        },
+        "type": "object",
+        "properties": {
+          "encoded64_document": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "9jcc9bdm96c1l"
+            },
+            "format": "base64",
+            "description": "Document encoded in base64."
+          },
+          "document_format": {
+            "x-stoplight": {
+              "id": "bwl7c0agz0ba7"
+            },
+            "enum": [
+              "PDF",
+              "CSV"
+            ]
+          },
+          "document_type": {
+            "x-stoplight": {
+              "id": "mtr9tajf61ge8"
+            },
+            "enum": [
+              "SHIPMENT REQUEST",
+              "TRANSPORT SLIP"
+            ]
+          }
+        }
+      }
+    },
+    "securitySchemes": {},
+    "parameters": {
+      "X-API-USER": {
+        "name": "X-API-USER",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Your API user email"
+      },
+      "X-API-TOKEN": {
+        "name": "X-API-TOKEN",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Your token/password"
+      },
+      "X-API-USER-ID": {
+        "name": "X-API-USER-ID",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "The user API ID, can be found on Shippingbo"
+      },
+      "X-API-VERSION": {
+        "name": "X-API-VERSION",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "example": "1"
+        },
+        "description": "The API version you are using"
+      },
+      "X-API-APP-ID": {
+        "schema": {
+          "type": "integer",
+          "example": 123
+        },
+        "in": "header",
+        "name": "X-API-APP-ID",
+        "description": "This is your Shippingbo Application ID, can be found in your Shippingbo developer back-office"
+      },
+      "X-API-ACCESS-TOKEN": {
+        "schema": {
+          "type": "string"
+        },
+        "in": "header",
+        "name": "X-API-ACCESS-TOKEN",
+        "description": "Application access token"
+      },
+      "User-Agent": {
+        "schema": {
+          "type": "string",
+          "pattern": "(?<product>\\w+)/(?<productVersion>[\\d\\.]+)(?: (?<comment>.+))?",
+          "example": "MyOauthApplication/1.0 SBO API client"
+        },
+        "in": "header",
+        "name": "User-Agent",
+        "required": false,
+        "description": "User-agent string identifying your application"
+      }
+    },
+    "responses": {}
+  }
+}

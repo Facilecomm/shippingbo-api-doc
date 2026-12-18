@@ -1,0 +1,45 @@
+<template>
+<h1>What is a Shippingbo Partner Connector ?</h1>
+<p>A Shippingbo connector is a link between an order source like a marketplace and Shippingbo, for all Shippingbo merchants.</p>
+<p>This connector will be available to all Shippingbo users, to let them the possibility of collect their orders from a marketplace in Shippingbo.</p>
+<p>Firstly, please contact <a href="mailto:maxime.zablot@shippingbo.com">maxime.zablot@shippingbo.com</a> to discuss the establishment of a partnership with Shippingbo.</p>
+<p>Then, to start the process you need to send to Shippingbo the following informations :</p>
+<ul>
+<li>Host Production URL</li>
+<li>Host Sandbox URL</li>
+<li>Endpoints</li>
+<li>A logo</li>
+<li>A description of the marketplace</li>
+<li>A Customer Care email contact ( we will redirect our clients who have issues with the connection to this contact)</li>
+<li>Screenshot of the marketplace Back Office that explain how to create or to find the user/password that the merchant need to connect Shippingbo to his Marketplace shop.</li>
+</ul>
+<blockquote>
+<p>This documentation aims to describe your implementation.</p>
+</blockquote>
+<h2>How does work a connector ?</h2>
+<p>Your server just have to be ready to receive 3 requests, first to get orders, another to update order with shipping information and the last one to update available stock.
+The orders request will get last updated orders every 10 minutes. </p>
+<ol>
+<li>Client → Marketplace: Confirm a new order</li>
+<li>Shippingbo → Marketplace: Ask for last updated orders</li>
+<li>Marketplace → Shippingbo: Respond with a list of orders</li>
+<li>Note over Shippingbo: Merchant prepare and ship the order</li>
+<li>Shippingbo → Marketplace: Send shipping informations</li>
+<li>Marketplace → Client: Shipping notification</li>
+<li>Shippingbo → Marketplace: Send stock update</li>
+</ol>
+<h2>With webhook</h2>
+<p>In order to optimize order preparation, a webhook can be configured to notify shippingbo of a new order to be prepared. This can be set up in addition to the process described above, there are compatible.</p>
+<ol>
+<li>Client → Marketplace: Confirm a new order</li>
+<li>Marketplace → Shippingbo: Webhook : Notification of new order / updated order</li>
+<li>Shippingbo → Marketplace: Ask for order details</li>
+<li>Marketplace → Shippingbo: Respond with order details</li>
+<li>Note over Shippingbo: Merchant prepare and ship the order</li>
+<li>Shippingbo → Marketplace: Send shipping informations</li>
+<li>Marketplace → Client: Shipping notification</li>
+<li>Shippingbo → Marketplace: Send stock update</li>
+</ol>
+<p> <a href="https://www.postman.com/research-operator-63397585/workspace/f4462a8e-b73e-48f4-8f48-ae1349386fd7/overview">See Postman Workspace.</a></p>
+
+</template>

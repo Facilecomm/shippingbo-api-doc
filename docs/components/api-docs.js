@@ -4,32 +4,11 @@ import { escape as esc, markdown } from '../components/ui.js'
 const $ = selector => document.querySelector(selector)
 const main = $('main')
 const filter = $('#filter')
-const guides = [
-  ['What-is-the-Label-API', 'Découvrir la Label API', 'What is the Label API?'],
-  ['Application-setup', 'Configurer l’application', 'Application setup'],
-  ['Accept-connections', 'Connecter un client', 'Accepting connections'],
-  ['Implement-authentication', 'Vérifier la signature', 'Request authentication'],
-  ['Label-request', 'Traiter une demande', 'Label request'],
-  ['Status-description', 'Statuts de suivi', 'Tracking statuses']
-]
-const titles = {
-  'Generate labels for packages in a shipment.': 'Générez une étiquette pour chaque colis de l’expédition.',
-  'Generates a shipment request for packages waiting to be shipped.': 'Créez une demande pour les colis en attente d’expédition.',
-  'Update tracking information for parcels shipped with SBO Label API.': 'Mettez à jour le suivi des colis expédiés via la Label API.',
-  'Generate labels': 'Générer des étiquettes',
-  'Generate return labels': 'Générer des étiquettes de retour',
-  'Generate shipment requests': 'Générer des demandes d’expédition',
-  'Push tracking information': 'Transmettre le suivi'
-}
+const config = await import(new URL('./config.js',document.baseURI))
+const {name,slug,guides,titles} = config
 let lang = localStorage.shippingboLanguage === 'en' ? 'en' : 'fr'
 const t = (fr, en) => lang === 'fr' ? fr : en
 const translate = text => t(Object.hasOwn(titles, text) ? titles[text] : text, text)
-const returnDescription = `Vous pouvez traiter les retours avec la même implémentation que les [étiquettes aller](#post/generate-labels).
-
-- Un même \`consignment_id\` peut apparaître à l’aller et au retour.
-- La demande ne contient ni prix d’expédition, ni \`relay_ref\`, ni valeur unitaire ou taux de taxe des articles.
-- Le tableau \`parcels_info\` contient un seul colis, sans \`tracking_id\`. Shippingbo ne gère pas le suivi des retours.
-- Dans la réponse, \`tracking_url\` est facultatif et ignoré.`
 const icon = name => {
   const paths = {
     search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
@@ -58,31 +37,28 @@ function navigation() {
   $('#links').innerHTML = `<h3>Guides</h3>` +
     guides.map(([id,fr,en]) => link('doc/'+id,t(fr,en))).join('') +
     `<h3>API · ${routes.length}</h3>` +
-    routes.map(({id,m,p,op}) => link(id,translate(op.summary || p),
-      `<small><b>${esc(m.toUpperCase())}</b> ${esc(p)}</small>`,op.description)).join('') +
-    '<a download="label-api.json" href="./api.json">OpenAPI · JSON ↓</a>'
+    routes.map(({id,m,p,op}) => link(id,translate(op.summary || config.fallback?.[p] || p),
+      `<small><b data-method="${m}">${esc(m.toUpperCase())}</b> ${esc(p)}</small>`,op.description)).join('') +
+    '<a download="'+slug+'-api.json" href="./api.json">OpenAPI · JSON ↓</a>'
 }
 
 function endpoint(route) {
   const {p,m,item,op} = route
   const server = (op.servers?.[0] ?? item.servers?.[0] ?? spec.servers[0]).url
-  const tracking = p === '/tracking/{tracking_id}'
-  const direction = tracking ? t('Transporteur → Shippingbo','Carrier → Shippingbo') :
-    t('Shippingbo → Transporteur','Shippingbo → Carrier')
-  const auth = tracking ? 'X-API-ACCESS-TOKEN: <access_token>\nX-API-APP-ID: <app_id>' :
-    'Authorization: X-Shippingbo-Hmac-SHA256 <signature>'
+  const {headers, direction, authGuide, authLabel, frenchDescription, note} =
+    {...config, ...config.overrides?.[p]}
   function request(_,method,body,oauth,mime) {
-    const raw = [method.toUpperCase()+' '+server+p,auth,'Content-Type: '+mime,'',body].join('\n')
+    const raw = [method.toUpperCase()+' '+server+p,headers,...(body && !['get','head'].includes(m) ? ['Content-Type: '+mime,'',body] : [])].join('\n')
     return '<pre class="http"><code>'+esc(raw)+'</code></pre>'
   }
   const view = endpointView({t,translate,request,icon},route,state)
   main.innerHTML = `<article class="endpoint">
-    <strong>${direction}</strong>
+    <strong>${esc(t(...direction))}</strong>
     <h1>${esc(translate(op.summary || p))}</h1>
     <code class="address">${esc(m.toUpperCase()+' '+server+p)}</code>
-    ${markdown(p === '/generate-return-labels' ? t(returnDescription,op.description) : translate(op.description) || '')}
-    <a href="#doc/${tracking ? 'Accept-connections' : 'Implement-authentication'}">${tracking ? 'OAuth' : 'HMAC-SHA256'}</a>
-    ${p === '/generate-return-labels' ? '<blockquote>'+t('Le contrat fourni référence LabelRequest et LabelResponse pour les deux sens. Vérifiez les différences décrites ci-dessus.', 'The supplied contract references LabelRequest and LabelResponse for both directions. Check the differences above.')+'</blockquote>' : ''}
+    ${markdown(frenchDescription ? t(frenchDescription,op.description) : translate(op.description) || '')}
+    <a href="#doc/${esc(authGuide)}">${esc(authLabel)}</a>
+    ${note ? '<blockquote>'+esc(t(...note))+'</blockquote>' : ''}
     ${view.html}</article>`
   view.bind($('.endpoint'), render)
 }
@@ -106,7 +82,7 @@ async function render() {
   const id = current()
   const route = routes.find(r => r.id === id)
   const guide = guides.find(([key]) => 'doc/'+key === id || (id === 'intro' && key === guides[0][0]))
-  document.title = (route ? translate(route.op.summary) : guide ? t(guide[1],guide[2]) : 'API')+' · Label API · Shippingbo'
+  document.title = (route ? translate(route.op.summary || config.fallback?.[route.p] || route.p) : guide ? t(guide[1],guide[2]) : 'API')+' · '+name+' · Shippingbo'
   if (route) return endpoint(route)
   if (guide) {
     const url = lang+'/'+guide[0]+'.html'
@@ -135,8 +111,8 @@ async function render() {
       return
     }
   }
-  main.innerHTML = id === 'api' ? '<article><h1>Label API</h1>'+$('#links').innerHTML+'</article>' :
-    '<article><h1>404</h1><a href="#intro">Label API</a></article>'
+  main.innerHTML = id === 'api' ? '<article><h1>'+esc(name)+'</h1>'+$('#links').innerHTML+'</article>' :
+    '<article><h1>404</h1><a href="#intro">'+esc(name)+'</a></article>'
 }
 function menu(open) {
   $('#sidebar').classList.toggle('visible',open)

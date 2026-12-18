@@ -1,0 +1,955 @@
+{
+  "openapi": "3.1.0",
+  "x-stoplight": {
+    "id": "t3kh74k4jn8ak"
+  },
+  "info": {
+    "title": "Marketplace API",
+    "version": "1.0",
+    "description": "This API is what a Shippingbo connector need to work correctly. This documentation aims to describe your implementation.\n\n All responses have to respect the format define here. \n \n Endpoint names can be customized.\n \n [See Postman Workspace.](https://www.postman.com/research-operator-63397585/workspace/f4462a8e-b73e-48f4-8f48-ae1349386fd7/overview)",
+    "contact": {
+      "name": "Shippingbo Support",
+      "email": "support@shippingbo.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://your_hostname_prod/api/v0",
+      "description": "Your production server"
+    },
+    {
+      "description": "Staging server",
+      "url": "https://your_hostname_preprod/api/v0"
+    },
+    {
+      "url": "https://f6a3b2b8-a1c5-4d2f-82db-b82447998cf7.mock.pstmn.io",
+      "description": "Postman mock server"
+    }
+  ],
+  "paths": {
+    "/orders": {
+      "parameters": [],
+      "get": {
+        "summary": "Get Orders",
+        "responses": {
+          "200": {
+            "description": "Array of new orders with order items details.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Order"
+                  }
+                },
+                "examples": {
+                  "Get Orders": {
+                    "value": [
+                      {
+                        "source_ref": "123-344",
+                        "state": "to_be_prepared",
+                        "custom_state": "paid",
+                        "origin": "my_market",
+                        "origin_ref": "EDR342",
+                        "origin_created_at": "2022-07-24T14:15:22Z",
+                        "chosen_delivery_service": "COLISSIMO",
+                        "shipping_address": {
+                          "firstname": "string",
+                          "lastname": "string",
+                          "fullname": "string",
+                          "civility": "string",
+                          "street1": "string",
+                          "street2": "string",
+                          "street3": "string",
+                          "street4": "string",
+                          "zip": "string",
+                          "city": "string",
+                          "state": "string",
+                          "country": "FR",
+                          "instructions": "string",
+                          "apartment_number": "string",
+                          "building": "string",
+                          "place_name": "string",
+                          "phone1": "string",
+                          "phone2": "string",
+                          "email": "string"
+                        },
+                        "billing_address": {
+                          "firstname": "string",
+                          "lastname": "string",
+                          "fullname": "string",
+                          "civility": "string",
+                          "street1": "string",
+                          "street2": "string",
+                          "street3": "string",
+                          "street4": "string",
+                          "zip": "string",
+                          "city": "string",
+                          "state": "string",
+                          "country": "string",
+                          "instructions": "string",
+                          "apartment_number": "string",
+                          "building": "string",
+                          "place_name": "string",
+                          "phone1": "string",
+                          "phone2": "string",
+                          "email": "string"
+                        },
+                        "customer": {
+                          "source_ref": "string",
+                          "firstname": "string",
+                          "lastname": "string",
+                          "fullname": "string",
+                          "civility": "string",
+                          "email": "string",
+                          "phone1": "string",
+                          "phone2": "string"
+                        },
+                        "order_items": {
+                          "product_ref": "string",
+                          "title": "string",
+                          "quantity": 0,
+                          "source_ref": "string",
+                          "product_ean": "string",
+                          "state": "to_be_prepared",
+                          "product_source_ref": "string",
+                          "additional_content": {},
+                          "currency": "EUR",
+                          "total_price_cents": 0,
+                          "total_without_tax_cents": 0,
+                          "total_tax_cents": 0,
+                          "price_tax_included_cents": 0,
+                          "price_cents": 0,
+                          "tax_cents": 0,
+                          "shipping_price_tax_included_cents": 0,
+                          "shipping_price_cents": 0,
+                          "shipping_tax_cents": 0,
+                          "wrap_price_tax_included_cents": 0,
+                          "wrap_price_cents": 0,
+                          "wrap_tax_cents": 0,
+                          "other_fees_tax_included_cents": 0,
+                          "other_fees_cents": 0,
+                          "other_fees_tax_cents": 0,
+                          "marketplace_fees_tax_included_cents": 0,
+                          "marketplace_fees_cents": 0,
+                          "marketplace_fees_tax_cents": 0,
+                          "eco_tax_cents": 0
+                        },
+                        "earliest_delivery_at": "2019-08-24T14:15:22Z",
+                        "latest_delivery_at": "2019-08-24T14:15:22Z",
+                        "earliest_shipped_at": "2019-08-24T14:15:22Z",
+                        "latest_shipped_at": "2019-08-24T14:15:22Z",
+                        "preparation_order_at": "2019-08-24T14:15:22Z",
+                        "relay_ref": "string",
+                        "tags_to_add": [
+                          "B2C"
+                        ],
+                        "currency": "EUR",
+                        "total_price_cents": 4800,
+                        "total_without_tax_cents": 4000,
+                        "total_tax_cents": 800,
+                        "total_item_price_tax_included_cents": 0,
+                        "total_item_price_cents": 0,
+                        "total_item_tax_cents": 0,
+                        "total_shipping_tax_included_cents": 0,
+                        "total_shipping_cents": 0,
+                        "total_shipping_tax_cents": 0,
+                        "total_wrap_tax_included_cents": 0,
+                        "total_wrap_cents": 0,
+                        "total_wrap_tax_cents": 0,
+                        "total_other_fees_tax_included_cents": 0,
+                        "total_other_fees_cents": 0,
+                        "total_other_fees_tax_cents": 0,
+                        "total_marketplace_fees_tax_included_cents": 0,
+                        "total_marketplace_fees_tax_cents": 0,
+                        "total_marketplace_fees_cents": 0
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-orders",
+        "description": "> This endpoint allows shippingbo connector to retrieve the information of the new orders receive in the marketplace, and also last order updates (like state update).\n\nYour endpoint must be able to filter orders by the query paramaters listed bellow.\n\nThe orders should be listed from the oldest update to the most recent, and the response have to respect the format discribed below.\n\nThis request will get last updated orders every 10 minutes.\n\nMandatory endpoint.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2022-08-01T07:55:47Z"
+            },
+            "in": "query",
+            "name": "updated_at_before",
+            "description": "All orders updated before the given date"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2022-07-01T07:55:47Z"
+            },
+            "in": "query",
+            "name": "updated_at_after",
+            "description": "All orders updated after the given date"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "default": "50"
+            },
+            "in": "query",
+            "name": "limit",
+            "description": "Pagination param: Limit the number of orders (per page)"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "default": "1"
+            },
+            "in": "query",
+            "name": "page",
+            "description": "Pagination param: page number, usefull to call next page if needed"
+          }
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/orders/{OrderSourceRef}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "OrderSourceRef",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "get": {
+        "summary": "Get an Order",
+        "operationId": "get-orders-OrderSourceRef",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          }
+        },
+        "description": ">This endpoint allows shippingbo connector to get an order. Mandatory if order webhook is set up."
+      }
+    },
+    "/ship_order/{OrderSourceRef}": {
+      "patch": {
+        "summary": "Ship an Order",
+        "operationId": "puts-order",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [],
+        "description": "> This endpoint allows shippingbo connector to notify your API of order shipping.\n\n All tracking informations will be provided in the format described bellow.\n\nMandatory endpoint.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source_ref": {
+                    "type": "string",
+                    "description": "Order source ref, order id in source"
+                  },
+                  "shipments": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Shipment"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "description": ""
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "OrderSourceRef",
+          "in": "path",
+          "required": true
+        }
+      ]
+    },
+    "/update_stock": {
+      "patch": {
+        "summary": "Update Stock",
+        "operationId": "puts-stock",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "x-stoplight": {
+                      "id": "tjoit1bk6rau0"
+                    },
+                    "type": "object",
+                    "properties": {
+                      "sku": {
+                        "type": "string",
+                        "x-stoplight": {
+                          "id": "2y7crpj7pxys2"
+                        }
+                      },
+                      "stock": {
+                        "type": "string",
+                        "x-stoplight": {
+                          "id": "agpixgn6cqykx"
+                        }
+                      },
+                      "succeed": {
+                        "type": "boolean",
+                        "x-stoplight": {
+                          "id": "fue60tu64y7y8"
+                        },
+                        "description": "If the stock update is accepted or not. \nFor example, if the sku does not exist in the marketplace catalog, succeed will be false."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "products": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "sku": {
+                          "type": "string",
+                          "description": "Sku of product"
+                        },
+                        "stock": {
+                          "type": "string",
+                          "description": "Product stock available for sale",
+                          "example": "45"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example-1": {
+                  "value": {
+                    "products": [
+                      {
+                        "sku": "sku-tshirt1",
+                        "stock": 165
+                      },
+                      {
+                        "sku": "sku-tshirt23",
+                        "stock": 60
+                      },
+                      {
+                        "sku": "sku-tshirt88",
+                        "stock": 10
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "description": ""
+        },
+        "description": "> This endpoint allows shippingbo connector to update available stock in your marketplace. \nThe body will contain an array of products that need to be update. If some products do not exist in the merchant marketplace account, the response must be 200, with the details of accepted sku or not.\n\nThis request will append every 10 minutes by default.\n\nOptional endpoint.",
+        "x-internal": false
+      },
+      "parameters": []
+    },
+    "/webhooks": {
+      "post": {
+        "summary": "Create webhook",
+        "operationId": "post-webhooks",
+        "responses": {},
+        "description": "> This endpoint allows shippingbo connector to create order webhook on your marketplace.\n\n\nOptional endpoint.\n\nThen, to notify Shippingbo connectors of a new order, your marketplace will POST on the given url with the payload : {order_id: new_order_id}",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "description": "The webhook url that need to be used to notify shippingbo connector to get a new order."
+                  }
+                },
+                "required": [
+                  "url"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Order": {
+        "title": "Order",
+        "x-stoplight": {
+          "id": "c2ss0f68gbv73"
+        },
+        "type": "object",
+        "properties": {
+          "source_ref": {
+            "type": "string",
+            "description": "Order id in source, in marketplace, must be unique by merchant"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "to_be_prepared",
+              "canceled",
+              "in_trouble",
+              "rejected",
+              "partially_shipped",
+              "shipped",
+              "handed_to_carrier",
+              "at_pickup_location",
+              "waiting_for_payment",
+              "back_from_client"
+            ]
+          },
+          "custom_state": {
+            "type": "string",
+            "description": "Raw order state"
+          },
+          "origin": {
+            "type": "string",
+            "description": "Order origin"
+          },
+          "origin_ref": {
+            "type": "string",
+            "description": "Order number"
+          },
+          "origin_created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Order creation date"
+          },
+          "chosen_delivery_service": {
+            "type": "string",
+            "description": "Carrier name"
+          },
+          "shipping_address": {
+            "type": "object",
+            "required": [
+              "street1",
+              "city",
+              "country"
+            ],
+            "properties": {
+              "firstname": {
+                "type": "string",
+                "description": "Recommended"
+              },
+              "lastname": {
+                "type": "string",
+                "description": "Recommended"
+              },
+              "street1": {
+                "type": "string"
+              },
+              "street2": {
+                "type": "string"
+              },
+              "street3": {
+                "type": "string"
+              },
+              "street4": {
+                "type": "string"
+              },
+              "zip": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string",
+                "enum": [
+                  "FR",
+                  "GB",
+                  "US",
+                  "IT",
+                  "PL",
+                  ".."
+                ],
+                "maxLength": 2
+              },
+              "instructions": {
+                "type": "string",
+                "description": "Comment for shipping"
+              },
+              "phone1": {
+                "type": "string",
+                "description": "Land phone"
+              },
+              "phone2": {
+                "type": "string",
+                "description": "Mobile phone"
+              },
+              "email": {
+                "type": "string",
+                "description": "Recommended"
+              }
+            }
+          },
+          "billing_address": {
+            "type": "object",
+            "properties": {
+              "firstname": {
+                "type": "string"
+              },
+              "lastname": {
+                "type": "string"
+              },
+              "street1": {
+                "type": "string"
+              },
+              "street2": {
+                "type": "string"
+              },
+              "street3": {
+                "type": "string"
+              },
+              "street4": {
+                "type": "string"
+              },
+              "zip": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              },
+              "instructions": {
+                "type": "string"
+              },
+              "phone1": {
+                "type": "string"
+              },
+              "phone2": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              }
+            }
+          },
+          "customer": {
+            "type": "object",
+            "description": "If this field is blank, the shipping_address is used here",
+            "properties": {
+              "source_ref": {
+                "type": "string",
+                "description": "Id of the customer in source"
+              },
+              "firstname": {
+                "type": "string"
+              },
+              "lastname": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "phone1": {
+                "type": "string"
+              },
+              "phone2": {
+                "type": "string"
+              }
+            }
+          },
+          "order_items": {
+            "type": "object",
+            "required": [
+              "product_ref",
+              "title",
+              "quantity",
+              "source_ref",
+              "currency"
+            ],
+            "description": "Array of all items",
+            "properties": {
+              "product_ref": {
+                "type": "string",
+                "description": "Sku of the product"
+              },
+              "title": {
+                "type": "string",
+                "description": "Description of the product"
+              },
+              "quantity": {
+                "type": "integer",
+                "description": "Quantity of product order by the customer"
+              },
+              "source_ref": {
+                "type": "string",
+                "description": "Id of the item in source, must be unique by order"
+              },
+              "product_ean": {
+                "type": "string",
+                "description": "Ean13 of the product"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "to_be_prepared",
+                  "canceled",
+                  "shipped"
+                ]
+              },
+              "additional_content": {
+                "type": "object",
+                "description": "Free additional data for an item"
+              },
+              "currency": {
+                "type": "string",
+                "enum": [
+                  "EUR",
+                  "GBP",
+                  "USD",
+                  "..."
+                ],
+                "maxLength": 3
+              },
+              "total_price_cents": {
+                "type": "integer",
+                "description": "total item price tax included = price_tax_included_cents + shipping_price_tax_included_cents + wrap_price_tax_included_cents + other_fees_tax_included_cents + marketplace_fees_tax_included_cents"
+              },
+              "total_without_tax_cents": {
+                "type": "integer"
+              },
+              "total_tax_cents": {
+                "type": "integer"
+              },
+              "price_tax_included_cents": {
+                "type": "integer",
+                "description": "Items price in cents = unit price * quantity | recommended"
+              },
+              "price_cents": {
+                "type": "integer",
+                "description": "price_tax_included_cents without tax"
+              },
+              "tax_cents": {
+                "type": "integer",
+                "description": "only tax of price_tax_included_cents | recommended"
+              },
+              "shipping_price_tax_included_cents": {
+                "type": "integer"
+              },
+              "shipping_price_cents": {
+                "type": "integer"
+              },
+              "shipping_tax_cents": {
+                "type": "integer"
+              },
+              "wrap_price_tax_included_cents": {
+                "type": "integer"
+              },
+              "wrap_price_cents": {
+                "type": "integer"
+              },
+              "wrap_tax_cents": {
+                "type": "integer"
+              },
+              "other_fees_tax_included_cents": {
+                "type": "integer"
+              },
+              "other_fees_cents": {
+                "type": "integer"
+              },
+              "other_fees_tax_cents": {
+                "type": "integer"
+              },
+              "marketplace_fees_tax_included_cents": {
+                "type": "integer"
+              },
+              "marketplace_fees_cents": {
+                "type": "integer"
+              },
+              "marketplace_fees_tax_cents": {
+                "type": "integer"
+              },
+              "eco_tax_cents": {
+                "type": "integer"
+              }
+            }
+          },
+          "earliest_delivery_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Earliest date for delivery"
+          },
+          "latest_delivery_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Latest date for delivery"
+          },
+          "earliest_shipped_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Earliest date for shipping"
+          },
+          "latest_shipped_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Latest date for shipping"
+          },
+          "relay_ref": {
+            "type": "string",
+            "description": "Pickup point reference in the carrier system"
+          },
+          "tags_to_add": {
+            "type": "array",
+            "description": "List of tags that will be add in the order",
+            "items": {
+              "type": "string",
+              "example": "B2C"
+            }
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "GBP",
+              "USD",
+              "..."
+            ],
+            "maxLength": 3
+          },
+          "total_price_cents": {
+            "type": "integer",
+            "description": "Total order price, tax included | recommanded",
+            "example": 4800
+          },
+          "total_without_tax_cents": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Total order price without tax",
+            "example": 4000
+          },
+          "total_tax_cents": {
+            "type": "integer",
+            "description": "Total order tax | recommended",
+            "example": 800
+          },
+          "total_item_price_tax_included_cents": {
+            "type": "integer"
+          },
+          "total_item_price_cents": {
+            "type": "integer"
+          },
+          "total_item_tax_cents": {
+            "type": "integer"
+          },
+          "total_shipping_tax_included_cents": {
+            "type": "integer",
+            "description": "Total shipping price, tax included | recommended"
+          },
+          "total_shipping_cents": {
+            "type": "integer",
+            "description": "total shipping price, tax excluded"
+          },
+          "total_shipping_tax_cents": {
+            "type": "integer",
+            "description": "total shipping tax | recommanded"
+          },
+          "total_wrap_tax_included_cents": {
+            "type": "integer"
+          },
+          "total_wrap_cents": {
+            "type": "integer"
+          },
+          "total_wrap_tax_cents": {
+            "type": "integer"
+          },
+          "total_other_fees_tax_included_cents": {
+            "type": "integer"
+          },
+          "total_other_fees_cents": {
+            "type": "integer"
+          },
+          "total_other_fees_tax_cents": {
+            "type": "integer"
+          },
+          "total_marketplace_fees_tax_included_cents": {
+            "type": "integer"
+          },
+          "total_marketplace_fees_tax_cents": {
+            "type": "integer"
+          },
+          "total_marketplace_fees_cents": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "source_ref",
+          "state",
+          "custom_state",
+          "origin",
+          "origin_ref",
+          "origin_created_at",
+          "chosen_delivery_service",
+          "shipping_address",
+          "order_items",
+          "currency"
+        ],
+        "description": ""
+      },
+      "Shipment": {
+        "title": "Shipment",
+        "x-stoplight": {
+          "id": "kpa1p22glnefl"
+        },
+        "type": "object",
+        "properties": {
+          "shipping_ref": {
+            "type": "string",
+            "description": "Tracking number in the carrier system"
+          },
+          "carrier_name": {
+            "type": "string",
+            "description": "Name of the carrier used to ship order"
+          },
+          "shipping_method_name": {
+            "type": "string",
+            "description": "Service name of the carrier used to ship order"
+          },
+          "tracking_url": {
+            "type": "string",
+            "description": "Tracking url in the carrier system"
+          },
+          "total_weight": {
+            "type": "integer",
+            "description": "Weight of package",
+            "example": 455
+          },
+          "shipped_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Shipping date"
+          },
+          "delivery_at": {
+            "type": "string",
+            "description": "Date of delivery",
+            "format": "date-time"
+          },
+          "order_items_shipments": {
+            "type": "array",
+            "description": "Details of items shipped in this package",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_ref": {
+                  "type": "string",
+                  "description": "Id of order item in source"
+                },
+                "quantity": {
+                  "type": "number",
+                  "example": 2.5,
+                  "description": "Quantity of product shipped in this item, can be a float number."
+                }
+              },
+              "required": [
+                "source_ref"
+              ]
+            }
+          }
+        },
+        "required": [
+          "carrier_name",
+          "shipping_method_name",
+          "shipped_at",
+          "order_items_shipments"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "Authorization": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "Basic authentication : username and password must be unique to the merchant."
+      }
+    },
+    "responses": {},
+    "requestBodies": {}
+  },
+  "tags": [
+    {
+      "name": "connector",
+      "description": "general term"
+    },
+    {
+      "name": "order",
+      "description": "object order"
+    },
+    {
+      "name": "ship",
+      "description": "ship an order"
+    }
+  ],
+  "security": [
+    {
+      "Authorization": []
+    }
+  ]
+}

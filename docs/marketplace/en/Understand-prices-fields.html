@@ -1,0 +1,59 @@
+<template>
+<h1>Understand prices fields</h1>
+<blockquote>
+<p>All prices are in cents.
+Prices can be defined in each order items and total prices can be defined in the order.</p>
+</blockquote>
+<p>Type of order item prices :</p>
+<ul>
+<li>item price (unit product price * quantity in item)</li>
+<li>shipping item price</li>
+<li>wrap item price</li>
+<li>other fees item price</li>
+<li>marketplace item price</li>
+<li>total item price (sum of all prices above)</li>
+</ul>
+<p>Type of order prices :</p>
+<ul>
+<li>total items price</li>
+<li>total shipping price</li>
+<li>total wrap price</li>
+<li>total other fees price</li>
+<li>total marketplace price</li>
+<li>total order price (sum of all prices above)</li>
+</ul>
+<blockquote>
+<p>If a shippingbo type of price field does not exist in the marketplace prices, you should set 0 in the related fields.</p>
+</blockquote>
+<p> <em>Shippingbo try to recompute all unset prices.</em></p>
+<p>For exemple, if wrap prices are not specified in marketplace, then prices should look like this :</p>
+<pre><code class="language-json">{
+  [...]
+  &quot;wrap_price_tax_included_cents&quot;: 0,
+  &quot;wrap_price_cents&quot;: 0,
+  &quot;wrap_tax_cents&quot;: 0,
+  &quot;order_items&quot;: {
+    [...],
+    &quot;wrap_price_tax_included_cents&quot;: 0,
+    &quot;wrap_price_cents&quot;: 0,
+    &quot;wrap_tax_cents&quot;: 0
+  }
+}
+</code></pre>
+<p>You have the possibility to fill the price tax included, price tax excluded and  tax part for all price types. If you fill only 2 fields, the third will be computed by shippingbo :</p>
+<pre><code class="language-json">{
+  [...]
+  &quot;total_price_cents&quot;: 1200, # total order price tax included
+  &quot;total_without_tax_cents&quot;: 1000, # total order price tax excluded
+  &quot;total_tax_cents&quot;: 200, # total order tax
+  &quot;order_items&quot;: {
+    [...],
+    &quot;price_tax_included_cents&quot;: 300, # price tax included
+    &quot;price_cents&quot;: null, # price tax excluded, here, it will be computed thanks to the 2 others completed fields
+    &quot;tax_cents&quot;: 20 # tax
+  }
+}
+</code></pre>
+<p><a href="#get/orders/%7BOrderSourceRef%7D"><strong>See all Order fields</strong></a></p>
+
+</template>

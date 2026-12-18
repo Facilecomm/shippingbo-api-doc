@@ -1,0 +1,68 @@
+<template>
+<h1>Errors code</h1>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>HTTP Status</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>bad_request</td>
+<td>400</td>
+<td>Generic error code if something wrong happened on the carrier side</td>
+</tr>
+<tr>
+<td>invalid_payload</td>
+<td>400</td>
+<td>Payload passed is not valid. Can see why in &#39;details&#39; field in the response</td>
+</tr>
+<tr>
+<td>receiver_address_missing</td>
+<td>400</td>
+<td>Raised if sbo_order passed has not a shipping address specified, and &#39;receiver_address&#39; is not specified in the /labels payload</td>
+</tr>
+<tr>
+<td>label_config_not_mapped</td>
+<td>400</td>
+<td>Raised if sbo_order passed hasn&#39;t an associated address label config and &#39;address_label_config&#39; is not specified in the /labels payload</td>
+</tr>
+<tr>
+<td>unsupported_carrier</td>
+<td>400</td>
+<td>The carrier associated with the address label config is not yet supported by the TMS</td>
+</tr>
+<tr>
+<td>label_expired</td>
+<td>400</td>
+<td>The label for this consignmnent was generated too long ago and has expired</td>
+</tr>
+<tr>
+<td>no_matching_label_offer_option</td>
+<td>400</td>
+<td>The label config has no corresponding label offer option</td>
+</tr>
+<tr>
+<td>shipping_method_missing</td>
+<td>400</td>
+<td>The selected shipping service has no associated shipping method for the label config</td>
+</tr>
+<tr>
+<td>unauthorized</td>
+<td>401</td>
+<td>Login failure</td>
+</tr>
+<tr>
+<td>forbidden</td>
+<td>403</td>
+<td>User not authorized, or not supported api_version specified in headers</td>
+</tr>
+<tr>
+<td>label_processing</td>
+<td>409</td>
+<td>Raised if labels are still being generated for this &#39;consignment_id&#39;. Try again a bit later</td>
+</tr>
+</tbody></table>
+
+</template>
