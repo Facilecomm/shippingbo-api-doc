@@ -74,7 +74,7 @@ const ops=Object.create(null),pages=[],docs=Object.create(null),codes=[]
 const verb=m=>'<b class="method '+m+'">'+m.toUpperCase()+'</b>'
 const link=(id,t,i)=>'<a href="#'+esc(id)+'">'+(i?icon(i):'')+t+'</a>'
 const tracks=[
- ['rocket','Application et accès','Application and access','Créez une application, autorisez un compte et préparez sa mise en ligne.','Create an app, authorize an account and prepare for launch.','Introduction create-application authentication-oauth throttling public-use'],
+ ['rocket','Application et accès','Application and access','Créez une application, autorisez un compte et préparez sa mise en ligne.','Create an app, authorize an account and prepare for launch.','Introduction create-application authentication-oauth throttling public-use connect-mcp'],
  ['orders','Commandes et envois','Orders and shipping','Connectez votre boutique, importez les commandes et suivez leur expédition.','Connect your store, import orders and track shipments.','connect-order-source Connect-order-source search-order split-order join-invoice manage-shipment'],
  ['box','Produits et stocks','Products and stock','Synchronisez le catalogue et distinguez le stock disponible du stock physique.','Sync your catalog and distinguish available inventory from physical stock.','Products product-sync Stocks stock-sync physical-stock-sync'],
  ['hook','Webhooks','Webhook notifications','Configurez les notifications, vérifiez leur origine et gérez les relances.','Configure notifications, verify their origin and handle retries.','Webhooks webhook-by-api intercept-tracking-info retry-policy'],

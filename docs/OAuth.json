@@ -270,6 +270,54 @@
         ]
       },
       "parameters": []
+    },
+    "/oauth/revoke": {
+      "post": {
+        "summary": "Revoke access or refresh token",
+        "responses": {
+          "200": {
+            "description": "Revocation request processed (RFC 7009)."
+          }
+        },
+        "operationId": "post-oauth-revoke",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "client_id",
+                  "client_secret",
+                  "token"
+                ],
+                "properties": {
+                  "client_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "ID of the application that obtained the token."
+                  },
+                  "client_secret": {
+                    "type": "string",
+                    "minLength": 1,
+                    "format": "password",
+                    "writeOnly": true,
+                    "description": "Secret of the application that obtained the token."
+                  },
+                  "token": {
+                    "type": "string",
+                    "description": "Can be access or refresh token",
+                    "minLength": 1,
+                    "format": "password",
+                    "writeOnly": true
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "description": "Revoke an access token or a refresh token issued to your application."
+      }
     }
   },
   "components": {
