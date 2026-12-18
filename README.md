@@ -131,3 +131,16 @@ Dans **Workers & Pages**, créez ou configurez un projet Pages relié au dépôt
 Cloudflare déploie la production depuis `main`. Les aperçus des autres branches se règlent dans **Branch control**. Pour un domaine personnalisé, utilisez **Custom domains** dans le projet Pages. [Gestion des branches](https://developers.cloudflare.com/pages/configuration/branch-build-controls/) · [Domaines personnalisés](https://developers.cloudflare.com/pages/configuration/custom-domains/)
 
 Le workflow GitHub Actions **Documentation Shippingbo** exécute les tests à chaque pull request, push sur `main` et déclenchement manuel. Cloudflare déclenche son déploiement indépendamment de ce workflow. Pour garantir une validation avant publication, protégez `main` contre les pushes directs et rendez obligatoire le check **OpenAPI, guides et navigateur** avant la fusion.
+
+## Page 404 sur Cloudflare Workers
+
+Le projet Workers Builds `shippingbo-api-doc` doit utiliser la racine du dépôt
+comme répertoire de travail. La commande `npx wrangler deploy` lit
+`wrangler.jsonc`, qui publie uniquement `docs/`. Le réglage
+`assets.not_found_handling` vaut `404-page` pour servir `docs/404.html`
+avec le statut HTTP 404 en conservant le chemin demandé.
+
+Pour tester avant publication, lancer `npx wrangler dev --local` depuis la racine
+et ouvrir `/test` puis `/test/a/b` sur le serveur indiqué. Vérifier le statut 404,
+le contenu HTML et les liens de retour. Les fragments commençant par `#`
+restent gérés dans le navigateur.
