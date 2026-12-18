@@ -1,11 +1,35 @@
 <template>
 <h1>Configurer l’application</h1>
-<h2>Compte développeur</h2>
-<p>Créez un compte sur <a href="https://dev.shippingbo.com">la plateforme développeur</a> et faites-le valider. Créez une application, choisissez son nom et le périmètre Label API, indiquez une URI de redirection obligatoire et acceptez les conditions.</p>
-<p>Conservez l’ID, l’UID et le secret côté serveur. Le secret permet de <a href="#doc/Implement-authentication">vérifier les signatures</a>.</p>
-<h2>Configuration transporteur</h2>
-<p>Ajoutez une configuration Label Provider par offre. Renseignez le nom, l’URL de votre service, un logo public, les services disponibles et l’agence si nécessaire. Les identifiants de service correspondent au champ <code>service</code> de la <a href="#post/generate-labels">demande d’étiquettes</a>.</p>
-<h2>Validation</h2>
-<p>Demandez un compte de test à <a href="mailto:support@shippingbo.com">support@shippingbo.com</a>. Suivez la <a href="../#doc/public-use">procédure de validation</a> pour chaque configuration avant de <a href="#doc/Accept-connections">connecter les clients</a>.</p>
+<h2>Plateforme développeur</h2>
+<p>Créez un compte sur la <a href="https://dev.shippingbo.com">plateforme développeur Shippingbo</a> et faites-le valider.</p>
+<h2>Créer l’application</h2>
+<ol>
+<li>Dans la rubrique <a href="https://dev.shippingbo.com">Applications</a>, sélectionnez « Créer une application ».</li>
+<li>Choisissez un nom distinctif, par exemple « Mon entreprise – API d’étiquettes », et cochez le périmètre <strong>Label API</strong>.</li>
+<li>Renseignez le champ obligatoire <strong>Redirect URI</strong>. Lors de la <a href="#doc/Accept-connections">connexion d’un client</a>, Shippingbo redirige l’utilisateur vers cette adresse avec les informations permettant de l’identifier. Vous pouvez alors l’authentifier sur votre site. Si vous n’utilisez pas cette redirection, le formulaire exige tout de même une URL. Utilisez une adresse que vous contrôlez.</li>
+<li>Lisez et acceptez les conditions générales de Shippingbo, puis validez le formulaire.</li>
+</ol>
+<p>Vous pouvez alors consulter l’ID, l’UID et les droits de l’application. Conservez son secret côté serveur pour <a href="#doc/Implement-authentication">authentifier les requêtes</a>.</p>
+<h2>Configurer le transporteur</h2>
+<p>Le formulaire de configuration décrit votre API et les services de transport qu’elle accepte.</p>
+<ul>
+<li>Nom affiché pour la configuration</li>
+<li>URL à appeler pour générer les étiquettes</li>
+<li>URL publique du logo présenté aux clients Shippingbo</li>
+<li>Liste des valeurs autorisées dans le champ <code>service</code> de la <a href="#post/generate-labels">demande d’étiquettes</a></li>
+</ul>
+<p>Vous pouvez créer plusieurs configurations pour différentes URL ou pour plusieurs modes d’une même URL, par exemple avec et sans génération du PDF. D’autres options de construction du corps de requête pourront être proposées ultérieurement.</p>
+<h2>Faire valider chaque configuration</h2>
+<p>Chaque configuration doit être approuvée avant d’être proposée aux clients. Cette étape complète la <a href="../#doc/public-use">validation générale de l’application</a> avec des contrôles propres au transporteur.</p>
+<ol>
+<li>Pendant le développement, demandez au <a href="mailto:support@shippingbo.com">support Shippingbo</a> d’activer la configuration en cours sur votre compte de test.</li>
+<li>Testez la génération d’étiquettes depuis Shippingbo dans des conditions proches de la production.</li>
+<li>Depuis la page de configuration du transporteur, cliquez sur le bouton de demande de validation.</li>
+</ol>
+<p>L’équipe Shippingbo est avertie et vérifie le respect du contrat API. Une fois la configuration approuvée, les clients peuvent l’utiliser.</p>
+<h2>Connecter les clients</h2>
+<p><a href="#doc/Accept-connections">Acceptez les connexions</a> à votre application. Une fois le compte lié, Shippingbo envoie les demandes d’étiquettes au nom du client.</p>
+<h2>Traiter les demandes</h2>
+<p>Les champs <code>api_client_id</code> et <code>label_credential_id</code> du <a href="#post/generate-labels">corps de la demande</a> permettent de retrouver le client et le contrat transporteur concernés.</p>
 
 </template>

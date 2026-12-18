@@ -1,11 +1,14 @@
 <template>
-<h1>Connecter un client</h1>
-<p>Shippingbo redirige le client vers l’URI déclarée dans <a href="#doc/Application-setup">votre application</a>. Identifiez le client et associez les paramètres suivants à son compte.</p>
+<h1>Accepter les connexions</h1>
+<p>Lorsque le client configure votre application dans Shippingbo, il est redirigé vers la <strong>Redirect URI</strong> indiquée <a href="#doc/Application-setup">à la création de l’application</a>.</p>
+<p>Cette connexion suit le <a href="../#doc/authentication-oauth">processus OAuth de Shippingbo</a>. Pour la Label API, l’URL comporte les paramètres suivants.</p>
 <ul>
-<li><code>sbo_api_client_id</code> identifie le client Shippingbo.</li>
-<li><code>sbo_label_credential_id</code> identifie son contrat transporteur.</li>
-<li>Échangez <code>code</code> contre un jeton d’accès et un jeton de renouvellement via <a href="../#doc/authentication-oauth">OAuth</a> pour <a href="#post/tracking/%7Btracking_id%7D">transmettre le suivi</a>.</li>
+<li><code>sbo_api_client_id</code> identifie le compte principal Shippingbo. Associez-le au compte de votre client pour le retrouver dans le champ <code>api_client_id</code> des demandes d’étiquettes.</li>
+<li><code>sbo_label_credential_id</code> identifie la configuration transporteur. Il permet de distinguer plusieurs contrats du même client, transmis dans <code>label_credential_id</code>.</li>
+<li><code>code</code> est le code d’autorisation OAuth propre à cette connexion. Échangez-le contre un jeton de renouvellement et des jetons d’accès pour appeler l’API Shippingbo, notamment pour <a href="#post/tracking/%7Btracking_id%7D">transmettre les événements de suivi</a>.</li>
 </ul>
-<p>Enregistrez cette association pour les <a href="#doc/Label-request">demandes d’étiquettes</a>, puis redirigez le client vers <code>https://app.shippingbo.com/label_credentials/accept_oauth</code>.</p>
+<p>Profitez de cette redirection pour authentifier le client sur votre site si nécessaire et enregistrer l’association des comptes.</p>
+<p>Après authentification et traitement des paramètres, redirigez le client vers <code>https://app.shippingbo.com/label_credentials/accept_oauth</code> pour terminer la connexion dans Shippingbo.</p>
+<p>Vous pouvez désormais <a href="#doc/Label-request">traiter les demandes d’étiquettes</a>.</p>
 
 </template>

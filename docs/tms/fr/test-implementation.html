@@ -1,7 +1,8 @@
 <template>
 <h1>Démarrer avec Shippingbo TMS</h1>
-<h2>Tester l’intégration avec l’OMS Shippingbo</h2>
-<p>Utilisez vos identifiants TMS pour <a href="#post/test/labels">tester la génération</a>. Shippingbo vérifie la requête, notamment <code>sbo_order_id</code> et <code>address_label_config_id</code>, puis renvoie des étiquettes fictives sans solliciter le transporteur.</p>
+<h2>1. Envoyer une première requête</h2>
+<p>Dès réception des identifiants fournis par Shippingbo, utilisez-les pour <a href="#post/test/labels">tester la génération</a>. Shippingbo vérifie la requête, notamment <code>sbo_order_id</code> et <code>address_label_config_id</code>, puis renvoie des étiquettes fictives sans solliciter le transporteur.</p>
+<h3>Avec l’OMS Shippingbo (recommandé)</h3>
 <pre><code class="language-curl">curl --request POST \
   --url https://tms.shippingbo.com/test/labels \
   --header &#39;Content-Type: application/json&#39; \
@@ -118,7 +119,7 @@ try {
   echo $ex;
 }
 </code></pre>
-<h2>Avec un OMS externe</h2>
+<h3>Avec un OMS externe</h3>
 <p>Fournissez les données auxquelles Shippingbo n’a pas accès dans votre OMS.</p>
 <pre><code class="language-curl">curl --request POST \
   --url https://tms.shippingbo.com/test/labels \
@@ -377,9 +378,9 @@ try {
   echo $ex;
 }
 </code></pre>
-<h2>Passer en production</h2>
+<h2>2. Passer en production</h2>
 <p>Une fois les <a href="#doc/Errors-code">erreurs</a> prises en charge, appelez <a href="#post/labels">la génération réelle</a>. Les champs exigés varient selon le transporteur.</p>
-<h2>Déclarer l’expédition avec l’OMS Shippingbo</h2>
+<h2>3. Déclarer l’expédition avec l’OMS Shippingbo uniquement</h2>
 <p>Après préparation, <a href="#post/ship">marquez la commande comme expédiée</a> avec le même <code>consignment_id</code> que pour la génération.</p>
 <pre><code class="language-curl">curl --request POST \
   --url https://tms.shippingbo.com/ship \
@@ -419,4 +420,5 @@ try {
 }
 </code></pre>
 
+<p>Lorsque vous appelez <a href="#post/ship"><code>POST /ship</code></a> avec le même <code>consignment_id</code> que lors de la <a href="#post/labels">génération des étiquettes</a>, la commande Shippingbo associée passe à l’état « expédiée ». Ce changement déclenche les notifications configurées, notamment les SMS, les e-mails et les webhooks.</p>
 </template>

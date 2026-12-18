@@ -1,17 +1,23 @@
 <template>
 <h1>Traiter une demande d’étiquettes</h1>
-<p><a href="#doc/Implement-authentication">Vérifiez la signature</a>, puis lisez le <a href="#post/generate-labels">corps de la requête</a>. Dans <code>labels</code>, renvoyez une entrée pour chaque <code>package_id</code> de <code>parcels_info</code>. Indiquez le même <code>package_id</code>, le numéro <code>shipping_number</code>, le lien <code>tracking_url</code> et la méthode <code>shipping_method_id</code> convenue lors de l’intégration.</p>
-<p>Pour une étiquette classique, fournissez le PDF encodé en Base64 dans <code>encoded64_label</code>. En mode Labeless, omettez le PDF.</p>
-<h2>Requête</h2>
-<pre><code class="language-curl">curl -X POST \
-  --url https://your-label-api.com/generate-labels \
+<h2>En-têtes</h2>
+<p>Lisez l’en-tête HTTP <code>Authorization</code> et <a href="#doc/Implement-authentication">vérifiez sa signature</a>.</p>
+<pre><code class="language-curl">curl -X POST https://your-label-api.com/generate-labels \
   --header &#39;Authorization: X-Shippingbo-Hmac-SHA256 &lt;computed_hmac&gt;&#39; \
   --header &#39;Content-Type: application/json&#39; \
-  --header &#39;Accepted: application/json&#39; \
-  [...]
-}&#39;
+  --header &#39;Accept: application/json&#39; \
+  --data-binary @request.json
 </code></pre>
-<h2>Avec PDF</h2>
+<h2>Corps de la requête</h2>
+<p>Le fichier <code>request.json</code> de l’exemple contient l’objet JSON décrit par le <a href="#post/generate-labels">schéma de la demande</a>.</p>
+<h2>Réponse</h2>
+<p>Pour chaque <code>package_id</code> du tableau <code>parcels_info</code>, renvoyez un objet dans le tableau <code>labels</code>. Chaque objet contient le même <code>package_id</code>, le numéro d’expédition <code>shipping_number</code> et le lien de suivi <code>tracking_url</code>.</p>
+<p>Fournissez également un <code>shipping_method_id</code> reconnu par Shippingbo. Votre interlocuteur chargé de l’intégration vous communiquera les identifiants valides et les noms de service et de transporteur affichés au client pour chacun.</p>
+<h3>Avec étiquette</h3>
+<p>Renvoyez le PDF de chaque colis dans <code>encoded64_label</code>.</p>
+<blockquote>
+<p>L’étiquette doit être un fichier <strong>PDF encodé en Base64</strong>.</p>
+</blockquote>
 <pre><code class="language-json">{
   &quot;labels&quot;: [
     {
@@ -24,7 +30,8 @@
   &quot;shipping_method_id&quot;: 321
 }
 </code></pre>
-<h2>Sans PDF</h2>
+<h3>Sans PDF (Labeless)</h3>
+<p>Activez l’option Labeless sur votre application. Shippingbo génère alors une étiquette pour chaque colis.</p>
 <pre><code class="language-json">{
   &quot;labels&quot;: [
     {

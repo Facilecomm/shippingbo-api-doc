@@ -24,6 +24,12 @@ export async function checkLabel(page, previewURL) {
     await page.goto(new URL(hash,page.url()).href)
     if (hash.startsWith('#doc/')) {
       await page.waitForSelector(`.guide[data-guide="${hash.slice(5)}"]`,{timeout:3000})
+      if (hash.endsWith('What-is-the-Label-API')) {
+        assert.deepEqual(await page.locator('.label-flow').evaluateAll(figures =>
+          figures.map(figure => figure.querySelectorAll('li:not(.flow-note)').length)),[4,4])
+      }
+      if (hash.endsWith('Implement-authentication')) assert.equal(await page.locator('.guide pre').count(),4)
+      if (hash.endsWith('Label-request')) assert.equal(await page.locator('.guide pre').count(),3)
       assert.ok(await page.locator('.guide').count(),hash)
       if (hash.endsWith('Status-description')) assert.equal(await page.locator('.guide tbody tr').count(),17)
     } else {
@@ -47,7 +53,7 @@ export async function checkLabel(page, previewURL) {
   await page.unroute(label.href,serveIndex)
   await page.setViewportSize(size)
   await checkAdditionalApis(page,previewURL)
-  await page.selectOption('#api-switch',{label:'OMS API'})
+  await page.selectOption('#api-switch',{label:'OMS/WMS API'})
   await page.waitForURL(new URL('./',previewURL).href,{timeout:3000})
   await page.goto(previewURL)
   console.log('Label API OK · 4 operations · 6 guides')
@@ -63,7 +69,9 @@ async function checkAdditionalApis(page,previewURL) {
     const url = new URL('./'+slug+'/',previewURL)
     const serve = route => route.continue({url:new URL('index.html',url).href})
     await page.route(url.href,serve)
-    await page.selectOption('#api-switch',url.href,{timeout:4000})
+    assert.equal(await page.locator('#api-switch option[value$="/label-provider/"]').count(),0)
+    if (slug === 'label-provider') await page.goto(url.href)
+    else await page.selectOption('#api-switch',url.href,{timeout:4000})
     await page.waitForURL(url.href,{timeout:4000})
     await page.waitForSelector('.guide h1',{timeout:4000})
     const links = await page.locator('#links a[href^="#"]:not([href="#tutorials"])').evaluateAll(nodes => nodes.map(n => n.hash))
@@ -76,6 +84,17 @@ async function checkAdditionalApis(page,previewURL) {
         await page.goto(new URL(hash,url).href)
         if (hash.startsWith('#doc/')) {
           await page.waitForSelector('.guide[data-guide="'+hash.slice(5)+'"]',{timeout:4000})
+          if (hash === '#doc/What-is-a-Shippingbo-connector') {
+            assert.equal(await page.locator('.guide ul li').count(),7)
+            assert.deepEqual(await page.locator('.connector-flow').evaluateAll(figures =>
+              figures.map(figure => figure.querySelectorAll('li:not(.flow-note)').length)),[6,7])
+            assert.equal(await page.locator('.guide a[href*="postman.com"]').count(),1)
+          }
+          if (hash === '#doc/test-implementation') {
+            assert.equal(await page.locator('.guide pre').count(),6)
+            assert.match(await page.locator('.guide').innerText(),/SMS.*webhooks/)
+          }
+          if (hash === '#doc/Errors-code') assert.equal(await page.locator('.guide tbody tr').count(),11)
         } else {
           const address = hash.slice(1,hash.indexOf('/')).toUpperCase()+' '+server+hash.slice(hash.indexOf('/'))
           await page.waitForFunction(value => document.querySelector('.address')?.innerText === value,address,{timeout:4000})

@@ -1,14 +1,27 @@
 <template>
-<h1>Connecter une marketplace à Shippingbo</h1>
-<p>Le connecteur permet aux marchands d’importer leurs commandes dans Shippingbo. Pour démarrer le partenariat, communiquez les URL de production et de test, les routes, le logo, une présentation, le contact support et une capture expliquant où trouver les identifiants du marchand. Chaque marchand doit disposer de ses propres identifiants HTTP Basic.</p>
-<h2>Synchronisation</h2>
-<ol>
-<li>Un client confirme une commande. Shippingbo <a href="#get/orders">récupère les commandes modifiées</a> toutes les dix minutes.</li>
-<li>Le marchand prépare la commande. Shippingbo <a href="#patch/ship_order/%7BOrderSourceRef%7D">transmet les informations d’expédition</a> et la marketplace prévient le client.</li>
-<li>Shippingbo <a href="#patch/update_stock">met à jour le stock</a>.</li>
-</ol>
-<h2>Notification par webhook</h2>
-<p>En complément, <a href="#post/webhooks">configurez un webhook</a>. Dès la notification de création ou de modification, Shippingbo <a href="#get/orders/%7BOrderSourceRef%7D">demande la commande</a> avant de poursuivre le même processus.</p>
-<p><a href="https://www.postman.com/research-operator-63397585/workspace/f4462a8e-b73e-48f4-8f48-ae1349386fd7/overview">See Postman Workspace.</a></p>
+<h1>Qu’est-ce qu’un connecteur partenaire Shippingbo ?</h1>
+<p>Un connecteur relie une source de commandes, comme une marketplace, à Shippingbo. Tous les marchands qui utilisent Shippingbo pourront s’en servir pour importer les commandes de leur boutique.</p>
+<p>Pour étudier la mise en place d’un partenariat, contactez <a href="mailto:maxime.zablot@shippingbo.com">maxime.zablot@shippingbo.com</a>.</p>
+<p>Pour lancer l’intégration, transmettez les éléments suivants à Shippingbo.</p>
+<ul>
+<li>L’URL du serveur de production</li>
+<li>L’URL de l’environnement de test (sandbox)</li>
+<li>La liste des routes de votre API</li>
+<li>Le logo de votre marketplace</li>
+<li>Une présentation de la marketplace</li>
+<li>L’adresse e-mail de votre service client, auquel nous adresserons les marchands qui rencontrent des difficultés de connexion</li>
+<li>Une capture d’écran de votre interface d’administration montrant comment créer ou retrouver l’identifiant et le mot de passe nécessaires pour connecter une boutique à Shippingbo</li>
+</ul>
+<blockquote>
+<p>Cette documentation décrit ce que vous devez mettre en œuvre sur votre serveur.</p>
+</blockquote>
+<h2>Comment fonctionne le connecteur ?</h2>
+<p>Votre serveur doit accepter trois types de requêtes. Shippingbo <a href="#get/orders">récupère les commandes</a>, <a href="#patch/ship_order/%7BOrderSourceRef%7D">transmet les informations d’expédition</a> et <a href="#patch/update_stock">met à jour le stock disponible</a>.</p>
+<p>Toutes les dix minutes, Shippingbo demande à votre serveur les dernières commandes modifiées.</p>
+<figure class="connector-flow"><figcaption>Synchronisation périodique</figcaption><div aria-hidden="true"><b>Client</b><b>Marketplace</b><b>Shippingbo</b></div><ol><li class="flow-right flow-pair-0"><span><strong>1</strong> <span class="flow-direction">Client → Marketplace</span>Le client confirme une commande</span></li><li class="flow-left flow-pair-1"><span><strong>2</strong> <span class="flow-direction">Shippingbo → Marketplace</span>Demande des dernières commandes modifiées</span></li><li class="flow-right flow-pair-1"><span><strong>3</strong> <span class="flow-direction">Marketplace → Shippingbo</span>Envoi de la liste des commandes</span></li><li class="flow-note">Le marchand prépare et expédie la commande</li><li class="flow-left flow-pair-1"><span><strong>4</strong> <span class="flow-direction">Shippingbo → Marketplace</span>Envoi des informations d’expédition</span></li><li class="flow-left flow-pair-0"><span><strong>5</strong> <span class="flow-direction">Marketplace → Client</span>Notification d’expédition</span></li><li class="flow-left flow-pair-1"><span><strong>6</strong> <span class="flow-direction">Shippingbo → Marketplace</span>Mise à jour du stock</span></li></ol></figure>
+<h2>Avec un webhook</h2>
+<p>Pour accélérer la préparation, vous pouvez <a href="#post/webhooks">configurer un webhook</a> qui avertit Shippingbo dès qu’une commande est créée ou modifiée. Shippingbo <a href="#get/orders/%7BOrderSourceRef%7D">récupère alors le détail de la commande</a>. Vous pouvez utiliser ces notifications en complément de la synchronisation toutes les dix minutes.</p>
+<figure class="connector-flow"><figcaption>Notification par webhook</figcaption><div aria-hidden="true"><b>Client</b><b>Marketplace</b><b>Shippingbo</b></div><ol><li class="flow-right flow-pair-0"><span><strong>1</strong> <span class="flow-direction">Client → Marketplace</span>Le client confirme une commande</span></li><li class="flow-right flow-pair-1"><span><strong>2</strong> <span class="flow-direction">Marketplace → Shippingbo</span>Webhook de création ou de modification d’une commande</span></li><li class="flow-left flow-pair-1"><span><strong>3</strong> <span class="flow-direction">Shippingbo → Marketplace</span>Demande du détail de la commande</span></li><li class="flow-right flow-pair-1"><span><strong>4</strong> <span class="flow-direction">Marketplace → Shippingbo</span>Envoi du détail de la commande</span></li><li class="flow-note">Le marchand prépare et expédie la commande</li><li class="flow-left flow-pair-1"><span><strong>5</strong> <span class="flow-direction">Shippingbo → Marketplace</span>Envoi des informations d’expédition</span></li><li class="flow-left flow-pair-0"><span><strong>6</strong> <span class="flow-direction">Marketplace → Client</span>Notification d’expédition</span></li><li class="flow-left flow-pair-1"><span><strong>7</strong> <span class="flow-direction">Shippingbo → Marketplace</span>Mise à jour du stock</span></li></ol></figure>
+<p><a href="https://www.postman.com/research-operator-63397585/workspace/f4462a8e-b73e-48f4-8f48-ae1349386fd7/overview">Consulter l’espace de travail Postman</a></p>
 
 </template>

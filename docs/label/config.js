@@ -8,10 +8,10 @@ export const authGuide = "Implement-authentication"
 export const authLabel = "HMAC-SHA256"
 export const headers = "Authorization: X-Shippingbo-Hmac-SHA256 <signature>"
 export const guides = [
-  ['What-is-the-Label-API', 'Découvrir la Label API', 'What is the Label API?'],
+  ['What-is-the-Label-API', 'Qu’est-ce que la Label API ?', 'What is the Label API?'],
   ['Application-setup', 'Configurer l’application', 'Application setup'],
-  ['Accept-connections', 'Connecter un client', 'Accepting connections'],
-  ['Implement-authentication', 'Vérifier la signature', 'Request authentication'],
+  ['Accept-connections', 'Accepter les connexions', 'Accepting connections'],
+  ['Implement-authentication', 'Authentifier les requêtes', 'Request authentication'],
   ['Label-request', 'Traiter une demande', 'Label request'],
   ['Status-description', 'Statuts de suivi', 'Tracking statuses']
 ]

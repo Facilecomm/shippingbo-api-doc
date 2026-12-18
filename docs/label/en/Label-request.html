@@ -2,13 +2,11 @@
 <h1>Label request</h1>
 <h2>Headers</h2>
 <p>To implement correctly the Label API you should parse and check the value of the HTTP Authorization header, using the scheme described in the <a href="#doc/Implement-authentication">Request authentication</a> section.</p>
-<pre><code class="language-curl">curl -X POST \
-  --url https://your-label-api.com/generate-labels \
+<pre><code class="language-curl">curl -X POST https://your-label-api.com/generate-labels \
   --header &#39;Authorization: X-Shippingbo-Hmac-SHA256 &lt;computed_hmac&gt;&#39; \
   --header &#39;Content-Type: application/json&#39; \
-  --header &#39;Accepted: application/json&#39; \
-  [...]
-}&#39;
+  --header &#39;Accept: application/json&#39; \
+  --data-binary @request.json
 </code></pre>
 <h2>Request body</h2>
 <p>The request body will be a JSON object following <a href="#post/generate-labels">this schema</a>.</p>

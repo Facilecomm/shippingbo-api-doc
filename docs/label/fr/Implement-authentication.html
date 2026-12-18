@@ -1,13 +1,18 @@
 <template>
-<h1>Vérifier la signature</h1>
-<p>Pour chaque appel de Shippingbo, lisez l’en-tête <code>Authorization</code>. Vérifiez que le schéma est <code>X-Shippingbo-Hmac-SHA256</code>. Calculez le HMAC-SHA256 du corps HTTP brut avec le secret de votre application, puis encodez le résultat binaire en Base64. Comparez les signatures en temps constant avant de traiter la <a href="#doc/Label-request">demande</a>. Refusez une signature invalide avec HTTP 401.</p>
-<h2>Requête</h2>
+<h1>Authentifier les requêtes</h1>
+<p>Chaque requête de génération d’étiquettes contient un en-tête HTTP <code>Authorization</code>. Vérifiez-le avant de traiter la demande.</p>
+<h2>Schéma d’autorisation</h2>
+<p>Shippingbo utilise le schéma personnalisé <code>X-Shippingbo-Hmac-SHA256</code> suivi de la signature.</p>
 <pre><code class="language-curl">curl -X POST \
   --url https://your-label-api.com/generate-labels \
   --header &quot;Authorization: X-Shippingbo-Hmac-SHA256 &lt;computed_hmac&gt;&quot; \
   [...]
 </code></pre>
-<h2>Ruby</h2>
+<h2>Calculer et vérifier la signature</h2>
+<p>Utilisez le secret de l’application créée sur la <a href="https://dev.shippingbo.com">plateforme développeur</a> et le corps HTTP brut, sans le désérialiser ni le reformater.</p>
+<p><code>computed_hmac = Base64(HMAC_SHA256(&lt;application_secret&gt;, &lt;http_request_body&gt;))</code></p>
+<p>Comparez en temps constant le résultat avec la signature reçue. Les deux valeurs doivent correspondre exactement. En cas d’échec, renvoyez HTTP 401.</p>
+<h3>Ruby</h3>
 <pre><code class="language-ruby"># The following example uses Ruby and the Sinatra web framework to verify a webhook request:
 require &#39;rubygems&#39;
 require &#39;base64&#39;
@@ -45,7 +50,7 @@ post &#39;/&#39; do
   # ...
 end
 </code></pre>
-<h2>PHP</h2>
+<h3>PHP</h3>
 <pre><code class="language-php"># The following example uses PHP to verify a webhook request:
 &lt;?php
 # The Shippingbo app&#39;s client secret, viewable from the Developer Dashboard. In a production environment, set the client secret as an environment variable to prevent exposing it in code.
@@ -79,7 +84,7 @@ if ($verified) {
 }
 ?&gt;
 </code></pre>
-<h2>Python</h2>
+<h3>Python</h3>
 <pre><code class="language-python"># The following example uses Python and the Flask framework to verify a webhook request:
 
 from flask import Flask, request, abort
@@ -121,5 +126,6 @@ def handle_webhook():
 
     return (&#39;&#39;, 200)
 </code></pre>
+<p>Étape suivante — <a href="#doc/Label-request">traiter une demande d’étiquettes</a>.</p>
 
 </template>

@@ -21,11 +21,10 @@ header:has(#api-switch) .brand img {max-width:100%}
 
 @media(max-width: 480px) {
   header:has(#api-switch) .brand {flex:0 1 80px}
-  header #api-switch {max-width:100px; font-size:11px}
+  header #api-switch {min-width:104px; max-width:104px; font-size:11px}
   header:has(#api-switch) #languages button {padding-inline:4px}
 }
 
 @media(max-width: 360px) {
   header:has(#api-switch) {gap:3px; padding-inline:5px}
-  header #api-switch {min-width:95px}
 }

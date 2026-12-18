@@ -49,7 +49,8 @@ function navigation() {
     if (![key,title,keywords].join(' ').toLowerCase().includes(query)) return ''
     return `<a href="#${esc(key)}" ${key === guideId ? 'class="on" aria-current="page"' : ''}>${symbol}${esc(title)}</a>`
   }
-  const docs = guides.map(([key,fr,en]) => link('doc/'+key,t(fr,en),icon('book')))
+  const docs = guides.map(([key,fr,en,aliases = '']) =>
+    link('doc/'+key,t(fr,en),icon('book'),[fr,en,aliases].join(' ')))
   const groups = new Map()
   for (const route of routes) {
     const group = config.groups.find(([, ,paths]) => paths.includes(route.p))?.[0] || 'API'

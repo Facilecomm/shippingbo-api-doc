@@ -10,8 +10,8 @@ export const headers = "User-Agent: <application>\nX-API-VERSION: 1\nX-API-APP-I
 export const guides = [
   [
     "test-implementation",
-    "Démarrer avec le TMS",
-    "Getting started"
+    "Démarrer avec Shippingbo TMS",
+    "Get started with Shippingbo TMS"
   ],
   [
     "generate-labels",

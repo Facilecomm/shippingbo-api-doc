@@ -19,27 +19,10 @@
 <h2>How does work a connector ?</h2>
 <p>Your server just have to be ready to receive 3 requests, first to get orders, another to update order with shipping information and the last one to update available stock.
 The orders request will get last updated orders every 10 minutes. </p>
-<ol>
-<li>Client → Marketplace: Confirm a new order</li>
-<li>Shippingbo → Marketplace: Ask for last updated orders</li>
-<li>Marketplace → Shippingbo: Respond with a list of orders</li>
-<li>Note over Shippingbo: Merchant prepare and ship the order</li>
-<li>Shippingbo → Marketplace: Send shipping informations</li>
-<li>Marketplace → Client: Shipping notification</li>
-<li>Shippingbo → Marketplace: Send stock update</li>
-</ol>
+<figure class="connector-flow"><figcaption>Periodic synchronization</figcaption><div aria-hidden="true"><b>Client</b><b>Marketplace</b><b>Shippingbo</b></div><ol><li class="flow-right flow-pair-0"><span><strong>1</strong> <span class="flow-direction">Client → Marketplace</span>Confirm a new order</span></li><li class="flow-left flow-pair-1"><span><strong>2</strong> <span class="flow-direction">Shippingbo → Marketplace</span>Ask for last updated orders</span></li><li class="flow-right flow-pair-1"><span><strong>3</strong> <span class="flow-direction">Marketplace → Shippingbo</span>Respond with a list of orders</span></li><li class="flow-note">Merchant prepare and ship the order</li><li class="flow-left flow-pair-1"><span><strong>4</strong> <span class="flow-direction">Shippingbo → Marketplace</span>Send shipping informations</span></li><li class="flow-left flow-pair-0"><span><strong>5</strong> <span class="flow-direction">Marketplace → Client</span>Shipping notification</span></li><li class="flow-left flow-pair-1"><span><strong>6</strong> <span class="flow-direction">Shippingbo → Marketplace</span>Send stock update</span></li></ol></figure>
 <h2>With webhook</h2>
 <p>In order to optimize order preparation, a webhook can be configured to notify shippingbo of a new order to be prepared. This can be set up in addition to the process described above, there are compatible.</p>
-<ol>
-<li>Client → Marketplace: Confirm a new order</li>
-<li>Marketplace → Shippingbo: Webhook : Notification of new order / updated order</li>
-<li>Shippingbo → Marketplace: Ask for order details</li>
-<li>Marketplace → Shippingbo: Respond with order details</li>
-<li>Note over Shippingbo: Merchant prepare and ship the order</li>
-<li>Shippingbo → Marketplace: Send shipping informations</li>
-<li>Marketplace → Client: Shipping notification</li>
-<li>Shippingbo → Marketplace: Send stock update</li>
-</ol>
+<figure class="connector-flow"><figcaption>Webhook notification</figcaption><div aria-hidden="true"><b>Client</b><b>Marketplace</b><b>Shippingbo</b></div><ol><li class="flow-right flow-pair-0"><span><strong>1</strong> <span class="flow-direction">Client → Marketplace</span>Confirm a new order</span></li><li class="flow-right flow-pair-1"><span><strong>2</strong> <span class="flow-direction">Marketplace → Shippingbo</span>Webhook : Notification of new order / updated order</span></li><li class="flow-left flow-pair-1"><span><strong>3</strong> <span class="flow-direction">Shippingbo → Marketplace</span>Ask for order details</span></li><li class="flow-right flow-pair-1"><span><strong>4</strong> <span class="flow-direction">Marketplace → Shippingbo</span>Respond with order details</span></li><li class="flow-note">Merchant prepare and ship the order</li><li class="flow-left flow-pair-1"><span><strong>5</strong> <span class="flow-direction">Shippingbo → Marketplace</span>Send shipping informations</span></li><li class="flow-left flow-pair-0"><span><strong>6</strong> <span class="flow-direction">Marketplace → Client</span>Shipping notification</span></li><li class="flow-left flow-pair-1"><span><strong>7</strong> <span class="flow-direction">Shippingbo → Marketplace</span>Send stock update</span></li></ol></figure>
 <p> <a href="https://www.postman.com/research-operator-63397585/workspace/f4462a8e-b73e-48f4-8f48-ae1349386fd7/overview">See Postman Workspace.</a></p>
 
 </template>

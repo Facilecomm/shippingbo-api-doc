@@ -10,8 +10,9 @@ export const headers = "Authorization: Basic <base64_credentials>"
 export const guides = [
   [
     "What-is-a-Shippingbo-connector",
-    "Connecter une marketplace",
-    "Connect a marketplace"
+    "Qu’est-ce qu’un connecteur partenaire Shippingbo ?",
+    "What is a Shippingbo Partner Connector ?",
+    "Connecter une marketplace Connect a marketplace"
   ],
   [
     "Understand-prices-fields",

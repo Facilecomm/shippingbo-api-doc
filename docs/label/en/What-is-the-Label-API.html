@@ -19,22 +19,9 @@ These two information are sent (in the URL query params) <a href="#doc/Accept-co
 <p>An agency name can also be set in the customer carrier configuration that can serve to identify the agency related to the customer. It it also present in request payload. </p>
 <h2>How does it work ?</h2>
 <p>The Label API is very easy to use, your server just have to be ready to receive the label generation request, as per the <a href="#doc/Label-request">Label request</a> section.</p>
-<ol>
-<li>Preparator → Shippingbo: Ask for a shipping label</li>
-<li>Note over Shippingbo: Shippingbo generates a generic payload</li>
-<li>Shippingbo → Your server: Ask for a label</li>
-<li>Your server → Shippingbo: Respond with a generic response and label</li>
-<li>Shippingbo → Preparator: Print the label</li>
-</ol>
+<figure class="connector-flow label-flow"><figcaption>Carrier-generated label</figcaption><div aria-hidden="true"><b>Preparator</b><b>Shippingbo</b><b>Your server</b></div><ol><li class="flow-right flow-pair-0"><span><strong>1</strong> <span class="flow-direction">Preparator → Shippingbo</span>Ask for a shipping label</span></li><li class="flow-note">Shippingbo generates a generic payload</li><li class="flow-right flow-pair-1"><span><strong>2</strong> <span class="flow-direction">Shippingbo → Your server</span>Ask for a label</span></li><li class="flow-left flow-pair-1"><span><strong>3</strong> <span class="flow-direction">Your server → Shippingbo</span>Respond with a generic response and label</span></li><li class="flow-left flow-pair-0"><span><strong>4</strong> <span class="flow-direction">Shippingbo → Preparator</span>Print the label</span></li></ol></figure>
 <h2>Labeless implementation</h2>
 <p>Shippingbo is able to generate the label if you system cannot do it with recepient address, shipper address, parcel info and barcodes.</p>
-<ol>
-<li>Preparator → Shippingbo: Ask for a label</li>
-<li>Note over Shippingbo: Shippingbo generates a generic payload</li>
-<li>Shippingbo → Your server: Ask for a label</li>
-<li>Your server → Shippingbo: Respond with a generic response without label</li>
-<li>Note over Shippingbo: Shippingbo generates a PDF label</li>
-<li>Shippingbo → Preparator: Print the label</li>
-</ol>
+<figure class="connector-flow label-flow"><figcaption>Shippingbo-generated label</figcaption><div aria-hidden="true"><b>Preparator</b><b>Shippingbo</b><b>Your server</b></div><ol><li class="flow-right flow-pair-0"><span><strong>1</strong> <span class="flow-direction">Preparator → Shippingbo</span>Ask for a label</span></li><li class="flow-note">Shippingbo generates a generic payload</li><li class="flow-right flow-pair-1"><span><strong>2</strong> <span class="flow-direction">Shippingbo → Your server</span>Ask for a label</span></li><li class="flow-left flow-pair-1"><span><strong>3</strong> <span class="flow-direction">Your server → Shippingbo</span>Respond with a generic response without label</span></li><li class="flow-note">Shippingbo generates a PDF label</li><li class="flow-left flow-pair-0"><span><strong>4</strong> <span class="flow-direction">Shippingbo → Preparator</span>Print the label</span></li></ol></figure>
 
 </template>
