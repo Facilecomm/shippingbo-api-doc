@@ -61,6 +61,39 @@ try {
   page.on('response', r => {if(r.status()>=400) errors.push(r.status()+' '+r.url())})
   await page.goto(base+'#api')
   const previewURL = page.url()
+  // Simulate a static host serving 404.html at the originally requested URL.
+  const missing = await page.context().browser().newPage()
+  const origin404 = new URL(previewURL).origin
+  await missing.route('**/*', async route => {
+    const url = new URL(route.request().url())
+    if (url.origin !== origin404) return route.abort()
+    if (route.request().isNavigationRequest()) {
+      return route.fulfill({ status: 404, contentType: 'text/html; charset=utf-8',
+        body: readContract(new URL('../docs/404.html', import.meta.url)) })
+    }
+    const asset = url.pathname.match(/^\/(?:shippingbo-api-doc\/)?(assets\/[\w.-]+)$/)
+    if (!asset) return route.abort()
+    return route.fulfill({ contentType: asset[1].endsWith('.svg') ? 'image/svg+xml' : 'image/png',
+      body: readContract(new URL('../docs/' + asset[1], import.meta.url)) })
+  })
+  for (const prefix of ['/', '/shippingbo-api-doc/']) {
+    const result = await missing.goto(origin404 + prefix + 'unknown/nested/page')
+    assert.equal(result.status(), 404)
+    for (const [width, lang, title] of [[1440, 'fr', 'Page introuvable'], [360, 'en', 'Page not found']]) {
+      await missing.setViewportSize({ width, height: 800 })
+      await missing.locator('[data-lang="' + lang + '"]').click()
+      const theme = width === 360 ? 'dark' : 'light'
+      await missing.evaluate(value => localStorage.setItem('theme', value), theme)
+      await missing.reload()
+      assert.equal(await missing.locator('header img:visible').getAttribute('class'), theme === 'dark' ? 'night' : 'day')
+      assert.equal(await missing.locator('h1').innerText(), title)
+      assert.ok(await missing.locator('header img:visible').evaluate(img => img.naturalWidth > 0))
+      assert.ok(await missing.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      assert.deepEqual(await missing.locator('nav a').evaluateAll(links => links.map(a => a.href)),
+        ['intro', 'api', 'guides'].map(hash => origin404 + prefix + '#' + hash))
+    }
+  }
+  await missing.close()
   for (const route of ['get/shipments/{id}', 'get/orders/{orderId}/shipments/{id}']) {
     await page.goto(new URL('#' + route, previewURL).href)
     await page.locator('main .line').getByText(route.slice(3), { exact: true }).waitFor()
