@@ -2336,11 +2336,46 @@
               "shipped",
               "archived"
             ],
-            "type": "string"
+            "type": "string",
+            "description": "Internal state of the preparation run."
           },
           "updated_at": {
             "format": "date-time",
             "type": "string"
+          },
+          "computed_state": {
+            "description": "State displayed for the run",
+            "enum": [
+              "initialization",
+              "new",
+              "in_progress",
+              "finished",
+              "archived"
+            ],
+            "type": "string"
+          },
+          "actual_orders_count": {
+            "type": "integer"
+          },
+          "actual_orders_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "preparation_search_id": {
+            "type": "integer"
+          },
+          "preparation_search_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "preparation_search_filters": {
+            "type": "object",
+            "additionalProperties": {}
+          },
+          "preparation_run_preparator_id": {
+            "type": "integer"
           }
         },
         "title": "PreparationRun",
@@ -3185,6 +3220,22 @@
               "id": "anw9e2uz5c8dd"
             },
             "description": "If label generation was asked, id of return label order document"
+          },
+          "custom_shipping_ref": {
+            "type": "string",
+            "description": "custom tracking number"
+          },
+          "custom_barcode": {
+            "type": "string",
+            "description": "custom barcode to scan in the warehouse"
+          },
+          "custom_shipping_method_id": {
+            "type": "integer",
+            "description": "id of your selected shipping method"
+          },
+          "custom_carrier_id": {
+            "type": "integer",
+            "description": "id of your selected carrier"
           }
         }
       },
@@ -3215,6 +3266,9 @@
             "x-stoplight": {
               "id": "0c8h86l63t6jj"
             }
+          },
+          "comment": {
+            "type": "string"
           }
         },
         "title": "ReturnOrderExpectedItem",
@@ -3453,6 +3507,11 @@
             "x-stoplight": {
               "id": "5lh54d4lerj38"
             }
+          },
+          "supplier_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Supplier associated with this shipment."
           }
         }
       },
@@ -4240,6 +4299,40 @@
             "x-stoplight": {
               "id": "kecvqm8lo1yca"
             }
+          },
+          "reception_type": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "external_ref": {
+            "type": "string"
+          },
+          "packing_list": {
+            "type": "string"
+          },
+          "arrived_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "package_count": {
+            "type": "integer"
+          },
+          "container": {
+            "type": "string"
+          },
+          "bonding_of_truck": {
+            "type": "string"
+          },
+          "carrier": {
+            "type": "string"
+          },
+          "driver_name": {
+            "type": "string"
+          },
+          "pallet_count": {
+            "type": "integer"
           }
         }
       },
@@ -12320,18 +12413,48 @@
                       "closed"
                     ],
                     "type": "string"
+                  },
+                  "end_reservation_date": {
+                    "type": "string",
+                    "nullable": true,
+                    "format": "date"
+                  },
+                  "pre_order_reservation_items_attributes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "product_id": {
+                          "type": "integer",
+                          "format": "int64",
+                          "minimum": 1
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "unassigned_quantity": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "consumed_quantity": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "product_id",
+                        "quantity"
+                      ]
+                    },
+                    "description": "Lines are matched by product_id. An unknown product creates a line. Omitted lines remain unchanged."
                   }
                 },
-                "type": "object",
-                "x-examples": {
-                  "example-1": {
-                    "state": "string",
-                    "supplier_id": 0
-                  }
-                }
+                "type": "object"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -12458,7 +12581,7 @@
                       "end_reservation_date": {
                         "type": "string",
                         "nullable": true,
-                        "format": "date-time"
+                        "format": "date"
                       },
                       "pre_order_reservation_items_attributes": {
                         "type": "array",
@@ -12487,7 +12610,8 @@
                             "product_id",
                             "quantity"
                           ]
-                        }
+                        },
+                        "description": "Lines are matched by product_id. An unknown product creates a line. Omitted lines remain unchanged."
                       }
                     }
                   }
@@ -12594,9 +12718,34 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "preparation_run": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "preparation_run": {
+                        "type": "object",
+                        "properties": {
+                          "preparation_search_id": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 1
+                          },
+                          "preparation_run_preparator_id": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 1
+                          }
+                        },
+                        "required": [
+                          "preparation_search_id"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "preparation_run"
+                    ]
+                  },
+                  {
                     "type": "object",
                     "properties": {
                       "preparation_search_id": {
@@ -12614,9 +12763,6 @@
                       "preparation_search_id"
                     ]
                   }
-                },
-                "required": [
-                  "preparation_run"
                 ]
               },
               "example": {
@@ -13897,6 +14043,12 @@
             "in": "query",
             "name": "search[reason__eq][]",
             "description": "Seearch by"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
           }
         ],
         "responses": {
@@ -25130,6 +25282,49 @@
             "Api_oauth_id": [],
             "ShippingboAuth": [
               "product"
+            ]
+          }
+        ]
+      }
+    },
+    "/supply_capsule_items/{supply_capsule_item_id}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "name": "supply_capsule_item_id",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "delete": {
+        "summary": "Delete an inbound delivery line",
+        "tags": [
+          "SupplyCapsuleItem"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplyCapsuleItem"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "delete-supply_capsule_items-supply_capsule_item_id",
+        "description": "Removes the specified line from its inbound delivery.",
+        "security": [
+          {
+            "Api_version": [],
+            "Api_oauth_id": [],
+            "ShippingboAuth": [
+              "supply_capsule"
             ]
           }
         ]
