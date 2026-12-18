@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 · Page introuvable | Shippingbo</title>
+  <script>
+    // The host serves this document at the missing URL, at any path depth.
+    const project = '/shippingbo-api-doc/'
+    const base = document.createElement('base')
+    base.href = location.pathname.startsWith(project) ? project : '/'
+    document.head.append(base)
+    try {
+      if (localStorage.getItem('shippingboLanguage') === 'en') document.documentElement.lang = 'en'
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark')
+    } catch { /* Storage may be unavailable in private browsing. */ }
+  </script>
+  <link rel="icon" href="assets/favicon.png">
+  <style>
+    :root {
+      --bg: #fff; --ink: #112f50; --muted: #506782; --line: #dce7f1;
+      --soft: #e6f7ff; --accent: #006ca9; --paper: #fff;
+    }
+    .dark {
+      color-scheme: dark;
+      --bg: #0e1e30; --ink: #ecf5ff; --muted: #b1c6de; --line: #29435c;
+      --soft: #153a53; --accent: #68ceff; --paper: #0e1e30;
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; color: var(--ink); background: var(--bg); font-family: Inter, "Segoe UI", Arial, sans-serif }
+    header { height: 74px; padding: 0 clamp(16px, 4vw, 48px); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between }
+    header img { display: block; width: min(174px, 48vw) }
+    html:not(.dark) .night, .dark .day, html[lang="fr"] [lang="en"], html[lang="en"] [lang="fr"] { display: none }
+    button, a { color: var(--accent); font-weight: 600; text-decoration: none }
+    button { font: inherit; font-size: 13px; font-weight: 600; background: none; border: 0; cursor: pointer; border-radius: 6px; padding: 10px }
+    button[aria-pressed="true"], button:hover { background: var(--soft) }
+    main { min-height: calc(90vh - 74px); display: grid; place-content: center; justify-items: center; padding: 44px 20px; text-align: center }
+    .code { display: flex; align-items: center; font: 750 clamp(82px, 14vw, 128px)/1 Arial, sans-serif; color: var(--ink); gap: .06em }
+    svg { width: .84em; height: .84em }
+    h1 { margin: 24px 0 12px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.04em }
+    p { margin: 0; max-width: 46ch; color: var(--muted); line-height: 1.6 }
+    nav { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 30px }
+    nav a { border: 1px solid var(--line); padding: 13px 18px; font-size: 15px; border-radius: 8px }
+    nav a:first-child { color: var(--paper); background: var(--accent); border-color: var(--accent) }
+    nav a:hover { text-decoration: underline; text-underline-offset: 3px }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+    @media (max-width: 540px) { nav { display: grid; width: min(100%, 300px) } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./#intro">
+      <img class="day" src="assets/shippingbo.svg" alt="Shippingbo">
+      <img class="night" src="assets/shippingbo-dark.svg" alt="Shippingbo">
+    </a>
+    <div>
+      <button type="button" data-lang="fr" aria-label="Français">FR</button>
+      <button type="button" data-lang="en" aria-label="English">EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="code" aria-hidden="true">4<svg viewBox="0 0 100 100" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round">
+      <path d="M8 27 50 5l42 22v46L50 95 8 73Z" fill="var(--soft)"/>
+      <path d="M8 27 50 49l42-22M50 49v46M29 16l42 22v18" />
+      <path d="m18 64 13 7" stroke-linecap="round"/>
+    </svg>4</div>
+    <h1><span lang="fr">Page introuvable</span><span lang="en">Page not found</span></h1>
+    <p lang="fr">Cette adresse ne correspond à aucune page de la documentation Shippingbo. Vérifiez le lien ou choisissez une rubrique.</p>
+    <p lang="en">We couldn’t find this page in the Shippingbo documentation. Check the URL or choose a section below.</p>
+    <nav>
+      <a href="./#intro">Documentation</a>
+      <a href="./#api"><span lang="fr">Référence API</span><span lang="en">API reference</span></a>
+      <a href="./#guides"><span lang="fr">Tutoriels</span><span lang="en">Tutorials</span></a>
+    </nav>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('[data-lang]')
+    function setLanguage(language) {
+      document.documentElement.lang = language
+      document.title = '404 · ' + document.querySelector('h1 [lang="' + language + '"]').textContent + ' | Shippingbo'
+      for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.lang === language)
+    }
+    setLanguage(document.documentElement.lang)
+    for (const button of buttons) {
+      button.onclick = () => {
+        setLanguage(button.dataset.lang)
+        try { localStorage.setItem('shippingboLanguage', button.dataset.lang) } catch {}
+      }
+    }
+  </script>
+</body>
+</html>
