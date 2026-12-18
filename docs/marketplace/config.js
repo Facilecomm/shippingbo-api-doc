@@ -26,3 +26,29 @@ export const titles = {
   "Update Stock": "Mettre à jour le stock",
   "Create webhook": "Créer un webhook"
 }
+
+export const groups = [
+  [
+    "Commandes",
+    "Orders",
+    [
+      "/orders",
+      "/orders/{OrderSourceRef}",
+      "/ship_order/{OrderSourceRef}"
+    ]
+  ],
+  [
+    "Stocks",
+    "Inventory",
+    [
+      "/update_stock"
+    ]
+  ],
+  [
+    "Webhooks",
+    "Webhooks",
+    [
+      "/webhooks"
+    ]
+  ]
+]

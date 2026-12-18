@@ -26,3 +26,31 @@ export const titles = {
 }
 
 export const fallback = {"/partnership/success":"Confirm partnership"}
+
+export const groups = [
+  [
+    "Partenariats",
+    "Partnerships",
+    [
+      "/partnership/success",
+      "/partnership_requests/{id}/revoke"
+    ]
+  ],
+  [
+    "Offres et abonnés",
+    "Offers and subscribers",
+    [
+      "/label_offers/propagate_to_client",
+      "/label_offers/all_subscribers",
+      "/label_offers/{id}/subscribers"
+    ]
+  ],
+  [
+    "Clients",
+    "Clients",
+    [
+      "/provided_clients",
+      "/provided_clients/{id}"
+    ]
+  ]
+]

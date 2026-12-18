@@ -31,3 +31,23 @@ export const titles = {
   "Mark your shipment as shipped": "Déclarer une expédition",
   "Validate a list of shipments": "Valider des expéditions"
 }
+
+export const groups = [
+  [
+    "Étiquettes",
+    "Labels",
+    [
+      "/labels",
+      "/test/labels",
+      "/return_labels"
+    ]
+  ],
+  [
+    "Expéditions",
+    "Shipments",
+    [
+      "/ship",
+      "/validate_shipments"
+    ]
+  ]
+]

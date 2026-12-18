@@ -45,3 +45,22 @@ export const overrides = {
     ]
   }
 }
+
+export const groups = [
+  [
+    "Étiquettes",
+    "Labels",
+    [
+      "/generate-labels",
+      "/generate-return-labels"
+    ]
+  ],
+  [
+    "Expéditions",
+    "Shipments",
+    [
+      "/shipment-request",
+      "/tracking/{tracking_id}"
+    ]
+  ]
+]
