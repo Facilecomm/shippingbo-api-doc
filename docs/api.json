@@ -1715,6 +1715,12 @@
             },
             "format": "date-time"
           },
+          "preparation_run_id": {
+            "description": "The id of the preparation run the order is currently in, null when the order is not in a preparation run",
+            "type": "integer",
+            "nullable": true,
+            "readOnly": true
+          },
           "total_weight": {
             "type": "integer",
             "x-stoplight": {
@@ -10489,6 +10495,12 @@
                       "x-stoplight": {
                         "id": "cvdsjjqzr80pb"
                       }
+                    },
+                    "preparation_run_id": {
+                      "description": "The id of the preparation run the order is currently in, null when the order is not in a preparation run",
+                      "type": "integer",
+                      "nullable": true,
+                      "readOnly": true
                     },
                     "relay_ref": {
                       "type": "string"
