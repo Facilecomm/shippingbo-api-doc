@@ -12,6 +12,14 @@ header #api-switch {
   cursor: pointer;
 }
 .dark #api-switch {color-scheme: dark}
+#api-switch option {
+  background-color: var(--bg);
+  color: inherit;
+}
+.dark #api-switch option:checked {
+  background-color: #214e73;
+  color: #fff;
+}
 header:has(#api-switch) .brand {width:auto; flex:0 1 155px; min-width:0}
 header:has(#api-switch) .brand img {max-width:100%}
 @media(max-width: 740px) {

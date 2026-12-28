@@ -2,6 +2,19 @@ import assert from 'node:assert/strict'
 
 export async function checkLabel(page, previewURL) {
   const size = page.viewportSize()
+  // Native dropdowns can fall back to a white popup for transparent options.
+  for (let i = 0; i < 2; i++) {
+    await page.click('#theme')
+    const palette = await page.locator('#api-switch option:not(:checked)').evaluateAll(options => {
+      const header = getComputedStyle(document.querySelector('header'))
+      return options.map(option => {
+        const style = getComputedStyle(option)
+        return style.backgroundColor === header.backgroundColor &&
+          style.backgroundColor !== 'rgba(0, 0, 0, 0)' && style.color === header.color
+      })
+    })
+    assert.ok(palette.length && palette.every(Boolean), 'API options follow the header theme')
+  }
   // The test server only maps the site root to index.html.
   const label = new URL('./label/',previewURL)
   const serveIndex = route => route.continue({url:new URL('index.html',label).href})
