@@ -1,0 +1,23 @@
+# Shippingbo API
+
+> Documentation for integrating orders, products, inventory, shipments and webhooks with Shippingbo.
+
+## OMS and WMS API reference
+
+- [Shippingbo OpenAPI 3.0](https://developer.shippingbo.com/api.json): Look up the HTTP method and path in `paths`, then resolve local references in `components`. Check the operation's security requirements before making requests.
+- [OAuth OpenAPI 3.1](https://developer.shippingbo.com/OAuth.json): Token issuance, inspection and revocation.
+
+## Integration guides
+
+- [English guides](https://developer.shippingbo.com/guides.json)
+- [Guides en français](https://developer.shippingbo.com/fr.json)
+
+Each JSON object maps a case-sensitive guide ID to an array. Read the title at index 0, HTML body at index 1, category at index 2 and code examples at index 3. Start with `create-application` and `authentication-oauth`. For MCP setup, read `connect-mcp`. For event delivery, see `webhook-by-api` and `retry-policy`.
+
+The [interactive documentation](https://developer.shippingbo.com/) uses JavaScript. For direct access, fetch the JSON files above. To share a guide with a reader, append its ID to `https://developer.shippingbo.com/#doc/`.
+
+## Other OpenAPI contracts
+
+- [Label API](https://developer.shippingbo.com/label/api.json): Shippingbo calls the carrier to request shipping labels.
+- [TMS API](https://developer.shippingbo.com/tms/api.json): Your application calls Shippingbo for shipping and return labels.
+- [Marketplace Partner](https://developer.shippingbo.com/marketplace/api.json): Shippingbo calls the marketplace connector.

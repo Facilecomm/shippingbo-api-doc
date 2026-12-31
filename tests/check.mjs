@@ -101,5 +101,18 @@ for(const guides of [fr,en])for(const [key,[title,body,,samples]]of Object.entri
  for(const [,n]of body.matchAll(/@@(\d+)@@/g))assert(samples[n],key)
  for(const [,src]of body.matchAll(/src="([^"]+)"/g))assert(existsSync(root+decodeURIComponent(src)),src)
 }
-for(const [,file]of read('index.html').matchAll(/(?:src|href)="([^"#]+)"/g))assert(existsSync(root+file),file)
+const origin = 'https://developer.shippingbo.com/'
+const sitemap = read('sitemap.xml')
+assert.ok(read('robots.txt').includes('Sitemap: '+origin+'sitemap.xml'))
+for (const path of ['', 'label/', 'tms/', 'marketplace/']) {
+  const page = read(path+'index.html')
+  assert.ok(sitemap.includes('<loc>'+origin+path+'</loc>'))
+  assert.ok(page.includes('rel="canonical" href="'+origin+path+'"'))
+  for (const [,file] of page.matchAll(/(?:src|href)="([^"#]+)"/g)) {
+    assert.ok(existsSync(root+path+file) || file === origin+path, file)
+  }
+}
+for (const [,url] of read('llms.txt').matchAll(/\]\((https:[^)]+)\)/g)) {
+  assert.ok(url.startsWith(origin) && existsSync(root+url.slice(origin.length)), url)
+}
 console.log(Object.keys(fr).length,'guides bilingues.',issues.size,'anomalies historiques et',strictIssues,'emplacements supplémentaires signalés par la validation stricte.')
